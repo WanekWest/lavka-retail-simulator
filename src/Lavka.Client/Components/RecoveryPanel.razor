@@ -1,0 +1,59 @@
+<section class="panel" aria-labelledby="recovery-title">
+    <h2 id="recovery-title">Восстановление точки</h2>
+    <dl class="definition-grid">
+        <div><dt>Точка</dt><dd>«@Store.Name»</dd></div>
+        <div><dt>Состояние</dt><dd>@(Store.TradingSuspended ? "Торговля приостановлена" : "Работает")</dd></div>
+        <div><dt>Задолженность</dt><dd>@GameText.Money(Store.Debt)</dd></div>
+        <div><dt>Тариф при возобновлении</dt><dd>@GameText.Money(Store.DailyOperatingCost)</dd></div>
+    </dl>
+    @if (Store.Recovery is RecoveryDto recovery)
+    {
+        @if (recovery.WorkDueGameTimeMilliseconds is long due)
+        {
+            <p class="notice notice-guide">Подработка завершится в @GameText.Due(due, TradingDay).</p>
+        }
+        else
+        {
+            <p class="muted">Подработка займёт @recovery.DurationMinutes игровых минут и принесёт @GameText.Money(recovery.Contribution) в кассу точки.</p>
+            @if (!recovery.CanStartWork && recovery.Reason is not null)
+            {
+                <p class="field-note">@recovery.Reason</p>
+            }
+        }
+        <div class="button-group">
+            <button class="button button-subtle" type="button" disabled="@(!CanSend || !recovery.CanStartWork)"
+                    @onclick="() => _confirm = GameCommands.OutsideWork">Взять подработку</button>
+            @if (Store.TradingSuspended)
+            {
+                <button class="button button-primary" type="button" disabled="@(!CanSend || !recovery.CanResume)"
+                        @onclick="() => _confirm = GameCommands.Resume">Возобновить торговлю</button>
+            }
+        </div>
+        @if (_confirm is not null)
+        {
+            <div class="confirmation">
+                <p>@(_confirm == GameCommands.OutsideWork ? "Подработка относится к выбранной точке." : "После возобновления точка снова обслуживает покупателей и начисляет расходы за рабочую смену.")</p>
+                <div class="button-group">
+                    <button class="button button-subtle" type="button" @onclick="() => _confirm = null">Отмена</button>
+                    <button class="button button-primary" type="button" disabled="@(!CanSend)" @onclick="SubmitAsync">Подтвердить</button>
+                </div>
+            </div>
+        }
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public StoreDto Store { get; set; } = default!;
+    [Parameter] public int TradingDay { get; set; }
+    [Parameter] public bool CanSend { get; set; }
+    [Parameter] public EventCallback<PlayerAction> Execute { get; set; }
+    private string? _confirm;
+
+    private async Task SubmitAsync()
+    {
+        if (!CanSend || _confirm is not string action)
+            return;
+        _confirm = null;
+        await Execute.InvokeAsync(new PlayerAction(action, Store.Id));
+    }
+}

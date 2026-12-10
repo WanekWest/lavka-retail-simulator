@@ -1,0 +1,524 @@
+@page "/"
+@page "/scenarios"
+@page "/scenarios/{ScenarioRouteId:guid}"
+@namespace Lavka.Client.Pages
+
+<PageTitle>Лавка — торговая смена</PageTitle>
+
+<a class="skip-link" href="#workspace">К содержимому</a>
+<div class="app-shell">
+    <header class="top-bar">
+        <div class="brand">
+            <span class="brand-sign" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="wordmark">Лавка</span>
+            @if (_snapshot is GameSnapshotDto header)
+            {
+                <div class="store-selector">
+                    <label class="visually-hidden" for="active-store">Активная точка</label>
+                    <select id="active-store" value="@_storeId" @onchange="SelectStoreAsync">
+                        @foreach (var location in header.Stores)
+                        {
+                            <option value="@location.Id">«@location.Name»</option>
+                        }
+                    </select>
+                </div>
+            }
+        </div>
+        @if (_snapshot is GameSnapshotDto clock)
+        {
+            <div class="clock-block">
+                <div class="clock-reading" aria-label="@($"День {clock.TradingDay}, {clock.Clock}")">
+                    <span>День @clock.TradingDay</span>
+                    <strong>@clock.Clock</strong>
+                </div>
+                <div class="speed-group" role="group" aria-label="Скорость смены">
+                    <button type="button" class="pause-button"
+                            aria-pressed="@(clock.Speed == 0 ? "true" : "false")"
+                            disabled="@(!CanSend)" @onclick="() => SetSpeedAsync(0)">Пауза</button>
+                    @foreach (var speed in new[] { 1, 2, 4 })
+                    {
+                        <button type="button"
+                                aria-label="@($"Скорость ×{speed}")"
+                                aria-pressed="@(clock.Speed == speed ? "true" : "false")"
+                                disabled="@(!CanSend)" @onclick="() => SetSpeedAsync(speed)">×@speed</button>
+                    }
+                </div>
+            </div>
+        }
+    </header>
+
+    <div class="app-body">
+        <nav class="section-nav" aria-label="Разделы лавки">
+            <button class="nav-button" type="button" aria-current="@(_view == "shift" ? "page" : null)"
+                    @onclick='() => ShowView("shift")'><span class="nav-symbol nav-shop" aria-hidden="true"></span>Смена</button>
+            <button class="nav-button" type="button" aria-current="@(_view == "products" ? "page" : null)"
+                    @onclick='() => ShowView("products")'><span class="nav-symbol nav-stock" aria-hidden="true"></span>Товары</button>
+            <button class="nav-button" type="button" aria-current="@(_view == "operations" ? "page" : null)"
+                    @onclick='() => OpenJournal()'><span class="nav-symbol nav-journal" aria-hidden="true"></span>Учёт</button>
+            <button type="button" class="nav-button nav-more-toggle" aria-controls="secondary-nav"
+                    aria-expanded="@(_moreNavigation ? "true" : "false")"
+                    @onclick="() => _moreNavigation = !_moreNavigation">Ещё</button>
+            <div class="section-nav-more @(_moreNavigation ? "is-open" : "")" id="secondary-nav">
+                <button class="nav-button" type="button" aria-current="@(_view == "purchases" ? "page" : null)"
+                        @onclick='() => ShowView("purchases")'>Закупки</button>
+                <button class="nav-button" type="button" aria-current="@(_view == "automation" ? "page" : null)"
+                        @onclick='() => ShowView("automation")'>Управление</button>
+                <button class="nav-button" type="button" aria-current="@(_view == "finance" ? "page" : null)"
+                        @onclick='() => ShowView("finance")'>Кошелёк</button>
+                <button class="nav-button" type="button" aria-current="@(_view == "growth" ? "page" : null)"
+                        @onclick='() => ShowView("growth")'>Развитие</button>
+                <button class="nav-button" type="button" aria-current="@(_view == "saves" ? "page" : null)"
+                        @onclick='() => ShowView("saves")'>Сохранения</button>
+            </div>
+        </nav>
+
+        <main class="workspace" id="workspace" tabindex="-1">
+            @if (DisplayProgress is { IsRunning: true } catchUp)
+            {
+                <section class="notice notice-guide catch-up" aria-labelledby="catch-up-title">
+                    <div><strong id="catch-up-title">Рассчитываем работу магазина</strong>
+                        <div>@catchUp.Reason</div>
+                        <div>День @GameText.Day(catchUp.CurrentGameTimeMilliseconds) · @GameText.Clock(catchUp.CurrentGameTimeMilliseconds)</div></div>
+                    <progress max="100" value="@Math.Clamp(catchUp.Percent, 0, 100)" aria-label="Прогресс пересчёта"></progress>
+                    <span>@catchUp.Percent%</span>
+                </section>
+            }
+            @if (_connectionError is not null)
+            {
+                <div class="notice notice-warning" role="status">
+                    <div>
+                        <strong>Связь с лавкой потеряна</strong>
+                        <div>@_connectionError</div>
+                        @if (_snapshot is GameSnapshotDto previous)
+                        {
+                            <div>Последнее подтверждённое время — день @previous.TradingDay, @previous.Clock.</div>
+                        }
+                    </div>
+                    <button class="button button-subtle" type="button" @onclick="() => RefreshAsync()">Обновить</button>
+                </div>
+            }
+            @if (_liveWarning is not null)
+            {
+                <p class="notice notice-warning" role="status">@_liveWarning</p>
+            }
+            @if (_sending)
+            {
+                <p class="notice notice-guide" role="status">Отправляем действие…</p>
+            }
+            else if (_pending is not null)
+            {
+                <div class="notice notice-warning" role="status">
+                    <div>
+                        <strong>Проверяем результат действия</strong>
+                        <div>Повтор использует тот же номер команды.</div>
+                    </div>
+                    <button class="button" type="button" disabled="@CatchingUp" @onclick="TransmitPendingAsync">Повторить отправку</button>
+                </div>
+            }
+            @if (WaitingForSnapshot && _online)
+            {
+                <p class="notice notice-guide" role="status">Сверяем состояние лавки…</p>
+            }
+            @if (Outbox.IsSending)
+            {
+                <p class="notice notice-guide" role="status">Сервер обрабатывает запрос…</p>
+            }
+            else if (Outbox.HasPending)
+            {
+                <div class="notice notice-warning" role="status">
+                    <span>@Outbox.Message Повтор сохраняет номер и параметры исходного запроса.</span>
+                    <button class="button button-subtle" type="button" disabled="@CatchingUp" @onclick="RetryAdministrativeAsync">
+                        Повторить запрос
+                    </button>
+                </div>
+            }
+            else if (Outbox.Message is string adminMessage)
+            {
+                <div class="@(Outbox.Failed ? "notice notice-warning" : "notice notice-success")" role="status">
+                    <span>@adminMessage</span>
+                    @if (Outbox.LastReceipt is { OpenScenario: true, Scenario: ScenarioDto openedScenario })
+                    {
+                        <a class="button button-subtle" href="@($"/scenarios/{openedScenario.Id:D}")">Открыть учебную копию</a>
+                    }
+                </div>
+            }
+            @if (_feedback is not null)
+            {
+                <div class="@(_feedbackIsError ? "notice notice-warning" : "notice notice-success")" role="status">
+                    <span>@_feedback</span>
+                    @if (_receiptRelation is Guid relation)
+                    {
+                        <button class="button button-subtle" type="button" @onclick="() => OpenJournal(relatedId: relation)">Связанные операции</button>
+                    }
+                </div>
+            }
+
+            @if (_snapshot is not GameSnapshotDto snapshot || Store is not StoreDto store)
+            {
+                <div class="boot-panel" aria-busy="@(_loading ? "true" : "false")">
+                    <h1>Торговая смена</h1>
+                    <p>@(_loading ? "Получаем сведения о магазине…" : "Ждём подтверждённого состояния магазина.")</p>
+                </div>
+            }
+            else
+            {
+                if (_view != "scenarios" && snapshot.ReturnSummary is ReturnSummaryDto report)
+                {
+                    <section class="panel return-report" aria-labelledby="return-title">
+                        <div class="section-header">
+                            <div>
+                                <p class="eyebrow">После вашего ухода</p>
+                                <h2 id="return-title">Итоги отсутствия</h2>
+                            </div>
+                            <button class="button button-subtle" type="button" disabled="@(!CanSend)" @onclick="() => AcknowledgeAsync(report.Id)">
+                                Понятно
+                            </button>
+                        </div>
+                        <dl class="definition-grid">
+                            <div><dt>Отсутствовали</dt><dd>@GameText.Duration(report.AbsentWallMilliseconds)</dd></div>
+                            <div><dt>Учтено</dt><dd>@GameText.Duration(report.CreditedWallMilliseconds)</dd></div>
+                            <div><dt>@(report.WasPaused ? "Пропущено из-за паузы" : "Пропущено сверх лимита")</dt><dd>@GameText.Duration(report.OmittedWallMilliseconds)</dd></div>
+                            <div><dt>Прошло в игре</dt><dd>@GameText.Duration(report.AdvancedGameMilliseconds)</dd></div>
+                            <div><dt>Игровой интервал</dt><dd>День @GameText.Day(report.StartedGameTimeMilliseconds) @GameText.Clock(report.StartedGameTimeMilliseconds) — день @GameText.Day(report.EndedGameTimeMilliseconds) @GameText.Clock(report.EndedGameTimeMilliseconds)</dd></div>
+                            <div><dt>Продано</dt><dd>@report.SoldUnits шт.</dd></div>
+                            <div><dt>Выручка</dt><dd>@GameText.Money(report.RevenueChange)</dd></div>
+                            <div><dt>Изменение кассы</dt><dd>@GameText.SignedMoney(report.CashChange)</dd></div>
+                        </dl>
+                        @if (report.Stores is { Count: > 0 } breakdown)
+                        {
+                            <details class="report-detail"><summary>Результаты по точкам</summary>
+                                <ul class="decision-list">
+                                    @foreach (var item in breakdown)
+                                    {
+                                        <li><strong>«@item.Name»</strong>
+                                            <p>Касса @GameText.SignedMoney(item.CashChange) · выручка @GameText.Money(item.Revenue) · продано @item.SoldUnits шт.</p>
+                                            <p class="field-note">Поставок @item.Deliveries · товар @GameText.SignedUnits(item.StockChange) · расходы @GameText.Money(item.OperatingCost) · долг @GameText.SignedMoney(item.DebtChange)</p>
+                                            <p class="field-note">Потери полки / очереди @item.LostStockUnits / @item.LostQueueUnits шт. · решений автоматики @item.RuleDecisions</p>
+                                        </li>
+                                    }
+                                </ul>
+                            </details>
+                        }
+                        @if (report.FirstOperationSequence > 0)
+                        {
+                            <button class="button button-subtle" type="button"
+                                    @onclick="() => OpenJournal(fromDay: GameText.Day(report.StartedGameTimeMilliseconds), toDay: GameText.Day(report.EndedGameTimeMilliseconds))">Журнал по дням периода</button>
+                        }
+                        @if (report.Stores?.Any(item => item.RuleDecisions > 0) == true)
+                        {
+                            <button class="button button-subtle" type="button" @onclick='() => ShowView("automation")'>Открыть историю автоматики</button>
+                        }
+                        @if (report.WasPaused)
+                        {
+                            <p class="muted">Лавка оставалась на паузе.</p>
+                        }
+                        else if (report.OmittedWallMilliseconds > 0)
+                        {
+                            <p class="muted">При возврате учитывается до часа отсутствия на скорости ×1.</p>
+                        }
+                    </section>
+                }
+
+                if (_view is "shift" or "purchases")
+                {
+                    <section class="view" aria-labelledby="shift-title">
+                        <div class="section-header page-heading">
+                            <div>
+                                <p class="eyebrow">@GameText.Stage(store.Stage) «@store.Name»</p>
+                                <h1 id="shift-title">@(_view == "purchases" ? "Закупки" : "Торговая смена")</h1>
+                            </div>
+                            <span class="shift-status @(store.TradingSuspended ? "status-warning" : "")">
+                                <span class="state-dot" aria-hidden="true"></span>
+                                @(store.TradingSuspended ? "Торговля приостановлена" : snapshot.Speed == 0 ? "На паузе" : "Открыто")
+                            </span>
+                        </div>
+
+                        <dl class="metrics">
+                            <div><dt>Деньги в кассе</dt><dd>@GameText.Money(store.Cash)</dd></div>
+                            <div><dt>В резерве</dt><dd>@GameText.Money(store.Reserved)</dd></div>
+                            <div class="metric-primary"><dt>Свободно к заказу</dt><dd>@GameText.Money(store.FreeCash)</dd></div>
+                            <div><dt>@(store.Today is null ? "Выручка за всё время" : "Выручка сегодня")</dt><dd>@GameText.Money(store.Today?.Revenue ?? store.Revenue)</dd></div>
+                        </dl>
+
+                        @if (store.TradingSuspended)
+                        {
+                            <div class="notice notice-warning">
+                                <span>Неоплаченный расход — @GameText.Money(store.Debt). Поставки с резервом продолжатся.</span>
+                                <button class="button button-subtle" type="button" @onclick='() => ShowView("automation")'>Восстановление точки</button>
+                            </div>
+                        }
+                        else if (snapshot.GameTimeMilliseconds == 0 && store.Orders.Count == 0)
+                        {
+                            <div class="notice notice-guide">
+                                <div>
+                                    <strong>Первая поставка</strong>
+                                    <div>Выберите товар на полке, проверьте заказ и оформите партию. На ×1 она приедет через 25 секунд.</div>
+                                </div>
+                                <a class="button button-subtle" href="#order-title">К заказу</a>
+                            </div>
+                        }
+                        else if (snapshot.Speed == 0 && store.Orders.Count > 0)
+                        {
+                            <div class="notice notice-guide">
+                                <div>
+                                    <strong>Партия в пути</strong>
+                                    <div>Включите ×1, чтобы торговое время продолжилось. После приёмки запас и касса изменятся одновременно.</div>
+                                </div>
+                                <button class="button button-subtle" type="button" disabled="@(!CanSend)" @onclick="() => SetSpeedAsync(1)">Запустить ×1</button>
+                            </div>
+                        }
+
+                        <div class="shift-grid">
+                            <div class="stack">
+                                @if (_view == "shift")
+                                {
+                                    <section class="panel scene-panel" aria-label="Торговая точка и покупатели">
+                                        <StoreScene @key="(store.Id, store.Stage)" Store="store" SelectedProductId="@_productId" ProductSelected="SelectProductAsync"
+                                                    RecentlyServedSequence="RecentlyServedSequence" ZonesOnly="_zonesOnly"
+                                                    StillScene="@(_stillScene || snapshot.Speed is 0 or 4)" />
+                                    </section>
+                                }
+                                @if (_openOperation is OperationDto opened)
+                                {
+                                    <OperationDetails Operation="opened" StoreName="@store.Name" Close="() => _openOperation = null" />
+                                }
+                                <section class="panel feed-panel" aria-labelledby="events-title">
+                                    <div class="section-header">
+                                        <h2 id="events-title">События смены</h2>
+                                        @if (LatestSale is OperationDto sale)
+                                        {
+                                            <button class="button button-subtle" type="button" @onclick="() => _openOperation = sale">Последний чек</button>
+                                        }
+                                    </div>
+                                    @if (!VisibleActivity.Any())
+                                    {
+                                        <p class="muted">Появятся после начала торговли.</p>
+                                    }
+                                    else
+                                    {
+                                        <ul class="activity-list">
+                                            @foreach (var activity in VisibleActivity)
+                                            {
+                                                <li @key="activity.Sequence">
+                                                    <time>@GameText.Clock(activity)</time>
+                                                    <span>
+                                                        @activity.Message
+                                                        @if (activity.Type is "order" or "delivery" or "sale" or "stockout")
+                                                        {
+                                                            <button class="row-action" type="button" @onclick="() => OpenActivity(activity)">Подробнее</button>
+                                                        }
+                                                    </span>
+                                                </li>
+                                            }
+                                        </ul>
+                                    }
+                                </section>
+                            </div>
+
+                            <aside class="stack" aria-label="Закупки">
+                                <section class="panel" aria-labelledby="order-title">
+                                    <h2 id="order-title">Заказать товар</h2>
+                                    <label class="field-select">Товар для закупки
+                                        <select value="@_productId" @onchange="args => SelectProductAsync(args.Value?.ToString() ?? string.Empty)">
+                                            @foreach (var option in store.Products.Where(item => item.Unlocked))
+                                            {
+                                                <option value="@option.Id">@option.Name</option>
+                                            }
+                                        </select>
+                                    </label>
+                                    @if (Product is ProductDto orderProduct)
+                                    {
+                                        <p class="muted">@orderProduct.Name · @GameText.Money(orderProduct.Cost) за шт.</p>
+                                        <form class="order-form" @onsubmit="SubmitOrderAsync" @onsubmit:preventDefault="true">
+                                            <label for="order-units">Партия, шт.</label>
+                                            <div class="inline-field">
+                                                <input id="order-units" type="number" min="1" step="1" inputmode="numeric"
+                                                       value="@_quantityText" @oninput="ChangeQuantityAsync"
+                                                       disabled="@(_sending || _pending is not null)" />
+                                                <button class="button button-subtle" type="button" disabled="@(!CanSend)"
+                                                        @onclick="() => PreviewAsync()">Проверить</button>
+                                            </div>
+                                            <p class="field-note">Можно заказать до @orderProduct.MaximumOrderQuantity шт.</p>
+                                            @if (_previewing)
+                                            {
+                                                <p class="field-note" role="status">Рассчитываем партию…</p>
+                                            }
+                                            @if (_orderError is not null)
+                                            {
+                                                <p class="field-error" role="status">@_orderError</p>
+                                            }
+                                            @if (_preview is OrderPreviewDto preview)
+                                            {
+                                                if (preview.CanOrder)
+                                                {
+                                                    <dl class="definition-grid preview-values">
+                                                        <div><dt>Стоимость</dt><dd>@GameText.Money(preview.TotalCost)</dd></div>
+                                                        <div><dt>Резерв после заказа</dt><dd>@GameText.Money(preview.ReservedAfter)</dd></div>
+                                                        <div><dt>Свободно после заказа</dt><dd>@GameText.Money(preview.FreeCashAfter)</dd></div>
+                                                        <div><dt>Свободные места</dt><dd>@preview.FreeCapacityAfter</dd></div>
+                                                        <div><dt>Оценка прибытия</dt><dd>@GameText.Due(preview.DueGameTimeMilliseconds, snapshot.TradingDay)</dd></div>
+                                                    </dl>
+                                                    <p class="field-note">Резерв и места показаны на момент проверки. Срок прибытия уточнится по игровому времени оформления.</p>
+                                                }
+                                                else
+                                                {
+                                                    <p class="field-error" role="status">
+                                                        @(preview.LimitingReason ?? "Партия превышает доступное количество.")
+                                                        Доступно @preview.MaximumQuantity шт.
+                                                    </p>
+                                                    if (preview.MaximumQuantity > 0)
+                                                    {
+                                                        <button class="button button-subtle" type="button" disabled="@(!CanSend)"
+                                                                @onclick="SetMaximumAsync">Подставить максимум</button>
+                                                    }
+                                                }
+                                            }
+                                            <button class="button button-primary" type="submit" disabled="@(!CanOrder)">Оформить заказ</button>
+                                        </form>
+                                    }
+                                </section>
+
+                                <section class="panel" aria-labelledby="incoming-title">
+                                    <h2 id="incoming-title">Поставки в пути</h2>
+                                    @if (store.Orders.Count == 0)
+                                    {
+                                        <p class="muted">Пока нет заказанных партий.</p>
+                                    }
+                                    else
+                                    {
+                                        <ul class="incoming-list">
+                                            @foreach (var order in store.Orders.OrderBy(order => order.DueGameTimeMilliseconds))
+                                            {
+                                                <li @key="order.Id">
+                                                    <strong>@order.ProductName · @order.Quantity шт.</strong>
+                                                    <span>Прибудет в @GameText.Due(order.DueGameTimeMilliseconds, snapshot.TradingDay)</span>
+                                                    <span>@(order.Source == "player" ? "Ручной заказ" : "Автозаказ") · резерв @GameText.Money(order.UnitCost * order.Quantity)</span>
+                                                    <button class="row-action" type="button" @onclick="() => OpenJournal(relatedId: order.Id)">Операции заказа</button>
+                                                </li>
+                                            }
+                                        </ul>
+                                    }
+                                </section>
+                            </aside>
+                        </div>
+                    </section>
+                }
+                else if (_view == "products")
+                {
+                    <section class="view" aria-labelledby="products-title">
+                        <div class="section-header page-heading">
+                            <div>
+                                <p class="eyebrow">@GameText.Stage(store.Stage) «@store.Name»</p>
+                                <h1 id="products-title">Товары</h1>
+                            </div>
+                            <span class="shift-status">Занято и в резерве @store.OccupiedCapacity / @store.Capacity шт.</span>
+                        </div>
+                        <div class="shift-grid">
+                            <CatalogTable @key="(snapshot.Epoch, store.Id)" Store="store" SelectedProductId="@_productId" Select="SelectProductAsync" />
+                            @if (Product is ProductDto pricedProduct)
+                            {
+                                <section class="panel" aria-labelledby="price-title">
+                                    <h2 id="price-title">Цена продажи</h2>
+                                    <p class="muted">@pricedProduct.Name · сейчас @GameText.Money(pricedProduct.Price)</p>
+                                    <p class="field-note">Согласие купить по текущей цене — @GameText.Acceptance(pricedProduct.AcceptanceBasisPoints).</p>
+                                    <div class="button-group">
+                                        <button class="button button-subtle" type="button" @onclick='() => ShowView("purchases")'>К закупкам</button>
+                                        <button class="button button-subtle" type="button" @onclick='() => ShowView("automation")'>К автозаказу</button>
+                                    </div>
+                                    <form class="order-form" @onsubmit="SubmitPriceAsync" @onsubmit:preventDefault="true">
+                                        <label for="sale-price">Новая цена, ₽</label>
+                                        <input id="sale-price" type="text" inputmode="decimal" @bind="_priceText" @bind:event="oninput"
+                                               @bind:after="OnPriceEdit" disabled="@(_sending || _pending is not null || Outbox.BlocksWorldActions)" />
+                                        <p class="field-note">Покупатели в очереди сохраняют согласованную цену.</p>
+                                        @if (_priceError is not null)
+                                        {
+                                            <p class="field-error" role="status">@_priceError</p>
+                                        }
+                                        @if (PriceDraftStale)
+                                        {
+                                            <p class="field-error" role="status">Черновик относится к предыдущей версии. Сохранённая цена сейчас — @GameText.Money(pricedProduct.Price).</p>
+                                            <button class="button button-subtle" type="button" @onclick="ResetPriceDraft">Загрузить текущую цену</button>
+                                        }
+                                        <button class="button button-primary" type="submit" disabled="@(!CanSend || PriceDraftStale)">Сохранить цену</button>
+                                    </form>
+                                </section>
+                            }
+                        </div>
+                    </section>
+                }
+                else if (_view == "operations")
+                {
+                    <section class="view" aria-labelledby="journal-title">
+                        <div class="section-header page-heading">
+                            <div><p class="eyebrow">Деньги и запас</p><h1 id="journal-title">Учёт</h1></div>
+                            <div class="button-group">
+                                <button class="button button-subtle" type="button" @onclick='() => ShowView("finance")'>Кошелёк</button>
+                                <a class="button button-subtle" href="/scenarios">Проверка на копии</a>
+                            </div>
+                        </div>
+                        <OperationsJournal @key="(snapshot.Epoch, _journalGeneration)" Stores="snapshot.Stores"
+                                           InitialStoreId="@(_relatedOperation is null && _reportFromDay is null ? _storeId : null)"
+                                           Epoch="snapshot.Epoch" InitialRelatedId="_relatedOperation"
+                                           FromDay="_reportFromDay" ToDay="_reportToDay" InitialSearch="@_reportSearch"
+                                           InitialType="@_reportType" LastSequence="NewestOperation" />
+                    </section>
+                }
+                else if (_view == "automation")
+                {
+                    <section class="view" aria-labelledby="automation-title">
+                        <div class="section-header page-heading"><div><p class="eyebrow">Точка «@store.Name»</p><h1 id="automation-title">Управление</h1></div></div>
+                        <AutomationPanel @key="(snapshot.Epoch, store.Id)" Store="store" InitialProductId="@_productId"
+                                         Epoch="snapshot.Epoch" CommandVersion="snapshot.CommandVersion" CanSend="CanSend"
+                                         Execute="SendActionAsync" OpenOrder="id => OpenJournal(relatedId: id)" />
+                        <div class="finance-grid scenario-report">
+                            <RecoveryPanel @key="store.Id" Store="store" TradingDay="snapshot.TradingDay" CanSend="CanSend" Execute="SendActionAsync" />
+                            <section class="panel" aria-labelledby="scene-settings-title">
+                                <h2 id="scene-settings-title">Отображение смены</h2>
+                                <div class="order-form">
+                                    <label class="checkbox-label"><input type="checkbox" @bind="_zonesOnly" /> Список зон вместо сцены</label>
+                                    <label class="checkbox-label"><input type="checkbox" @bind="_stillScene" /> Без анимации</label>
+                                </div>
+                            </section>
+                        </div>
+                    </section>
+                }
+                else if (_view == "finance")
+                {
+                    <section class="view" aria-labelledby="finance-title">
+                        <div class="section-header page-heading"><div><p class="eyebrow">Точка «@store.Name»</p><h1 id="finance-title">Кошелёк и кассы</h1></div>
+                            <button class="button button-subtle" type="button" @onclick="() => OpenJournal()">Открыть учёт</button>
+                        </div>
+                        <FinancePanel @key="(snapshot.Epoch, store.Id)" Store="store" Stores="snapshot.Stores" Wallet="snapshot.Wallet"
+                                      CommandVersion="snapshot.CommandVersion" CanSend="CanSend" Execute="SendActionAsync" />
+                    </section>
+                }
+                else if (_view == "growth")
+                {
+                    <section class="view" aria-labelledby="growth-title">
+                        <div class="section-header page-heading"><div><p class="eyebrow">Торговая сеть</p><h1 id="growth-title">Развитие</h1></div></div>
+                        <ProgressionPanel @key="snapshot.Epoch" Options="@(snapshot.Progression ?? [])" CommandVersion="snapshot.CommandVersion"
+                                          CanSend="CanSend" Execute="SendActionAsync" />
+                        @if (snapshot.Stores.Count > 1)
+                        {
+                            <button class="button button-subtle journal-link" type="button" @onclick='() => ShowView("finance")'>Открыть кассы сети</button>
+                        }
+                    </section>
+                }
+                else if (_view == "saves")
+                {
+                    <section class="view" aria-labelledby="saves-title">
+                        <div class="section-header page-heading"><div><p class="eyebrow">Данные игры</p><h1 id="saves-title">Сохранения</h1></div></div>
+                        <SavesPanel Snapshot="snapshot" CanWrite="CanSend" />
+                    </section>
+                }
+                else if (_view == "scenarios")
+                {
+                    <section class="view" aria-labelledby="scenarios-title">
+                        <div class="section-header page-heading"><div><p class="eyebrow">Моделирование</p><h1 id="scenarios-title">Проверка на копии</h1></div></div>
+                        <ScenariosPanel ScenarioId="ScenarioRouteId" Epoch="snapshot.Epoch" CanStart="CanSend" />
+                    </section>
+                }
+            }
+        </main>
+    </div>
+</div>

@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "currency": "RUB",
+  "moneyUnit": "kopeck",
+  "clock": {"open": "08:00", "close": "20:00", "tradeMinutesPerDay": 720, "wallSecondsPerDayAt1x": 600, "foregroundSpeeds": [0, 1, 2, 4], "offlineSpeed": 1, "offlineCapWallSeconds": 3600},
+  "deliveryMinutes": 30,
+  "ruleIntervalMinutes": 15,
+  "ruleCoveragePercentDefault": 100,
+  "ruleCoverageOptionsPercent": [50, 100, 150, 200],
+  "trainingWeight": {"old": 3, "observed": 1, "divisor": 4},
+  "price": {"maxReferencePercent": 200, "referenceAcceptancePercent": 90, "minAcceptancePercent": 5, "maxAcceptancePercent": 100},
+  "traffic": {"periods": [[0, 150, 135], [150, 390, 80], [390, 510, 100], [510, 660, 140], [660, 720, 65]], "twoUnitBasketPercent": 25},
+  "stages": {
+    "kiosk": {"capacityUnits": 160, "visitsPer100Minutes": 14, "serviceMinutes": 7, "waitingPlaces": 4, "patienceMinutes": 22, "operatingCost": 22000},
+    "shop": {"capacityUnits": 320, "visitsPer100Minutes": 24, "serviceMinutes": 4, "waitingPlaces": 6, "patienceMinutes": 18, "operatingCost": 38000},
+    "branch": {"capacityUnits": 240, "visitsPer100Minutes": 19, "serviceMinutes": 5, "waitingPlaces": 5, "patienceMinutes": 20, "operatingCost": 32000}
+  },
+  "startCash": 220000,
+  "upgrade": {"days": 2, "unitsSold": 100, "expense": 240000, "minRemainingCash": 160000},
+  "network": {"profitableShopDays": 2, "chainUnitsSold": 480, "expense": 550000, "branchCapital": 300000, "minRemainingCash": 200000},
+  "recovery": {"lowAvailableCash": 40000, "outsideWorkContribution": 60000, "workMinutes": 60, "maxPerStorePerDay": 1},
+  "products": [
+    {"id":"bread","name":"Хлеб","stage":"kiosk","cost":3200,"reference":5500,"elasticity":130,"weight":24,"prior":26,"openingStock":10},
+    {"id":"milk","name":"Молоко","stage":"kiosk","cost":4700,"reference":7600,"elasticity":105,"weight":20,"prior":22,"openingStock":8},
+    {"id":"water","name":"Вода","stage":"kiosk","cost":1800,"reference":3900,"elasticity":115,"weight":24,"prior":26,"openingStock":8},
+    {"id":"chocolate","name":"Шоколад","stage":"kiosk","cost":4400,"reference":7900,"elasticity":125,"weight":15,"prior":17,"openingStock":6},
+    {"id":"biscuits","name":"Печенье","stage":"kiosk","cost":3600,"reference":6400,"elasticity":110,"weight":17,"prior":19,"openingStock":6},
+    {"id":"eggs","name":"Яйца","stage":"shop","cost":6200,"reference":9500,"elasticity":105,"weight":16,"prior":15,"openingStock":0},
+    {"id":"butter","name":"Масло","stage":"shop","cost":9500,"reference":14500,"elasticity":95,"weight":9,"prior":9,"openingStock":0},
+    {"id":"tea","name":"Чай","stage":"shop","cost":7200,"reference":11900,"elasticity":105,"weight":12,"prior":12,"openingStock":0},
+    {"id":"coffee","name":"Кофе","stage":"shop","cost":12800,"reference":21000,"elasticity":120,"weight":8,"prior":8,"openingStock":0},
+    {"id":"juice","name":"Сок","stage":"shop","cost":5600,"reference":9000,"elasticity":115,"weight":15,"prior":15,"openingStock":0}
+  ]
+}

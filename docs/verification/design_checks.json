@@ -1,0 +1,21 @@
+{
+  "scope": "Design artifacts and preliminary Python economic model only",
+  "economy_reference_reproduced": true,
+  "catalog_items": 10,
+  "opening_stock_units": 38,
+  "opening_stock_cost_kopecks": 132000,
+  "adaptation_changes_next_order": {
+    "observed_bread_units": 46,
+    "unadapted_order_units": 26,
+    "adapted_order_units": 31,
+    "cash_ledger_unchanged_until_delivery": true
+  },
+  "network_60_days": {
+    "additional_ledger_rows": 17721,
+    "additional_sold_units": 20124,
+    "financial_and_inventory_invariants_passed": true,
+    "database_or_ui_performance_test": false
+  },
+  "unique_planned_acceptance_scenarios": 40,
+  "csharp_application_tested": false
+}

@@ -1,0 +1,696 @@
+{
+  "initialTrimmedPublishedBuild": {
+    "baseUrl": "http://127.0.0.1:5084",
+    "browser": "156.0.8078.129",
+    "checks": [
+      {
+        "check": "published-cold-boot-local-only",
+        "observed": {
+          "cash": 220000,
+          "stock": 38,
+          "unlocked": 5
+        },
+        "status": "passed",
+        "durationSeconds": 2.35
+      },
+      {
+        "check": "published-order-reservation",
+        "observed": {
+          "orderId": "e89efa58-3e15-4a7f-bd2c-787fdf9d48ca",
+          "reserved": 32000,
+          "cash": 220000
+        },
+        "status": "passed",
+        "durationSeconds": 1.11
+      },
+      {
+        "check": "published-sale-and-http-signalr-recovery",
+        "observed": {
+          "hubRequestsBlocked": 5,
+          "pushFramesAfterRecovery": 5,
+          "apiRequestsBlocked": 4,
+          "saleAndDelivery": true
+        },
+        "status": "passed",
+        "durationSeconds": 9.98
+      },
+      {
+        "check": "published-eight-sections",
+        "observed": [
+          "Смена",
+          "Товары",
+          "Закупки",
+          "Учёт",
+          "Управление",
+          "Кошелёк",
+          "Развитие",
+          "Сохранения"
+        ],
+        "status": "passed",
+        "durationSeconds": 0.63
+      },
+      {
+        "check": "published-computed-text-and-focus-contrast",
+        "observed": {
+          "body heading": {
+            "text": "Торговая смена",
+            "color": "rgb(28, 40, 34)",
+            "backgrounds": [
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(239, 239, 232)"
+            ],
+            "outline": "rgb(28, 40, 34)",
+            "outlineWidth": "3px",
+            "border": "rgb(28, 40, 34)",
+            "visibleFocus": false,
+            "fontSize": "48px",
+            "disabled": false,
+            "textContrast": 13.21
+          },
+          "muted metric": {
+            "text": "Деньги в кассе",
+            "color": "rgb(83, 97, 89)",
+            "backgrounds": [
+              "rgba(0, 0, 0, 0)",
+              "rgb(253, 253, 248)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(239, 239, 232)"
+            ],
+            "outline": "rgb(83, 97, 89)",
+            "outlineWidth": "3px",
+            "border": "rgb(83, 97, 89)",
+            "visibleFocus": false,
+            "fontSize": "12px",
+            "disabled": false,
+            "textContrast": 6.39
+          },
+          "enabled primary": {
+            "text": "Оформить заказ",
+            "color": "rgb(249, 255, 249)",
+            "backgrounds": [
+              "rgb(43, 96, 72)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(253, 253, 248)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(239, 239, 232)"
+            ],
+            "outline": "rgb(249, 255, 249)",
+            "outlineWidth": "3px",
+            "border": "rgb(43, 96, 72)",
+            "visibleFocus": false,
+            "fontSize": "13px",
+            "disabled": false,
+            "textContrast": 7.21
+          },
+          "enabled subtle": {
+            "text": "Проверить",
+            "color": "rgb(38, 61, 48)",
+            "backgrounds": [
+              "rgb(240, 244, 235)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(253, 253, 248)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(239, 239, 232)"
+            ],
+            "outline": "rgb(38, 61, 48)",
+            "outlineWidth": "3px",
+            "border": "rgb(171, 182, 171)",
+            "visibleFocus": false,
+            "fontSize": "13px",
+            "disabled": false,
+            "textContrast": 10.51
+          },
+          "enabled input": {
+            "text": "",
+            "color": "rgb(28, 40, 34)",
+            "backgrounds": [
+              "rgb(255, 255, 251)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(253, 253, 248)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(239, 239, 232)"
+            ],
+            "outline": "rgb(35, 102, 129)",
+            "outlineWidth": "2px",
+            "border": "rgb(161, 173, 162)",
+            "visibleFocus": true,
+            "fontSize": "14px",
+            "disabled": false,
+            "textContrast": 15.22,
+            "controlBorderContrast": 2.28
+          },
+          "enabled active speed": {
+            "text": "Пауза",
+            "color": "rgb(244, 245, 238)",
+            "backgrounds": [
+              "rgb(62, 112, 84)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(32, 43, 39)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(239, 239, 232)"
+            ],
+            "outline": "rgb(244, 245, 238)",
+            "outlineWidth": "3px",
+            "border": "rgb(164, 201, 174)",
+            "visibleFocus": false,
+            "fontSize": "16px",
+            "disabled": false,
+            "textContrast": 5.24
+          },
+          "inactive navigation": {
+            "text": "Товары",
+            "color": "rgb(83, 97, 89)",
+            "backgrounds": [
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(239, 239, 232)"
+            ],
+            "outline": "rgb(83, 97, 89)",
+            "outlineWidth": "3px",
+            "border": "rgba(0, 0, 0, 0)",
+            "visibleFocus": false,
+            "fontSize": "14px",
+            "disabled": false,
+            "textContrast": 5.64
+          },
+          "focus": {
+            "text": "Проверить",
+            "color": "rgb(38, 61, 48)",
+            "backgrounds": [
+              "rgb(240, 244, 235)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(253, 253, 248)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgba(0, 0, 0, 0)",
+              "rgb(239, 239, 232)"
+            ],
+            "outline": "rgb(35, 102, 129)",
+            "outlineWidth": "2px",
+            "border": "rgb(171, 182, 171)",
+            "visibleFocus": true,
+            "fontSize": "13px",
+            "disabled": false,
+            "outlineContrast": 6.26
+          }
+        },
+        "status": "passed",
+        "durationSeconds": 0.96
+      },
+      {
+        "check": "published-computed-reduced-motion",
+        "observed": {
+          "fullMotion": {
+            "animation": "shopper-enter",
+            "transition": "0.62s, 0.62s",
+            "media": false
+          },
+          "reducedMotion": {
+            "animation": "none",
+            "transition": "0s",
+            "media": true
+          }
+        },
+        "status": "passed",
+        "durationSeconds": 0.52
+      },
+      {
+        "check": "published-seven-day-scenario",
+        "observed": {
+          "id": "85714b73-4d04-4036-b29d-472d16191b22",
+          "days": 7,
+          "source": "prepared-network",
+          "seed": 4815,
+          "operationCount": 2101,
+          "elapsedMilliseconds": 97
+        },
+        "status": "passed",
+        "durationSeconds": 5.37
+      },
+      {
+        "check": "published-image-fallback",
+        "observed": {
+          "requestsBlocked": 2,
+          "stockAndOrderControls": "visible and enabled"
+        },
+        "status": "passed",
+        "durationSeconds": 1.22
+      },
+      {
+        "check": "published-same-origin-requests",
+        "observed": {
+          "externalRequests": 0
+        },
+        "status": "passed",
+        "durationSeconds": 0.0
+      },
+      {
+        "check": "published-equivalent-200-percent-zoom",
+        "observed": {
+          "Смена": {
+            "viewport": 720,
+            "page": 720,
+            "deviceScale": 2,
+            "headingHeight": 30.734375
+          },
+          "Товары": {
+            "viewport": 720,
+            "page": 720,
+            "deviceScale": 2,
+            "headingHeight": 30.734375
+          },
+          "Закупки": {
+            "viewport": 720,
+            "page": 720,
+            "deviceScale": 2,
+            "headingHeight": 30.734375
+          },
+          "Учёт": {
+            "viewport": 720,
+            "page": 720,
+            "deviceScale": 2,
+            "headingHeight": 30.734375
+          },
+          "Управление": {
+            "viewport": 720,
+            "page": 720,
+            "deviceScale": 2,
+            "headingHeight": 30.734375
+          },
+          "Кошелёк": {
+            "viewport": 720,
+            "page": 720,
+            "deviceScale": 2,
+            "headingHeight": 30.734375
+          },
+          "Развитие": {
+            "viewport": 720,
+            "page": 720,
+            "deviceScale": 2,
+            "headingHeight": 30.734375
+          },
+          "Сохранения": {
+            "viewport": 720,
+            "page": 720,
+            "deviceScale": 2,
+            "headingHeight": 30.734375
+          }
+        },
+        "status": "passed",
+        "durationSeconds": 1.55
+      }
+    ],
+    "externalRequests": [],
+    "pageErrors": [],
+    "contentRoot": "clean copy of dotnet publish output",
+    "networkGuard": "Abort non-loopback HTTP(S) before first navigation",
+    "knownInitialBoundaryContrast": {
+      "textInputAgainstPanel": 2.28,
+      "requiredForIdentification": 3.0
+    }
+  },
+  "finalTrimmedPublishedBuild": {
+    "artifactSha256": {
+      "Lavka.Server.dll": "185be2fe767933470f2218743d7fd50dea4fcca9b78be68db2642506be80eec2",
+      "wwwroot/app.css": "161b63c510a0702801f2eb232cd258307f75afb14fc2cbf1134f1ae6bf81bdf1",
+      "wwwroot/_framework/Lavka.Client.0sokjfsegs.wasm": "7089e2d3f8dcbcb14a6f8b9c5dcfdb39866f54867b11ada8c9b15e37bf8384f4"
+    },
+    "checksByRun": {
+      "fixes": [
+        {
+          "check": "published-computed-text-and-focus-contrast",
+          "observed": {
+            "body heading": {
+              "text": "Торговая смена",
+              "color": "rgb(28, 40, 34)",
+              "backgrounds": [
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgb(239, 239, 232)"
+              ],
+              "outline": "rgb(28, 40, 34)",
+              "outlineWidth": "3px",
+              "border": "rgb(28, 40, 34)",
+              "visibleFocus": false,
+              "fontSize": "48px",
+              "disabled": false,
+              "textContrast": 13.21
+            },
+            "muted metric": {
+              "text": "Деньги в кассе",
+              "color": "rgb(83, 97, 89)",
+              "backgrounds": [
+                "rgba(0, 0, 0, 0)",
+                "rgb(253, 253, 248)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgb(239, 239, 232)"
+              ],
+              "outline": "rgb(83, 97, 89)",
+              "outlineWidth": "3px",
+              "border": "rgb(83, 97, 89)",
+              "visibleFocus": false,
+              "fontSize": "12px",
+              "disabled": false,
+              "textContrast": 6.39
+            },
+            "enabled primary": {
+              "text": "Оформить заказ",
+              "color": "rgb(249, 255, 249)",
+              "backgrounds": [
+                "rgb(43, 96, 72)",
+                "rgba(0, 0, 0, 0)",
+                "rgb(253, 253, 248)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgb(239, 239, 232)"
+              ],
+              "outline": "rgb(249, 255, 249)",
+              "outlineWidth": "3px",
+              "border": "rgb(43, 96, 72)",
+              "visibleFocus": false,
+              "fontSize": "13px",
+              "disabled": false,
+              "textContrast": 7.21
+            },
+            "enabled subtle": {
+              "text": "Проверить",
+              "color": "rgb(38, 61, 48)",
+              "backgrounds": [
+                "rgb(240, 244, 235)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgb(253, 253, 248)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgb(239, 239, 232)"
+              ],
+              "outline": "rgb(38, 61, 48)",
+              "outlineWidth": "3px",
+              "border": "rgb(117, 133, 120)",
+              "visibleFocus": false,
+              "fontSize": "13px",
+              "disabled": false,
+              "textContrast": 10.51,
+              "controlBorderContrast": 3.82
+            },
+            "enabled input": {
+              "text": "",
+              "color": "rgb(28, 40, 34)",
+              "backgrounds": [
+                "rgb(255, 255, 251)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgb(253, 253, 248)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgb(239, 239, 232)"
+              ],
+              "outline": "rgb(35, 102, 129)",
+              "outlineWidth": "2px",
+              "border": "rgb(117, 133, 120)",
+              "visibleFocus": true,
+              "fontSize": "14px",
+              "disabled": false,
+              "textContrast": 15.22,
+              "controlBorderContrast": 3.82
+            },
+            "enabled select": {
+              "text": "ХлебМолокоВодаШоколадПеченье",
+              "color": "rgb(28, 40, 34)",
+              "backgrounds": [
+                "rgb(255, 255, 251)",
+                "rgba(0, 0, 0, 0)",
+                "rgb(253, 253, 248)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgb(239, 239, 232)"
+              ],
+              "outline": "rgb(28, 40, 34)",
+              "outlineWidth": "3px",
+              "border": "rgb(117, 133, 120)",
+              "visibleFocus": false,
+              "fontSize": "14px",
+              "disabled": false,
+              "textContrast": 15.22,
+              "controlBorderContrast": 3.82
+            },
+            "enabled active speed": {
+              "text": "Пауза",
+              "color": "rgb(244, 245, 238)",
+              "backgrounds": [
+                "rgb(62, 112, 84)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgb(32, 43, 39)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgb(239, 239, 232)"
+              ],
+              "outline": "rgb(244, 245, 238)",
+              "outlineWidth": "3px",
+              "border": "rgb(164, 201, 174)",
+              "visibleFocus": false,
+              "fontSize": "16px",
+              "disabled": false,
+              "textContrast": 5.24
+            },
+            "inactive navigation": {
+              "text": "Товары",
+              "color": "rgb(83, 97, 89)",
+              "backgrounds": [
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgb(239, 239, 232)"
+              ],
+              "outline": "rgb(83, 97, 89)",
+              "outlineWidth": "3px",
+              "border": "rgba(0, 0, 0, 0)",
+              "visibleFocus": false,
+              "fontSize": "14px",
+              "disabled": false,
+              "textContrast": 5.64
+            },
+            "focus": {
+              "text": "Проверить",
+              "color": "rgb(38, 61, 48)",
+              "backgrounds": [
+                "rgb(240, 244, 235)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgb(253, 253, 248)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgba(0, 0, 0, 0)",
+                "rgb(239, 239, 232)"
+              ],
+              "outline": "rgb(35, 102, 129)",
+              "outlineWidth": "2px",
+              "border": "rgb(117, 133, 120)",
+              "visibleFocus": true,
+              "fontSize": "13px",
+              "disabled": false,
+              "outlineContrast": 6.26
+            }
+          },
+          "status": "passed",
+          "durationSeconds": 1.23
+        },
+        {
+          "check": "published-updated-scenario-labels",
+          "observed": {
+            "id": "9cc072d8-e916-471e-9c53-6b1642288af5",
+            "days": 7,
+            "source": "prepared-network",
+            "seed": 4815,
+            "operationCount": 2101,
+            "elapsedMilliseconds": 154
+          },
+          "status": "passed",
+          "durationSeconds": 5.49
+        },
+        {
+          "check": "published-state-changed-1s-window",
+          "observed": {
+            "durationSeconds": 10.006,
+            "stateChangedEvents": 19,
+            "maxRolling1000ms": 2,
+            "window": "half-open, counted from browser arrival",
+            "eventOffsetsMilliseconds": [
+              329.8,
+              829.8,
+              1337.6,
+              1845.0,
+              2350.2,
+              2856.6,
+              3364.7,
+              3877.8,
+              4387.3,
+              4898.5,
+              5400.4,
+              5907.8,
+              6570.4,
+              7117.0,
+              7622.4,
+              8131.2,
+              8638.1,
+              9144.4,
+              9647.5
+            ]
+          },
+          "status": "passed",
+          "durationSeconds": 11.62
+        }
+      ],
+      "kiosk": [
+        {
+          "check": "published-http-progression-scenes",
+          "observed": [
+            {
+              "store": "home",
+              "stage": "kiosk",
+              "image": "art/kiosk-background.png",
+              "visibleStockButtons": 5
+            }
+          ],
+          "status": "passed",
+          "durationSeconds": 1.83
+        }
+      ],
+      "shop": [
+        {
+          "check": "published-http-progression-scenes",
+          "observed": [
+            {
+              "store": "home",
+              "stage": "shop",
+              "image": "art/shop-background.png",
+              "visibleStockButtons": 10
+            }
+          ],
+          "status": "passed",
+          "durationSeconds": 1.94
+        }
+      ],
+      "branch": [
+        {
+          "check": "published-http-progression-scenes",
+          "observed": [
+            {
+              "store": "home",
+              "stage": "shop",
+              "image": "art/shop-background.png",
+              "visibleStockButtons": 10
+            },
+            {
+              "store": "station",
+              "stage": "branch",
+              "image": "art/branch-background.png",
+              "visibleStockButtons": 10
+            }
+          ],
+          "status": "passed",
+          "durationSeconds": 2.5
+        }
+      ]
+    },
+    "externalHttpRequests": 0,
+    "browserPageErrors": 0
+  }
+}

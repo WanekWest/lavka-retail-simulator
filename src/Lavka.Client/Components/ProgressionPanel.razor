@@ -1,0 +1,93 @@
+@if (Options.Count == 0)
+{
+    <p class="panel">Для текущего сохранения нет доступных шагов развития.</p>
+}
+else
+{
+    <div class="progression-grid">
+        @foreach (var option in Options)
+        {
+            <section class="panel progression-card" @key="option.Kind">
+                <div class="section-header">
+                    <h2>@option.Title</h2>
+                    <span class="shift-status @(!option.CanExecute ? "status-warning" : "")">@(option.CanExecute ? "Доступно" : "Условия развития")</span>
+                </div>
+                <p class="muted">@option.Description</p>
+                <ul class="condition-list">
+                    @foreach (var condition in option.Conditions)
+                    {
+                        <li>
+                            <span>@condition.Label</span>
+                            <strong>@ConditionProgress(condition)</strong>
+                            <span class="condition-state @(condition.Met ? "condition-met" : "")">
+                                @(condition.Met ? "Выполнено" : "В процессе")
+                            </span>
+                        </li>
+                    }
+                </ul>
+                <dl class="definition-grid">
+                    <div><dt>Обустройство</dt><dd>@GameText.Money(option.Expense)</dd></div>
+                    @if (option.TransferCapital > 0)
+                    {
+                        <div><dt>Капитал второй точки</dt><dd>@GameText.Money(option.TransferCapital)</dd></div>
+                    }
+                    <div><dt>Минимум свободно после оплаты</dt><dd>@GameText.Money(option.MinimumRemainingCash)</dd></div>
+                    <div><dt>Вместимость</dt><dd>@option.ResultCapacity шт.</dd></div>
+                    <div><dt>Доступных товаров</dt><dd>@option.ResultProductCount</dd></div>
+                    <div><dt>Первый дневной тариф</dt><dd>@GameText.Money(option.FirstDayFee)</dd></div>
+                </dl>
+                @if (_confirm == option.Kind)
+                {
+                    <div class="confirmation">
+                        <p>Подтвердите обустройство из кассы «У дома». Условия будут перепроверены сервером.</p>
+                        @if (_confirmedVersion != CommandVersion)
+                        {
+                            <p class="field-error">Состояние изменилось. Откройте подтверждение заново.</p>
+                        }
+                        <div class="button-group">
+                            <button class="button button-subtle" type="button" @onclick="() => _confirm = null">Отмена</button>
+                            <button class="button button-primary" type="button"
+                                    disabled="@(!CanSend || !option.CanExecute || _confirmedVersion != CommandVersion)"
+                                    @onclick="() => SubmitAsync(option)">Подтвердить</button>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <button class="button button-primary" type="button" disabled="@(!CanSend || !option.CanExecute)"
+                            @onclick="() => Confirm(option.Kind)">Продолжить</button>
+                }
+            </section>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public IReadOnlyList<ProgressionOptionDto> Options { get; set; } = [];
+    [Parameter] public long CommandVersion { get; set; }
+    [Parameter] public bool CanSend { get; set; }
+    [Parameter] public EventCallback<PlayerAction> Execute { get; set; }
+    private string? _confirm;
+    private long _confirmedVersion;
+
+    private void Confirm(string kind)
+    {
+        _confirm = kind;
+        _confirmedVersion = CommandVersion;
+    }
+
+    private async Task SubmitAsync(ProgressionOptionDto option)
+    {
+        if (!CanSend || !option.CanExecute || _confirmedVersion != CommandVersion)
+            return;
+        _confirm = null;
+        await Execute.InvokeAsync(new PlayerAction(option.Kind, QuotedVersion: _confirmedVersion));
+    }
+
+    private static string ConditionProgress(ProgressionConditionDto condition) => condition.Unit switch
+    {
+        "коп." => $"{GameText.Money(condition.Current)} / {GameText.Money(condition.Required)}",
+        "" => condition.Met ? "Да" : "Нет",
+        _ => $"{condition.Current} / {condition.Required} {condition.Unit}"
+    };
+}

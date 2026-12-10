@@ -1,0 +1,21 @@
+# Selected verbatim lines from the actual final verify.log
+# Command: bash scripts/verify.sh --in-process
+# Full generated log is artifacts/verify.log; SQL diagnostic rows are omitted here.
+
+Verification build mode: in-process original Microsoft tasks (local IPC compatibility)
+ Version:           10.0.405
+ OS Name:     debian
+ OS Version:  13
+ RID:         linux-x64
+  Version:      10.0.16
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Test run summary: Passed! - /workspace/scratch/ff68ce95a53a/lavka/tests/Lavka.Tests/bin/Release/net10.0/Lavka.Tests.dll (net10.0|x64)
+  total: 72
+  failed: 0
+  succeeded: 72
+  skipped: 0
+  Optimizing assemblies for size may change the behavior of the app. Be sure to test after publishing. See: https://aka.ms/dotnet-illink
+  Lavka.Server -> /workspace/scratch/ff68ce95a53a/lavka/artifacts/publish/
+PASS: restore, build, executable tests and publish completed. Mode: in-process original Microsoft tasks (local IPC compatibility).

@@ -1,0 +1,54 @@
+[
+  {
+    "file": "shopper.png",
+    "sha256": "002bf23652885530a7d298830106a1323a3421892e2e752249dcc2084e963deb",
+    "size": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "origin": "OpenAI built-in image generation, 2026-12-09",
+    "use": "Lavka v0.1 runtime illustration",
+    "altered_after_generation": false
+  },
+  {
+    "file": "kiosk-background.png",
+    "sha256": "8091873d1eb1b7c72855c86d1cabc729143acb095d1d7cf5f8a162aef9dc0ec6",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "origin": "OpenAI built-in image generation, 2026-12-09",
+    "use": "Lavka v0.1 runtime illustration",
+    "altered_after_generation": false
+  },
+  {
+    "file": "shop-background.png",
+    "sha256": "60b478aa916db45377e1f241fa27de6540ef492ba74eb07505baf44fb3e9b46f",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "origin": "OpenAI built-in image generation, 2026-12-09",
+    "use": "Lavka full-scope runtime scenery",
+    "altered_after_generation": false,
+    "prompt": "docs/art/expansion-prompts.json",
+    "reference": "kiosk-background.png"
+  },
+  {
+    "file": "branch-background.png",
+    "sha256": "c713a1f517051d76da5fbcd63e8692c81cd6f9a7a4db8c9b9fd9e69d0fa357c9",
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "origin": "OpenAI built-in image generation, 2026-12-09",
+    "use": "Lavka full-scope runtime scenery",
+    "altered_after_generation": false,
+    "prompt": "docs/art/expansion-prompts.json",
+    "reference": "kiosk-background.png"
+  }
+]

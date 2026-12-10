@@ -1,0 +1,12 @@
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="route">
+        <RouteView RouteData="@route" />
+        <FocusOnNavigate RouteData="@route" Selector="h1" />
+    </Found>
+    <NotFound>
+        <main class="boot-panel">
+            <h1>Раздел не найден</h1>
+            <a href="/">Вернуться в лавку</a>
+        </main>
+    </NotFound>
+</Router>

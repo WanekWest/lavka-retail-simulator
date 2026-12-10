@@ -1,0 +1,84 @@
+{
+  "dateUtc": "2026-12-09",
+  "artifact": "published-final-clean",
+  "runs": {
+    "tabs": {
+      "fixture": "kiosk",
+      "baseUrl": "http://127.0.0.1:5084",
+      "browser": "156.0.8078.129",
+      "checks": [
+        {
+          "check": "published-tabs",
+          "observed": {
+            "priceKopecks": 5600,
+            "openLeasesBeforeClose": 2,
+            "leasesAfterFirstClose": 1,
+            "survivingSpeed": 4,
+            "reportsAfterLastClose": 1,
+            "returnedClock": "День 1\n08:57",
+            "report": {
+              "id": "c41de0a8-8a14-418b-be9d-4a444aa918ba",
+              "absentWallMilliseconds": 8914,
+              "advancedGameMilliseconds": 641808
+            }
+          },
+          "status": "passed",
+          "durationSeconds": 24.25
+        }
+      ],
+      "externalRequests": [],
+      "pageErrors": []
+    },
+    "search": {
+      "fixture": "branch",
+      "baseUrl": "http://127.0.0.1:5085",
+      "browser": "156.0.8078.129",
+      "checks": [
+        {
+          "check": "published-search",
+          "observed": {
+            "branchCatalogMatches": {
+              "Вода": {
+                "sku": "water",
+                "stock": 20
+              },
+              "water": {
+                "sku": "water",
+                "stock": 20
+              }
+            },
+            "filters": {
+              "storeId": [
+                "home"
+              ],
+              "productId": [
+                "water"
+              ],
+              "type": [
+                "sale"
+              ],
+              "fromDay": [
+                "2"
+              ],
+              "toDay": [
+                "5"
+              ]
+            },
+            "snapshotSequence": 768,
+            "total": 96,
+            "cashKopecks": 456300,
+            "revenueKopecks": 456300,
+            "profitKopecks": 245700,
+            "firstPage": 50,
+            "secondPage": 46,
+            "emptySearchVisible": true
+          },
+          "status": "passed",
+          "durationSeconds": 3.86
+        }
+      ],
+      "externalRequests": [],
+      "pageErrors": []
+    }
+  }
+}

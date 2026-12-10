@@ -1,0 +1,121 @@
+<section class="panel report-overview" aria-labelledby="report-formulas">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Дни @Report.FromDay–@Report.ToDay</p>
+            <h2 id="report-formulas">Сверка периода</h2>
+        </div>
+        <span class="shift-status @(!Report.CashReconciles || !Report.ProfitReconciles ? "status-warning" : "")">
+            @(Report.CashReconciles && Report.ProfitReconciles ? "Касса и прибыль сходятся" : "Есть расхождения")
+        </span>
+    </div>
+    <p class="muted">@Report.ScopeNote</p>
+    <dl class="metrics report-metrics">
+        <div><dt>На начало</dt><dd>@GameText.Money(Report.OpeningCash)</dd></div>
+        <div><dt>Изменение кассы</dt><dd>@GameText.SignedMoney(Report.CashDelta)</dd></div>
+        <div><dt>На конец</dt><dd>@GameText.Money(Report.ClosingCash)</dd></div>
+        <div class="metric-primary"><dt>Прибыль</dt><dd>@GameText.SignedMoney(Report.Profit)</dd></div>
+    </dl>
+    <div class="report-columns">
+        <div>
+            <h3>Прибыль</h3>
+            <dl class="definition-grid">
+                <div><dt>Выручка</dt><dd>@GameText.Money(Report.Revenue)</dd></div>
+                <div><dt>Себестоимость проданного</dt><dd>@GameText.Money(Report.CostOfGoods)</dd></div>
+                <div><dt>Начислено за работу точки</dt><dd>@GameText.Money(Report.OperatingCost)</dd></div>
+                <div><dt>Разовые расходы</dt><dd>@GameText.Money(Report.OneOffCost)</dd></div>
+            </dl>
+            <p class="field-note">Из выручки вычитаются себестоимость, начисления и разовые расходы.</p>
+        </div>
+        <div>
+            <h3>Спрос</h3>
+            <dl class="definition-grid">
+                <div><dt>Запрошено</dt><dd>@Report.Demand.RequestedUnits шт.</dd></div>
+                <div><dt>Продано</dt><dd>@Report.Demand.SoldUnits шт.</dd></div>
+                <div><dt>Дефицит</dt><dd>@Report.Demand.LostStockUnits шт.</dd></div>
+                <div><dt>Потеряно в очереди</dt><dd>@Report.Demand.LostQueueUnits шт.</dd></div>
+                <div><dt>Ещё ожидают</dt><dd>@Report.Demand.WaitingUnits шт.</dd></div>
+                <div><dt>Отказы из-за цены</dt><dd>@Report.Demand.PriceRefusedUnits шт.</dd></div>
+            </dl>
+            @if (!Report.Demand.CompleteCoverage)
+            {
+                <p class="field-note">Подробные наблюдения сохранены с дня @GameText.Day(Report.DetailedDemandSinceGameMilliseconds).</p>
+            }
+            else if (!Report.Demand.Reconciles)
+            {
+                <p class="field-error">В выбранном интервале спрос и исходы покупок расходятся.</p>
+            }
+        </div>
+    </div>
+    <details class="report-detail">
+        <summary>Движение денег и кошелёк</summary>
+        <dl class="definition-grid">
+            <div><dt>Оплачено поставок</dt><dd>@GameText.Money(Report.PurchasePayments)</dd></div>
+            <div><dt>Оплачено расходов</dt><dd>@GameText.Money(Report.ExpensePayments)</dd></div>
+            <div><dt>Погашено долга</dt><dd>@GameText.Money(Report.DebtPayments)</dd></div>
+            <div><dt>Задолженность на начало / конец</dt><dd>@GameText.Money(Report.OpeningDebt) / @GameText.Money(Report.ClosingDebt)</dd></div>
+            <div><dt>Изъято владельцем</dt><dd>@GameText.Money(Report.Withdrawals)</dd></div>
+            <div><dt>Вклад из кошелька</dt><dd>@GameText.Money(Report.OwnerContributions)</dd></div>
+            <div><dt>Вклад с подработки</dt><dd>@GameText.Money(Report.ExternalContributions)</dd></div>
+            <div><dt>Переводы в точки / из точек</dt><dd>@GameText.Money(Report.TransfersIn) / @GameText.Money(Report.TransfersOut)</dd></div>
+            <div><dt>Кошелёк на начало / конец</dt><dd>@GameText.Money(Report.OpeningWallet) / @GameText.Money(Report.ClosingWallet)</dd></div>
+        </dl>
+    </details>
+    <details class="report-detail">
+        <summary>Сверка товара по точкам</summary>
+        @if (Report.Stock.Count == 0)
+        {
+            <p class="muted">За выбранный период сведений об остатках нет.</p>
+        }
+        else
+        {
+            <div class="table-scroll" tabindex="0" aria-label="Сверка остатка">
+                <table>
+                    <thead><tr><th scope="col">Точка и товар</th><th scope="col" class="number">На начало</th>
+                        <th scope="col" class="number">Принято</th><th scope="col" class="number">Продано</th>
+                        <th scope="col" class="number">На конец</th><th scope="col">Сверка</th></tr></thead>
+                    <tbody>
+                        @foreach (var stock in Report.Stock)
+                        {
+                            <tr><th scope="row">@StoreName(stock.StoreId) · @stock.ProductName</th>
+                                <td class="number">@stock.OpeningStock</td><td class="number">@stock.ReceivedUnits</td>
+                                <td class="number">@stock.SoldUnits</td><td class="number">@stock.ClosingStock</td>
+                                <td>@(stock.Reconciles ? "Сходится" : "Расхождение")</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </details>
+    <details class="report-detail">
+        <summary>Итоги завершённых смен</summary>
+        @if (Report.Days.Count == 0)
+        {
+            <p class="muted">В этом интервале пока нет завершённых смен.</p>
+        }
+        else
+        {
+            <div class="table-scroll" tabindex="0" aria-label="Итоги дней">
+                <table>
+                    <thead><tr><th scope="col">День и точка</th><th scope="col" class="number">Выручка</th>
+                        <th scope="col" class="number">Прибыль</th><th scope="col" class="number">Касса на конец</th></tr></thead>
+                    <tbody>
+                        @foreach (var day in Report.Days.OrderByDescending(entry => entry.TradingDay))
+                        {
+                            <tr><th scope="row">@day.TradingDay · @StoreName(day.StoreId)</th>
+                                <td class="number">@GameText.Money(day.Revenue)</td><td class="number">@GameText.SignedMoney(day.Profit)</td>
+                                <td class="number">@GameText.Money(day.ClosingCash)</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </details>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public BusinessReportDto Report { get; set; } = default!;
+    [Parameter] public IReadOnlyList<StoreDto> Stores { get; set; } = [];
+
+    private string StoreName(string id) =>
+        Stores.FirstOrDefault(store => store.Id == id)?.Name ?? GameText.StoreName(id);
+}

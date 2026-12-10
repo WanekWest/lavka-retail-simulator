@@ -1,0 +1,133 @@
+<div class="scene">
+    @if (!ZonesOnly)
+    {
+    <div class="@(StillScene ? "shop-floor scene-still" : "shop-floor")" aria-hidden="true">
+        <div class="floor-geometry">
+            <span class="floor-backwall"></span>
+            <span class="floor-window"></span>
+            <span class="floor-counter"></span>
+            <span class="floor-crate"></span>
+        </div>
+        <img class="shop-art" src="@BackgroundPath" alt="" hidden="@_backgroundMissing"
+             @onerror="() => _backgroundMissing = true" />
+
+        <div class="display-sections">
+            @foreach (var product in Store.Products.Where(item => item.Unlocked))
+            {
+                <span @key="product.Id" class="@ShelfClass(product)">
+                    <span></span><span></span><span></span>
+                </span>
+            }
+        </div>
+
+        @for (var index = 0; index < Math.Min(Store.Queue.Count, 6); index++)
+        {
+            var customer = Store.Queue[index];
+            <span @key="customer.Id" class="shopper" style="@($"--slot:{index}")">
+                @if (_shopperMissing)
+                {
+                    <span class="shopper-fallback"></span>
+                }
+                else
+                {
+                    <img src="art/shopper.png" alt="" @onerror="() => _shopperMissing = true" />
+                }
+            </span>
+        }
+
+        @if (RecentlyServedSequence is long receipt)
+        {
+            <span @key="receipt" class="shopper shopper-departing">
+                @if (_shopperMissing)
+                {
+                    <span class="shopper-fallback"></span>
+                }
+                else
+                {
+                    <img src="art/shopper.png" alt="" @onerror="() => _shopperMissing = true" />
+                }
+            </span>
+        }
+
+        <span class="floor-label floor-label-cashier">Касса</span>
+        @if (Store.Orders.Count > 0)
+        {
+            <span class="floor-label floor-label-delivery">Поставка в пути</span>
+        }
+    </div>
+
+    }
+
+    <div class="scene-state">
+        <div>
+            <span class="state-dot" aria-hidden="true"></span>
+            <strong>Очередь у кассы</strong>
+            <span class="scene-queue-count">@Store.Queue.Count / @Store.QueueCapacity</span>
+        </div>
+        @if (Store.Queue.Count > 0)
+        {
+            <span>Первый покупатель: @CustomerProduct(Store.Queue[0])</span>
+            @if (Store.Queue.Count > 6 && !ZonesOnly)
+            {
+                <span>В сцене показана часть очереди.</span>
+            }
+        }
+        else if (RecentlyServedSequence is not null)
+        {
+            <span>Покупатель рассчитался</span>
+        }
+        else
+        {
+            <span>Касса свободна</span>
+        }
+    </div>
+
+    <div class="shelf-list" aria-label="Товары на полках">
+        @foreach (var product in Store.Products.Where(item => item.Unlocked))
+        {
+            <button @key="product.Id" class="shelf-button" type="button"
+                    aria-pressed="@(product.Id == SelectedProductId ? "true" : "false")"
+                    @onclick="() => ProductSelected.InvokeAsync(product.Id)">
+                <span class="@StockBadge(product)" aria-hidden="true"></span>
+                <span>@product.Name</span>
+                <strong>@(product.Stock == 0 ? "Нет" : $"{product.Stock} шт.")</strong>
+            </button>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public StoreDto Store { get; set; } = default!;
+    [Parameter] public string? SelectedProductId { get; set; }
+    [Parameter] public EventCallback<string> ProductSelected { get; set; }
+    [Parameter] public long? RecentlyServedSequence { get; set; }
+    [Parameter] public bool ZonesOnly { get; set; }
+    [Parameter] public bool StillScene { get; set; }
+
+    private string BackgroundPath => Store.Stage switch
+    {
+        "shop" => "art/shop-background.png",
+        "branch" => "art/branch-background.png",
+        _ => "art/kiosk-background.png"
+    };
+
+    private bool _backgroundMissing;
+    private bool _shopperMissing;
+
+    private string CustomerProduct(CustomerDto customer) =>
+        Store.Products.FirstOrDefault(product => product.Id == customer.ProductId)?.Name ?? "товар";
+
+    private static string ShelfClass(ProductDto product) => product.Stock switch
+    {
+        0 => "display-shelf display-empty",
+        <= 3 => "display-shelf display-low",
+        _ => "display-shelf"
+    };
+
+    private static string StockBadge(ProductDto product) => product.Stock switch
+    {
+        0 => "stock-marker stock-empty",
+        <= 3 => "stock-marker stock-low",
+        _ => "stock-marker"
+    };
+}

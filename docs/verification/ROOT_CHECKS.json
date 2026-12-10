@@ -1,0 +1,181 @@
+{
+  "scope": "Structural/package checks performed by this script only; executable results are separate in RUNTIME_RESULTS.json",
+  "runtime_evidence": "docs/verification/RUNTIME_RESULTS.json",
+  "solution_projects": 5,
+  "project_graph_acyclic": true,
+  "economy_sha256": "1300f150d00ee81b59a818baadde711c8caa74eef18dc529c05de3180786d2dd",
+  "runtime_art_hashes_match": true,
+  "local_markdown_links_checked": 247,
+  "broken_local_links": [],
+  "sqlite_raw_migration": {
+    "engine_version": "3.53.1",
+    "migration_files": [
+      "src/Lavka.Server/Persistence/GameDatabase.cs",
+      "src/Lavka.Server/Persistence/FullSchema.cs"
+    ],
+    "tables": [
+      "AdminReceipts",
+      "BackupCatalog",
+      "GameSettings",
+      "History",
+      "Ledger",
+      "Receipts",
+      "Saves",
+      "ScenarioRuns"
+    ],
+    "indexes": [
+      "IX_History_Scope_Stream_Site_Day_Seq",
+      "IX_History_Scope_Stream_Sku_Seq",
+      "IX_Ledger_ProductId_Sequence",
+      "IX_Ledger_TradingDay_Sequence",
+      "IX_Ledger_Type_Sequence"
+    ],
+    "integrity_check": "ok",
+    "foreign_key_violations": [],
+    "executed_through_ef": false
+  },
+  "syntax_checks": {
+    "bash": {
+      "scripts/start.sh": {
+        "exit_code": 0,
+        "stderr": ""
+      },
+      "scripts/verify.sh": {
+        "exit_code": 0,
+        "stderr": ""
+      },
+      "packaging/run-game.sh": {
+        "exit_code": 0,
+        "stderr": ""
+      }
+    },
+    "presence_js": {
+      "exit_code": 0,
+      "stderr": ""
+    }
+  },
+  "test_inventory": {
+    "tests/Lavka.Tests/Domain/GameEngineTests.cs": {
+      "facts": 9,
+      "theory_methods": 1,
+      "inline_rows": 3,
+      "declared_cases": 12,
+      "executed_by_this_script": false
+    },
+    "tests/Lavka.Tests/Domain/NetworkAndLearningTests.cs": {
+      "facts": 12,
+      "theory_methods": 1,
+      "inline_rows": 3,
+      "declared_cases": 15,
+      "executed_by_this_script": false
+    },
+    "tests/Lavka.Tests/Server/AcceptanceBoundaryTests.cs": {
+      "facts": 5,
+      "theory_methods": 0,
+      "inline_rows": 0,
+      "declared_cases": 5,
+      "executed_by_this_script": false
+    },
+    "tests/Lavka.Tests/Server/AcceptanceClosureTests.cs": {
+      "facts": 5,
+      "theory_methods": 0,
+      "inline_rows": 0,
+      "declared_cases": 5,
+      "executed_by_this_script": false
+    },
+    "tests/Lavka.Tests/Server/AcceptanceEvidenceTests.cs": {
+      "facts": 2,
+      "theory_methods": 0,
+      "inline_rows": 0,
+      "declared_cases": 2,
+      "executed_by_this_script": false
+    },
+    "tests/Lavka.Tests/Server/AcceptanceFinalTests.cs": {
+      "facts": 3,
+      "theory_methods": 1,
+      "inline_rows": 2,
+      "declared_cases": 5,
+      "executed_by_this_script": false
+    },
+    "tests/Lavka.Tests/Server/FullWorldTests.cs": {
+      "facts": 4,
+      "theory_methods": 0,
+      "inline_rows": 0,
+      "declared_cases": 4,
+      "executed_by_this_script": false
+    },
+    "tests/Lavka.Tests/Server/LegacyBackupAcceptanceTests.cs": {
+      "facts": 1,
+      "theory_methods": 0,
+      "inline_rows": 0,
+      "declared_cases": 1,
+      "executed_by_this_script": false
+    },
+    "tests/Lavka.Tests/Server/LifecycleTests.cs": {
+      "facts": 1,
+      "theory_methods": 0,
+      "inline_rows": 0,
+      "declared_cases": 1,
+      "executed_by_this_script": false
+    },
+    "tests/Lavka.Tests/Server/LocalGameTests.cs": {
+      "facts": 6,
+      "theory_methods": 1,
+      "inline_rows": 3,
+      "declared_cases": 9,
+      "executed_by_this_script": false
+    },
+    "tests/Lavka.Tests/Server/ProgressionAcceptanceTests.cs": {
+      "facts": 1,
+      "theory_methods": 0,
+      "inline_rows": 0,
+      "declared_cases": 1,
+      "executed_by_this_script": false
+    },
+    "tests/Lavka.Tests/Server/ReviewedBoundaryTests.cs": {
+      "facts": 2,
+      "theory_methods": 3,
+      "inline_rows": 10,
+      "declared_cases": 12,
+      "executed_by_this_script": false
+    }
+  },
+  "possible_secret_files": [],
+  "direct_package_references": [
+    {
+      "project": "Lavka.Server.csproj",
+      "Include": "Microsoft.AspNetCore.Components.WebAssembly.Server",
+      "Version": "$(AspNetVersion)"
+    },
+    {
+      "project": "Lavka.Server.csproj",
+      "Include": "Microsoft.EntityFrameworkCore.Sqlite",
+      "Version": "$(EntityFrameworkVersion)"
+    },
+    {
+      "project": "Lavka.Client.csproj",
+      "Include": "Microsoft.AspNetCore.Components.WebAssembly",
+      "Version": "$(AspNetVersion)"
+    },
+    {
+      "project": "Lavka.Client.csproj",
+      "Include": "Microsoft.AspNetCore.SignalR.Client",
+      "Version": "$(AspNetVersion)"
+    },
+    {
+      "project": "Lavka.Tests.csproj",
+      "Include": "xunit.v3.mtp-v2",
+      "Version": "4.0.2"
+    },
+    {
+      "project": "Lavka.Tests.csproj",
+      "Include": "Microsoft.AspNetCore.Mvc.Testing",
+      "Version": "$(AspNetVersion)"
+    }
+  ],
+  "dotnet_in_path": false,
+  "csharp_compilation_executed_by_this_script": false,
+  "xunit_executed_by_this_script": false,
+  "browser_acceptance_executed_by_this_script": false,
+  "status": "pass_with_explicit_scope"
+}

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../Lavka.Domain/Lavka.Domain.csproj" />
+    <ProjectReference Include="../Lavka.Contracts/Lavka.Contracts.csproj" />
+    <ProjectReference Include="../Lavka.Client/Lavka.Client.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="$(AspNetVersion)" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="$(EntityFrameworkVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="Data/economy.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

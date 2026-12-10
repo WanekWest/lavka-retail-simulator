@@ -1,0 +1,1 @@
+BLOCKED: install the official .NET 10 SDK, then run this script again.

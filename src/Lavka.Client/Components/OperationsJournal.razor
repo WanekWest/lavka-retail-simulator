@@ -1,0 +1,330 @@
+@implements IDisposable
+@inject GameApiClient Api
+
+<form class="journal-filters panel" @onsubmit="ApplyAsync" @onsubmit:preventDefault="true">
+    <label>Точка
+        <select @bind="_storeId">
+            <option value="">Вся сеть</option>
+            @foreach (var store in FilterStores)
+            {
+                <option value="@store.Id">@store.Name</option>
+            }
+        </select>
+    </label>
+    <label>Тип операции
+        <select @bind="_type">
+            <option value="">Все типы</option>
+            @foreach (var type in GameText.OperationTypes)
+            {
+                <option value="@type.Type">@type.Label</option>
+            }
+        </select>
+    </label>
+    <label>Товар
+        <select @bind="_productId">
+            <option value="">Все товары</option>
+            @foreach (var product in FilterProducts)
+            {
+                <option value="@product.Id">@product.Name</option>
+            }
+        </select>
+    </label>
+    <label>С дня
+        <input type="number" min="1" step="1" inputmode="numeric" placeholder="Начало игры" @bind="_fromDay" />
+    </label>
+    <label>По день
+        <input type="number" min="1" step="1" inputmode="numeric" placeholder="Текущий день" @bind="_toDay" />
+    </label>
+    <label class="journal-search">Поиск
+        <input type="search" placeholder="Товар, код, номер операции" @bind="_query" />
+    </label>
+    <button class="button button-primary" type="submit" disabled="@_loading">Применить</button>
+    @if (_page is not null)
+    {
+        <button class="button button-subtle" type="button" disabled="@_loading" @onclick="ReloadAsync">
+            @(LastSequence > _page.SnapshotSequence ? "Показать новые операции" : "Обновить срез")
+        </button>
+    }
+</form>
+
+@if (_relatedId is Guid related)
+{
+    <div class="notice notice-guide">
+        <span>Журнал по связи @related.ToString("D"). Чтобы открыть общий отчёт, уберите связь.</span>
+        <button class="button button-subtle" type="button" disabled="@_loading" @onclick="ClearRelationAsync">Убрать связь</button>
+    </div>
+}
+@if (_error is not null)
+{
+    <div class="notice notice-warning" role="status">
+        <span>@_error</span>
+        <button class="button button-subtle" type="button" disabled="@_loading" @onclick="ReloadAsync">Обновить срез</button>
+    </div>
+}
+@if (_loading)
+{
+    <p class="field-note" role="status">Загружаем данные учёта…</p>
+}
+
+@if (_page is OperationPageDto page)
+{
+    if (_relatedId is null)
+    {
+        <div class="panel-switches" role="group" aria-label="Представление учёта">
+            <button class="button button-subtle" type="button" aria-pressed="@(_showReport ? "true" : "false")"
+                    @onclick="() => _showReport = true">Отчёт и сверка</button>
+            <button class="button button-subtle" type="button" aria-pressed="@(!_showReport ? "true" : "false")"
+                    @onclick="() => _showReport = false">Журнал операций</button>
+        </div>
+    }
+    if (_relatedId is null && _showReport && _report is BusinessReportDto report)
+    {
+        <BusinessReport Report="report" Stores="Stores" />
+    }
+    else
+    {
+        <dl class="metrics journal-metrics" aria-label="Итоги отфильтрованных операций">
+            <div><dt>Операции в выборке</dt><dd>@(page.TotalCount)</dd></div>
+            <div><dt>Движение кассы в выборке</dt><dd>@GameText.SignedMoney(page.CashDelta)</dd></div>
+            <div><dt>Выручка в выборке</dt><dd>@GameText.Money(page.Revenue)</dd></div>
+            <div><dt>Прибыль в выборке</dt><dd>@GameText.SignedMoney(page.Profit)</dd></div>
+        </dl>
+        if (_selected is OperationDto selected)
+        {
+            <OperationDetails @key="selected.Id" Operation="selected" StoreName="@DisplayStore(selected.StoreId)"
+                              Close="() => _selected = null" />
+            if (selected.RelatedId is Guid operationLink && operationLink != _relatedId)
+            {
+                <button class="button button-subtle journal-link" type="button" @onclick="() => OpenRelationAsync(operationLink)">
+                    Связанные операции
+                </button>
+            }
+        }
+
+        if (page.Items.Count == 0)
+        {
+            <p class="panel">По выбранным условиям операций нет.</p>
+        }
+        else
+        {
+            <div class="table-scroll" tabindex="0" aria-label="Журнал операций">
+                <table>
+                    <thead>
+                        <tr><th scope="col">Время</th><th scope="col">Операция</th><th scope="col">Точка и товар</th>
+                            <th scope="col" class="number">Запас</th><th scope="col" class="number">Деньги</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var entry in page.Items)
+                        {
+                            <tr @key="entry.Sequence">
+                                <td><span class="nowrap">@entry.TradingDay · @GameText.Clock(entry)</span></td>
+                                <th scope="row">
+                                    <button type="button" class="row-action" @onclick="() => _selected = entry">
+                                        @GameText.OperationLabel(entry.Type)
+                                    </button>
+                                </th>
+                                <td>@DisplayStore(entry.StoreId) · @(entry.ProductName ?? "Без товара")</td>
+                                <td class="number">@(entry.QuantityDelta == 0 ? "—" : GameText.SignedUnits(entry.QuantityDelta))</td>
+                                <td class="number">@(entry.CashDelta == 0 ? "—" : GameText.SignedMoney(entry.CashDelta))</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="pager" aria-label="Страницы журнала">
+                <button class="button button-subtle" type="button" @onclick="PreviousAsync"
+                        disabled="@(_loading || _previous.Count == 0)">Назад</button>
+                <span>Страница @(_previous.Count + 1)</span>
+                <button class="button button-subtle" type="button" @onclick="NextAsync"
+                        disabled="@(_loading || page.NextBeforeSequence is null)">Дальше</button>
+            </div>
+        }
+    }
+}
+
+@code {
+    [Parameter] public IReadOnlyList<StoreDto> Stores { get; set; } = [];
+    [Parameter] public string? InitialStoreId { get; set; }
+    [Parameter] public Guid? Epoch { get; set; }
+    [Parameter] public Guid? ScenarioId { get; set; }
+    [Parameter] public Guid? InitialRelatedId { get; set; }
+    [Parameter] public string? InitialSearch { get; set; }
+    [Parameter] public string? InitialType { get; set; }
+    [Parameter] public int? FromDay { get; set; }
+    [Parameter] public int? ToDay { get; set; }
+    [Parameter] public long LastSequence { get; set; }
+
+    private readonly Stack<long?> _previous = new();
+    private readonly CancellationTokenSource _stop = new();
+    private ReportQueryDto _active = new();
+    private ReportQueryDto? _lastRequested;
+    private Guid? _lastRelated;
+    private Guid? _relatedId;
+    private string _storeId = "";
+    private string _type = "";
+    private string _productId = "";
+    private string _fromDay = "";
+    private string _toDay = "";
+    private string _query = "";
+    private string? _error;
+    private long? _before;
+    private bool _loading;
+    private bool _disposed;
+    private bool _showReport = true;
+    private BusinessReportDto? _report;
+    private OperationPageDto? _page;
+    private OperationDto? _selected;
+
+    private IEnumerable<(string Id, string Name)> FilterStores =>
+        Stores.Select(store => (Id: store.Id, Name: store.Name))
+            .Concat((_report?.Stock ?? []).Select(stock => (Id: stock.StoreId, Name: DisplayStore(stock.StoreId))))
+            .DistinctBy(store => store.Id);
+
+    private IEnumerable<(string Id, string Name)> FilterProducts =>
+        Stores.SelectMany(store => store.Products).Where(product => product.Unlocked)
+            .Select(product => (Id: product.Id, Name: product.Name))
+            .Concat((_report?.Stock ?? []).Select(stock => (Id: stock.ProductId, Name: stock.ProductName)))
+            .DistinctBy(product => product.Id);
+
+    protected override Task OnInitializedAsync()
+    {
+        _storeId = InitialStoreId ?? "";
+        _fromDay = FromDay?.ToString() ?? "";
+        _toDay = ToDay?.ToString() ?? "";
+        _query = InitialSearch ?? "";
+        _type = InitialType ?? "";
+        _relatedId = InitialRelatedId;
+        _showReport = _relatedId is null && InitialSearch is null && InitialType is null;
+        return ApplyAsync();
+    }
+
+    private string DisplayStore(string id) =>
+        Stores.FirstOrDefault(store => store.Id == id)?.Name ?? GameText.StoreName(id);
+
+    private async Task ApplyAsync()
+    {
+        if (!TryDay(_fromDay, out var from) || !TryDay(_toDay, out var to)
+            || (from.HasValue && to.HasValue && from.Value > to.Value))
+        {
+            _error = "Укажите положительные номера дней. Конец периода должен быть не раньше начала.";
+            return;
+        }
+        var filter = new ReportQueryDto(Blank(_storeId), from, to, Epoch: Epoch, ProductId: Blank(_productId),
+            Type: Blank(_type), Q: Blank(_query));
+        await OpenSliceAsync(filter, _relatedId);
+    }
+
+    private Task ReloadAsync() => OpenSliceAsync(
+        (_lastRequested ?? _active) with { Snapshot = null, ViewId = null },
+        _lastRequested is null ? _relatedId : _lastRelated);
+
+    private async Task OpenSliceAsync(ReportQueryDto query, Guid? relation)
+    {
+        if (_loading || _disposed)
+            return;
+        _loading = true;
+        _error = null;
+        _lastRequested = query;
+        _lastRelated = relation;
+        try
+        {
+            var page = await Api.GetOperationsAsync(query, null, relation, ScenarioId, _stop.Token);
+            var pinned = query with { Snapshot = page.SnapshotSequence, ViewId = page.ViewId };
+            BusinessReportDto? report = null;
+            if (relation is null)
+            {
+                report = await Api.GetReportAsync(pinned, ScenarioId, _stop.Token);
+                if (report.ViewId != page.ViewId || report.SnapshotSequence != page.SnapshotSequence)
+                {
+                    _error = "Журнал и отчёт получены из разных срезов. Обновите данные.";
+                    return;
+                }
+            }
+            else
+            {
+                _showReport = false;
+            }
+            _active = pinned;
+            _report = report;
+            _page = page;
+            _before = null;
+            _relatedId = relation;
+            _selected = null;
+            _previous.Clear();
+        }
+        catch (GameApiException error) { _error = error.Message; }
+        catch (Exception error) when (GameApiClient.IsConnectionFailure(error))
+        {
+            if (!_disposed) _error = "Учёт недоступен. Можно повторить запрос.";
+        }
+        finally { _loading = false; }
+    }
+
+    private Task OpenRelationAsync(Guid id)
+    {
+        _storeId = _productId = _type = _query = _fromDay = _toDay = "";
+        var filter = _active with { StoreId = null, ProductId = null, Type = null, Q = null, FromDay = null, ToDay = null,
+            Snapshot = null, ViewId = null };
+        return OpenSliceAsync(filter, id);
+    }
+
+    private Task ClearRelationAsync() =>
+        OpenSliceAsync(_active with { Snapshot = null, ViewId = null }, null);
+
+    private async Task NextAsync()
+    {
+        if (_page?.NextBeforeSequence is not long next)
+            return;
+        var old = _before;
+        if (await ReadPageAsync(next))
+            _previous.Push(old);
+    }
+
+    private async Task PreviousAsync()
+    {
+        if (_previous.TryPeek(out var previous) && await ReadPageAsync(previous))
+            _previous.Pop();
+    }
+
+    private async Task<bool> ReadPageAsync(long? before)
+    {
+        if (_loading || _disposed)
+            return false;
+        _loading = true;
+        _error = null;
+        try
+        {
+            _page = await Api.GetOperationsAsync(_active, before, _relatedId, ScenarioId, _stop.Token);
+            _before = before;
+            _selected = null;
+            return true;
+        }
+        catch (GameApiException error) { _error = error.Message; }
+        catch (Exception error) when (GameApiClient.IsConnectionFailure(error))
+        {
+            if (!_disposed) _error = "Следующая страница недоступна. Повторите запрос.";
+        }
+        finally { _loading = false; }
+        return false;
+    }
+
+    private static string? Blank(string value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    private static bool TryDay(string value, out int? day)
+    {
+        day = null;
+        if (string.IsNullOrWhiteSpace(value))
+            return true;
+        if (!int.TryParse(value, out var number) || number < 1)
+            return false;
+        day = number;
+        return true;
+    }
+
+    public void Dispose()
+    {
+        _disposed = true;
+        _stop.Cancel();
+        _stop.Dispose();
+    }
+}

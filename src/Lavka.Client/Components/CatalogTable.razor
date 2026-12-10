@@ -1,0 +1,131 @@
+@implements IDisposable
+@inject GameApiClient Api
+
+<div class="stack">
+    <form class="journal-filters panel" @onsubmit="SearchAsync" @onsubmit:preventDefault="true">
+        <label class="journal-search">Найти товар
+            <input type="search" placeholder="Название или код" @bind="_query" />
+        </label>
+        <label>Остаток
+            <select @bind="_availability">
+                <option value="">Все товары</option><option value="in-stock">В наличии</option><option value="out">Пустые полки</option>
+            </select>
+        </label>
+        <button class="button button-subtle" type="submit" disabled="@_loading">Найти</button>
+        @if (_matched is not null)
+        {
+            <button class="button button-subtle" type="button" @onclick="Clear">Сбросить поиск</button>
+        }
+    </form>
+
+    @if (_error is not null)
+    {
+        <p class="notice notice-warning" role="status">@_error</p>
+    }
+    @if (_loading)
+    {
+        <p class="field-note" role="status">Ищем товары…</p>
+    }
+
+    @if (VisibleProducts.Count == 0)
+    {
+        <p class="panel">По выбранным условиям товаров нет.</p>
+    }
+    else
+    {
+        <div class="table-scroll" tabindex="0" aria-label="Таблица товаров">
+            <table>
+                <thead><tr><th scope="col">Товар</th><th scope="col" class="number">Остаток</th>
+                    <th scope="col" class="number">В пути</th><th scope="col" class="number">Закупка</th>
+                    <th scope="col" class="number">Цена</th></tr></thead>
+                <tbody>
+                    @foreach (var item in VisibleProducts)
+                    {
+                        <tr @key="item.Id">
+                            <th scope="row">
+                                @if (item.Unlocked)
+                                {
+                                    <button class="row-action" type="button" aria-pressed="@(item.Id == SelectedProductId ? "true" : "false")"
+                                            @onclick="() => Select.InvokeAsync(item.Id)">@item.Name</button>
+                                }
+                                else
+                                {
+                                    <span>@item.Name</span>
+                                }
+                                <span class="sku-code">@item.Id</span>
+                            </th>
+                            <td class="number">@(item.Unlocked ? item.Stock.ToString() : "Закрыто")</td>
+                            <td class="number">@(item.Unlocked ? item.Incoming.ToString() : "—")</td>
+                            <td class="number">@(item.Unlocked ? GameText.Money(item.Cost) : "—")</td>
+                            <td class="number">@(item.Unlocked ? GameText.Money(item.Price) : "—")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public StoreDto Store { get; set; } = default!;
+    [Parameter] public string? SelectedProductId { get; set; }
+    [Parameter] public EventCallback<string> Select { get; set; }
+
+    private readonly CancellationTokenSource _stop = new();
+    private HashSet<string>? _matched;
+    private string _query = "";
+    private string _availability = "";
+    private string? _error;
+    private bool _loading;
+    private bool _disposed;
+    private int _version;
+
+    private IReadOnlyList<ProductDto> VisibleProducts =>
+        Store.Products.Where(item => (_matched is null || _matched.Contains(item.Id)) && (_availability switch
+        {
+            "in-stock" => item.Unlocked && item.Stock > 0,
+            "out" => item.Unlocked && item.Stock == 0,
+            _ => true
+        })).ToArray();
+
+    private async Task SearchAsync()
+    {
+        if (_loading || _disposed) return;
+        if (string.IsNullOrWhiteSpace(_query))
+        {
+            Clear();
+            return;
+        }
+        _loading = true;
+        _error = null;
+        var version = ++_version;
+        try
+        {
+            var matches = await Api.GetProductsAsync(Store.Id, _query.Trim(), _stop.Token);
+            if (version == _version)
+                _matched = matches.Select(item => item.Id).ToHashSet(StringComparer.Ordinal);
+        }
+        catch (GameApiException error) { _error = error.Message; }
+        catch (Exception error) when (GameApiClient.IsConnectionFailure(error))
+        {
+            if (!_disposed) _error = "Поиск недоступен. Повторите запрос.";
+        }
+        finally { _loading = false; }
+    }
+
+    private void Clear()
+    {
+        _version++;
+        _matched = null;
+        _query = "";
+        _availability = "";
+        _error = null;
+    }
+
+    public void Dispose()
+    {
+        _disposed = true;
+        _stop.Cancel();
+        _stop.Dispose();
+    }
+}

@@ -1,0 +1,555 @@
+{
+  "dateUtc": "2026-12-09",
+  "environment": {
+    "distribution": "Debian 13",
+    "architecture": "x86_64",
+    "browser": "Chromium 156.0.8078.129",
+    "playwrightPython": "1.62.0",
+    "dotnetSdk": "10.0.405",
+    "dotnetRuntime": "10.0.16"
+  },
+  "browserChecks": [
+    {
+      "browserRun": "first",
+      "check": "first-launch",
+      "observed": {
+        "cash": 220000,
+        "stock": 38,
+        "unlocked": 5
+      },
+      "status": "passed",
+      "durationSeconds": 1.83
+    },
+    {
+      "browserRun": "first",
+      "check": "order-preview-refusal-reservation",
+      "observed": {
+        "orderId": "da15be0f-dc4a-4510-a8a9-f836872f5fb0",
+        "reserved": 32000,
+        "cash": 220000
+      },
+      "status": "passed",
+      "durationSeconds": 1.17
+    },
+    {
+      "browserRun": "first",
+      "check": "same-command-after-lost-response",
+      "observed": {
+        "requestId": "3674919a-1fc6-4315-a97b-727ce853d8cf",
+        "ordersAdded": 1
+      },
+      "status": "passed",
+      "durationSeconds": 0.61
+    },
+    {
+      "browserRun": "first",
+      "check": "price-sale-delivery-automation-full-day-learning",
+      "observed": {
+        "priceChanged": true,
+        "fullDayForecast": {
+          "baselineHundredths": 2600,
+          "currentHundredths": 2525,
+          "previousHundredths": 2600,
+          "version": 2,
+          "fullDaysUsed": 1,
+          "learnFromDay": 1,
+          "lastSampleDay": 1,
+          "lastObservedUnits": 23,
+          "acceptedToday": 0,
+          "priceRefusedToday": 0,
+          "formula": "(3 × прежние сотые + 1 × 100 × спрос + 2) div 4"
+        },
+        "resetForecast": {
+          "baselineHundredths": 2600,
+          "currentHundredths": 2600,
+          "previousHundredths": 2525,
+          "version": 3,
+          "fullDaysUsed": 0,
+          "learnFromDay": 3,
+          "lastSampleDay": null,
+          "lastObservedUnits": null,
+          "acceptedToday": 0,
+          "priceRefusedToday": 0,
+          "formula": "(3 × прежние сотые + 1 × 100 × спрос + 2) div 4"
+        }
+      },
+      "status": "passed",
+      "durationSeconds": 151.7
+    },
+    {
+      "browserRun": "first",
+      "check": "finance-and-progression",
+      "observed": {
+        "wallet": {
+          "balance": 0,
+          "totalWithdrawn": 0,
+          "totalRedeposited": 0
+        },
+        "options": [
+          {
+            "kind": "upgrade",
+            "title": "Расширить «У дома»",
+            "canExecute": false,
+            "conditions": [
+              {
+                "label": "Завершено торговых дней",
+                "current": 1,
+                "required": 2,
+                "unit": "дн.",
+                "met": false
+              },
+              {
+                "label": "Продано с открытия",
+                "current": 50,
+                "required": 100,
+                "unit": "шт.",
+                "met": false
+              },
+              {
+                "label": "Свободная касса с учётом резерва",
+                "current": 393400,
+                "required": 400000,
+                "unit": "коп.",
+                "met": false
+              },
+              {
+                "label": "Задолженность",
+                "current": 0,
+                "required": 0,
+                "unit": "коп.",
+                "met": true
+              },
+              {
+                "label": "Точка открыта",
+                "current": 1,
+                "required": 1,
+                "unit": "",
+                "met": true
+              }
+            ],
+            "expense": 240000,
+            "transferCapital": 0,
+            "minimumRemainingCash": 160000,
+            "resultCapacity": 320,
+            "resultProductCount": 10,
+            "firstDayFee": 22000,
+            "description": "Больше товаров и мест, выше поток покупателей, быстрее работает кассир."
+          }
+        ]
+      },
+      "status": "passed",
+      "durationSeconds": 0.55
+    },
+    {
+      "browserRun": "first",
+      "check": "backup-new-restore",
+      "observed": {
+        "backupId": "ba09a8fb-e95e-4b9b-b8f4-c8d49d108c9a",
+        "oldEpoch": "13669e75-0907-4e5e-a9ea-2f67775fa6e7",
+        "newEpoch": "72528162-a8c8-42d3-bb32-ad9037dc7f63",
+        "restoredEpoch": "ef6548ff-b78f-4dc0-8004-dc62c1d938fe"
+      },
+      "status": "passed",
+      "durationSeconds": 0.93
+    },
+    {
+      "browserRun": "first",
+      "check": "prepared-scenario-7",
+      "observed": {
+        "id": "95e2fa2a-362a-4645-8431-7318393dcc09",
+        "days": 7,
+        "source": "prepared-network",
+        "seed": 4815,
+        "operationCount": 2101,
+        "elapsedMilliseconds": 67
+      },
+      "status": "passed",
+      "durationSeconds": 5.36
+    },
+    {
+      "browserRun": "first",
+      "check": "prepared-scenario-30",
+      "observed": {
+        "id": "d0593459-e959-4f9b-8fcb-cd7b9e5d099e",
+        "days": 30,
+        "source": "prepared-network",
+        "seed": 4815,
+        "operationCount": 8866,
+        "elapsedMilliseconds": 137
+      },
+      "status": "passed",
+      "durationSeconds": 9.57
+    },
+    {
+      "browserRun": "first",
+      "check": "layout-keyboard-1440",
+      "observed": {
+        "widths": {
+          "Смена": {
+            "viewport": 1440,
+            "scroll": 1440
+          },
+          "Товары": {
+            "viewport": 1440,
+            "scroll": 1440
+          },
+          "Закупки": {
+            "viewport": 1440,
+            "scroll": 1440
+          },
+          "Учёт": {
+            "viewport": 1440,
+            "scroll": 1440
+          },
+          "Управление": {
+            "viewport": 1440,
+            "scroll": 1440
+          },
+          "Кошелёк": {
+            "viewport": 1440,
+            "scroll": 1440
+          },
+          "Развитие": {
+            "viewport": 1440,
+            "scroll": 1440
+          },
+          "Сохранения": {
+            "viewport": 1440,
+            "scroll": 1440
+          }
+        },
+        "keyboardFocus": {
+          "node": "BUTTON",
+          "text": "Понятно",
+          "visible": true,
+          "outline": "solid",
+          "width": "2px"
+        }
+      },
+      "status": "passed",
+      "durationSeconds": 2.2
+    },
+    {
+      "browserRun": "first",
+      "check": "same-origin-requests",
+      "observed": {
+        "externalRequests": 0
+      },
+      "status": "passed",
+      "durationSeconds": 0.0
+    },
+    {
+      "browserRun": "price",
+      "check": "queued-price-survives-price-change",
+      "observed": {
+        "product": "water",
+        "previousSale": {
+          "sequence": 9,
+          "id": "85fd7be2-4ab1-1e96-0e70-960fa69dd588",
+          "type": "sale",
+          "gameTimeMilliseconds": 1740000,
+          "tradingDay": 1,
+          "storeId": "home",
+          "productId": "water",
+          "productName": "Вода",
+          "quantityDelta": -1,
+          "cashDelta": 3900,
+          "revenueDelta": 3900,
+          "profitDelta": 2100,
+          "debtDelta": 0,
+          "cashAfter": 239100,
+          "stockAfter": 7,
+          "relatedId": "dd20b198-47e3-b436-662f-6808b3a2a780",
+          "description": "Продажа: Вода, 1 шт.",
+          "unitPrice": 3900,
+          "unitCost": 1800,
+          "walletDelta": 0,
+          "walletAfter": 0,
+          "source": "simulation",
+          "orderedQuantity": 0
+        },
+        "newSale": {
+          "sequence": 13,
+          "id": "3d796c12-f85a-85b4-1902-eb3fe7f3ded6",
+          "type": "sale",
+          "gameTimeMilliseconds": 3540000,
+          "tradingDay": 1,
+          "storeId": "home",
+          "productId": "water",
+          "productName": "Вода",
+          "quantityDelta": -1,
+          "cashDelta": 4000,
+          "revenueDelta": 4000,
+          "profitDelta": 2200,
+          "debtDelta": 0,
+          "cashAfter": 266200,
+          "stockAfter": 6,
+          "relatedId": "0c230875-d13d-2403-b5c1-cb91ed83b56a",
+          "description": "Продажа: Вода, 1 шт.",
+          "unitPrice": 4000,
+          "unitCost": 1800,
+          "walletDelta": 0,
+          "walletAfter": 0,
+          "source": "simulation",
+          "orderedQuantity": 0
+        }
+      },
+      "status": "passed",
+      "durationSeconds": 29.54
+    },
+    {
+      "browserRun": "recheck",
+      "check": "journal-filter-and-report",
+      "observed": {
+        "rows": 16,
+        "slice": "6d39fade-d44c-43ea-8e65-276ce742945b"
+      },
+      "status": "passed",
+      "durationSeconds": 0.87
+    },
+    {
+      "browserRun": "recheck",
+      "check": "offline-local-server",
+      "observed": {
+        "pausedClockUnchanged": true
+      },
+      "status": "passed",
+      "durationSeconds": 4.11
+    },
+    {
+      "browserRun": "recheck",
+      "check": "return-summary-after-paused-absence",
+      "observed": {
+        "absentMilliseconds": 8405,
+        "advance": 0
+      },
+      "status": "passed",
+      "durationSeconds": 10.1
+    },
+    {
+      "browserRun": "recheck",
+      "check": "layout-keyboard-360",
+      "observed": {
+        "widths": {
+          "Смена": {
+            "viewport": 360,
+            "scroll": 360
+          },
+          "Товары": {
+            "viewport": 360,
+            "scroll": 360
+          },
+          "Закупки": {
+            "viewport": 360,
+            "scroll": 360
+          },
+          "Учёт": {
+            "viewport": 360,
+            "scroll": 360
+          },
+          "Управление": {
+            "viewport": 360,
+            "scroll": 360
+          },
+          "Кошелёк": {
+            "viewport": 360,
+            "scroll": 360
+          },
+          "Развитие": {
+            "viewport": 360,
+            "scroll": 360
+          },
+          "Сохранения": {
+            "viewport": 360,
+            "scroll": 360
+          }
+        },
+        "keyboardFocus": {
+          "node": "BUTTON",
+          "text": "Понятно",
+          "visible": true,
+          "outline": "solid",
+          "width": "2px"
+        }
+      },
+      "status": "passed",
+      "durationSeconds": 0.88
+    },
+    {
+      "browserRun": "recheck",
+      "check": "layout-keyboard-320",
+      "observed": {
+        "widths": {
+          "Смена": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "Товары": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "Закупки": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "Учёт": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "Управление": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "Кошелёк": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "Развитие": {
+            "viewport": 320,
+            "scroll": 320
+          },
+          "Сохранения": {
+            "viewport": 320,
+            "scroll": 320
+          }
+        },
+        "keyboardFocus": {
+          "node": "BUTTON",
+          "text": "Понятно",
+          "visible": true,
+          "outline": "solid",
+          "width": "2px"
+        }
+      },
+      "status": "passed",
+      "durationSeconds": 0.99
+    },
+    {
+      "browserRun": "scenario-journal",
+      "check": "large-scenario-journal",
+      "observed": {
+        "rows": 19136,
+        "pageSize": 50,
+        "readMilliseconds": 75.7,
+        "firstPageBytes": 26709,
+        "viewId": "8b1f48ca-a4d2-4d61-96b0-a893b86b7dee"
+      },
+      "status": "passed",
+      "durationSeconds": 5.72
+    }
+  ],
+  "scenariosCreatedAndCompletedFromBrowser": [
+    {
+      "id": "95e2fa2a-362a-4645-8431-7318393dcc09",
+      "status": "completed",
+      "source": "prepared-network",
+      "seed": 4815,
+      "days": 7,
+      "operationCount": 2101,
+      "elapsedMilliseconds": 67,
+      "sqlJournalRows": 2288,
+      "sqlJournalRowsByKind": {
+        "arrears_payment": 14,
+        "delivery": 165,
+        "opening_cash": 2,
+        "opening_stock": 20,
+        "operating_expense": 14,
+        "order": 165,
+        "sale": 1908
+      }
+    },
+    {
+      "id": "d0593459-e959-4f9b-8fcb-cd7b9e5d099e",
+      "status": "completed",
+      "source": "prepared-network",
+      "seed": 4815,
+      "days": 30,
+      "operationCount": 8866,
+      "elapsedMilliseconds": 137,
+      "sqlJournalRows": 9580,
+      "sqlJournalRowsByKind": {
+        "arrears_payment": 60,
+        "delivery": 692,
+        "opening_cash": 2,
+        "opening_stock": 20,
+        "operating_expense": 60,
+        "order": 692,
+        "sale": 8054
+      }
+    },
+    {
+      "id": "2951d352-9713-450e-ba62-30d0153702e8",
+      "status": "completed",
+      "source": "prepared-network",
+      "seed": 4815,
+      "days": 60,
+      "operationCount": 17725,
+      "elapsedMilliseconds": 263,
+      "sqlJournalRows": 19136,
+      "sqlJournalRowsByKind": {
+        "arrears_payment": 120,
+        "delivery": 1389,
+        "opening_cash": 2,
+        "opening_stock": 20,
+        "operating_expense": 120,
+        "order": 1389,
+        "sale": 16096
+      }
+    },
+    {
+      "id": "876e80c7-69e1-48c8-9685-b9e1af0f1b17",
+      "status": "completed",
+      "source": "prepared-network",
+      "seed": 4815,
+      "days": 60,
+      "operationCount": 17725,
+      "elapsedMilliseconds": 595,
+      "sqlJournalRows": 19136,
+      "sqlJournalRowsByKind": {
+        "arrears_payment": 120,
+        "delivery": 1389,
+        "opening_cash": 2,
+        "opening_stock": 20,
+        "operating_expense": 120,
+        "order": 1389,
+        "sale": 16096
+      }
+    }
+  ],
+  "scenario60Determinism": {
+    "comparedColumns": [
+      "Stream",
+      "Seq",
+      "Kind",
+      "Json"
+    ],
+    "orderedScopes": [
+      {
+        "id": "2951d352-9713-450e-ba62-30d0153702e8",
+        "rows": 115465,
+        "sha256": "92b5b0607ec67a43898bd1a47fb3743b790a2850635b1d4778982821ab94bdd2"
+      },
+      {
+        "id": "876e80c7-69e1-48c8-9685-b9e1af0f1b17",
+        "rows": 115465,
+        "sha256": "92b5b0607ec67a43898bd1a47fb3743b790a2850635b1d4778982821ab94bdd2"
+      }
+    ]
+  },
+  "browserJournalSqlCrossCheck": {
+    "count": 16,
+    "cashKopecks": 123200,
+    "revenueKopecks": 123200,
+    "profitKopecks": 52800
+  },
+  "sqliteFileBytes": {
+    "initialDatabaseWith7_30_60DayRuns": 152600576,
+    "databaseWithAdditional60DayRun": 246894592
+  },
+  "externalHttpRequests": 0,
+  "browserPageErrors": 0,
+  "scopeNotes": [
+    "В ранних попытках уточнены локатор товара и ожидания при переходе на журнал, offline и подтверждении сводки.",
+    "Первую страницу большой истории проверили после обновления закреплённого среза завершённой копии."
+  ]
+}

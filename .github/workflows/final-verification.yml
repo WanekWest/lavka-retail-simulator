@@ -1,0 +1,47 @@
+name: Final verification
+
+# Deliberately manual: adding the source to a private repository does not start jobs.
+'on':
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: .NET 10 on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore, build, test and publish on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/verify.ps1
+      - name: Restore, build, test and publish on Linux
+        if: runner.os == 'Linux'
+        shell: bash
+        run: bash scripts/verify.sh
+      - name: Keep evidence and published files
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lavka-verification-${{ matrix.os }}
+          path: |
+            artifacts/verify.log
+            artifacts/test-results/
+            artifacts/publish/
+            src/**/packages.lock.json
+            tests/**/packages.lock.json
+          retention-days: 7
+          if-no-files-found: warn

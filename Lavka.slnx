@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Lavka.Contracts/Lavka.Contracts.csproj" />
+    <Project Path="src/Lavka.Domain/Lavka.Domain.csproj" />
+    <Project Path="src/Lavka.Server/Lavka.Server.csproj" />
+    <Project Path="src/Lavka.Client/Lavka.Client.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Lavka.Tests/Lavka.Tests.csproj" />
+  </Folder>
+</Solution>

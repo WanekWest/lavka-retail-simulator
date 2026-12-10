@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+  <ItemGroup>
+    <ProjectReference Include="../Lavka.Contracts/Lavka.Contracts.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="$(AspNetVersion)" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="$(AspNetVersion)" />
+  </ItemGroup>
+</Project>

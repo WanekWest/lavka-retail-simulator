@@ -1,0 +1,371 @@
+@implements IDisposable
+@inject GameApiClient Api
+
+<div class="panel automation-selector">
+    <label for="automation-product">Товар в точке «@Store.Name»</label>
+    <select id="automation-product" value="@_productId" @onchange="SelectAsync" disabled="@_loading">
+        @foreach (var choice in Store.Products.Where(item => item.Unlocked))
+        {
+            <option value="@choice.Id">@choice.Name</option>
+        }
+    </select>
+</div>
+
+@if (Selected is ProductDto product)
+{
+    <div class="finance-grid">
+        <section class="panel" aria-labelledby="reorder-title">
+            <h2 id="reorder-title">Автозаказ</h2>
+            @if (product.Rule is ReorderRuleDto rule)
+            {
+                <p class="muted">Действующее правило @(rule.Enabled ? "включено" : "выключено"). Проверка каждые 15 игровых минут.</p>
+                <form class="order-form" @onsubmit="SaveAsync" @onsubmit:preventDefault="true">
+                    <label class="checkbox-label"><input type="checkbox" @bind="_enabled" @bind:after="MarkRuleEdited" /> Пополнять автоматически</label>
+                    <label for="rule-threshold">Порог, шт.</label>
+                    <input id="rule-threshold" type="number" min="0" max="@(Store.Capacity - 1)" @bind="_threshold" @bind:event="oninput" @bind:after="MarkRuleEdited" />
+                    <p class="field-note">Рекомендуемый порог — @rule.RecommendedThreshold шт.</p>
+                    <label for="rule-coverage">Покрытие запаса</label>
+                    <select id="rule-coverage" @bind="_coverage" @bind:after="MarkRuleEdited">
+                        <option value="50">0,5 дня</option>
+                        <option value="100">1 день</option>
+                        <option value="150">1,5 дня</option>
+                        <option value="200">2 дня</option>
+                    </select>
+                    <dl class="definition-grid preview-values">
+                        <div><dt>На полке / в пути</dt><dd>@product.Stock / @product.Incoming шт.</dd></div>
+                        <div><dt>Текущая цель</dt><dd>@rule.TargetStock шт.</dd></div>
+                        @if (Draft(product) is { } draft)
+                        {
+                            <div><dt>Цель с новыми параметрами</dt><dd>@draft.Target шт.</dd></div>
+                            <div><dt>Запрос / доступно сейчас</dt><dd>@draft.Requested / @draft.Possible шт.</dd></div>
+                        }
+                    </dl>
+                    @if (_inputError is not null)
+                    {
+                        <p class="field-error" role="status">@_inputError</p>
+                    }
+                    @if (RuleDraftStale)
+                    {
+                        <p class="field-error" role="status">Черновик относится к предыдущей версии. Сохранённое правило: @(rule.Enabled ? "включено" : "выключено"), порог @rule.Threshold шт., покрытие @rule.CoveragePercent%.</p>
+                        <button class="button button-subtle" type="button" @onclick="UseCurrentRule">Загрузить текущее правило</button>
+                    }
+                    <button class="button button-primary" type="submit" disabled="@(!CanSend || RuleDraftStale)">Сохранить правило</button>
+                </form>
+            }
+            else
+            {
+                <p class="muted">Состояние правила для этого товара пока недоступно.</p>
+            }
+        </section>
+
+        <section class="panel" aria-labelledby="forecast-title">
+            <h2 id="forecast-title">Почему изменился прогноз</h2>
+            @if (product.Forecast is ForecastDto forecast)
+            {
+                <dl class="definition-grid">
+                    <div><dt>Базовый / прежний</dt><dd>@GameText.Forecast(forecast.BaselineHundredths) / @GameText.Forecast(forecast.PreviousHundredths) шт.</dd></div>
+                    <div><dt>Текущий прогноз в день</dt><dd>@GameText.Forecast(forecast.CurrentHundredths) шт.</dd></div>
+                    <div><dt>Полных смен в наблюдении</dt><dd>@forecast.FullDaysUsed</dd></div>
+                    <div><dt>Наблюдение за последнюю смену</dt><dd>@(forecast.LastObservedUnits is int count ? $"{count} шт. · день {forecast.LastSampleDay}" : "Пока нет полной смены")</dd></div>
+                    <div><dt>Запрошено сегодня</dt><dd>@forecast.AcceptedToday шт.</dd></div>
+                    <div><dt>Отказы из-за цены сегодня</dt><dd>@forecast.PriceRefusedToday шт.</dd></div>
+                    <div><dt>Обучение доступно с</dt><dd>День @forecast.LearnFromDay</dd></div>
+                </dl>
+                <p class="field-note">Вес новой полной смены — 25%. В наблюдение входят согласившиеся купить, включая потери очереди и дефицит.</p>
+                <p class="field-note">Прогноз задаёт целевой запас при следующей проверке правила.</p>
+                @if (_resetNotice is not null)
+                {
+                    <p class="field-error" role="status">@_resetNotice</p>
+                }
+                @if (_resetDraft is not null)
+                {
+                    <div class="confirmation">
+                        <p>Прогноз «@product.Name» в точке «@Store.Name» вернётся к @GameText.Forecast(forecast.BaselineHundredths) шт. Наблюдение продолжится со следующей полной смены.</p>
+                        <div class="button-group">
+                            <button class="button button-subtle" type="button" @onclick="() => _resetDraft = null">Отмена</button>
+                            <button class="button button-primary" type="button" disabled="@(!CanSend)" @onclick="ResetAsync">Подтвердить сброс</button>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <button class="button button-subtle" type="button" disabled="@(!CanSend)"
+                            @onclick="ConfirmReset">Сбросить адаптацию</button>
+                }
+            }
+            else
+            {
+                <p class="muted">Данные прогноза пока недоступны.</p>
+            }
+        </section>
+    </div>
+
+    <section class="panel automation-history" aria-labelledby="automation-history">
+        <div class="section-header">
+            <h2 id="automation-history">История по товару</h2>
+            <button class="button button-subtle" type="button" disabled="@_loading" @onclick="RefreshHistoryAsync">Обновить</button>
+        </div>
+        <div class="panel-switches" role="group" aria-label="Тип истории">
+            <button class="button button-subtle" type="button" disabled="@_loading" aria-pressed="@(!_forecastHistory ? "true" : "false")"
+                    @onclick="() => SwitchHistoryAsync(false)">Решения правила</button>
+            <button class="button button-subtle" type="button" disabled="@_loading" aria-pressed="@(_forecastHistory ? "true" : "false")"
+                    @onclick="() => SwitchHistoryAsync(true)">Обновления прогноза</button>
+        </div>
+        @if (_historyError is not null)
+        {
+            <p class="field-error" role="status">@_historyError</p>
+        }
+        @if (_loading)
+        {
+            <p class="field-note" role="status">Загружаем историю…</p>
+        }
+        else if (_forecastHistory && _changes is ForecastChangePageDto changes)
+        {
+            if (changes.Items.Count == 0)
+            {
+                <p class="muted">Обновлений прогноза пока нет.</p>
+            }
+            <ul class="incoming-list">
+                @foreach (var change in changes.Items)
+                {
+                    <li @key="change.Id">
+                        <strong>День @change.TradingDay · @(change.Type == "reset" ? "Сброс" : "Наблюдение")</strong>
+                        <span>@GameText.Forecast(change.PreviousHundredths) → @GameText.Forecast(change.CurrentHundredths) шт. · наблюдений @change.FullDaysUsed</span>
+                        @if (change.ObservedUnits is int observed)
+                        {
+                            <span>Запрошено за смену — @observed шт.</span>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+        else if (_decisions is RuleDecisionPageDto decisions)
+        {
+            if (decisions.Items.Count == 0)
+            {
+                <p class="muted">Для этого товара ещё нет записей автозаказа.</p>
+            }
+            <ul class="decision-list">
+                @foreach (var decision in decisions.Items)
+                {
+                    <li @key="decision.Id">
+                        <div>
+                            <strong>День @decision.TradingDay · @GameText.Clock(decision.GameTimeMilliseconds)</strong>
+                            <span>@(decision.OrderedQuantity == 0 ? "Пропущено" : decision.OrderedQuantity < decision.DesiredQuantity ? "Заказано меньше" : "Выполнено")</span>
+                        </div>
+                        <p>@decision.Reason</p>
+                        <p class="field-note">Порог @decision.Threshold, цель @decision.TargetStock, на полке @decision.Stock,
+                            в пути @decision.Incoming. Запрос @decision.DesiredQuantity, заказ @decision.OrderedQuantity шт.</p>
+                        <p class="field-note">Покрытие @decision.CoveragePercent%, прогноз @GameText.Forecast(decision.ForecastHundredths) шт.
+                            (версия @decision.ForecastVersion). Лимит места @decision.CapacityLimit, денег @decision.BudgetLimit шт.</p>
+                        @if (decision.OrderId is Guid order)
+                        {
+                            <button class="button button-subtle" type="button" @onclick="() => OpenOrder.InvokeAsync(order)">Заказ и поставка</button>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+        @if ((_forecastHistory ? _changes?.NextBeforeSequence : _decisions?.NextBeforeSequence) is long next)
+        {
+            <button class="button button-subtle" type="button" disabled="@_loading"
+                    @onclick="() => LoadHistoryAsync(next)">Следующая страница</button>
+        }
+    </section>
+}
+
+@code {
+    [Parameter, EditorRequired] public StoreDto Store { get; set; } = default!;
+    [Parameter] public string? InitialProductId { get; set; }
+    [Parameter] public Guid Epoch { get; set; }
+    [Parameter] public long CommandVersion { get; set; }
+    [Parameter] public bool CanSend { get; set; }
+    [Parameter] public EventCallback<PlayerAction> Execute { get; set; }
+    [Parameter] public EventCallback<Guid> OpenOrder { get; set; }
+
+    private readonly CancellationTokenSource _stop = new();
+    private string? _productId;
+    private bool _enabled;
+    private int _threshold;
+    private int _coverage = 100;
+    private ProductDraftStamp? _ruleDraft;
+    private ProductDraftStamp? _resetDraft;
+    private bool _ruleEdited;
+    private string? _resetNotice;
+    private bool _forecastHistory;
+    private bool _loading;
+    private bool _disposed;
+    private string? _inputError;
+    private string? _historyError;
+    private RuleDecisionPageDto? _decisions;
+    private ForecastChangePageDto? _changes;
+
+    private ProductDto? Selected => Store.Products.FirstOrDefault(item => item.Id == _productId && item.Unlocked);
+    private ProductDraftStamp? CurrentScope => Selected is ProductDto item
+        ? new(Epoch, CommandVersion, Store.Id, item.Id) : null;
+    private bool RuleDraftStale => _ruleDraft is not null && _ruleDraft != CurrentScope;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _productId = InitialProductId;
+        _productId = Selected?.Id ?? Store.Products.FirstOrDefault(item => item.Unlocked)?.Id;
+        UseCurrentRule();
+        await LoadHistoryAsync(null);
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (_ruleDraft is not null && CurrentScope is { } scope && _ruleDraft != scope)
+        {
+            if (!_ruleEdited || Selected?.Rule is { } current
+                && current.Enabled == _enabled && current.Threshold == _threshold && current.CoveragePercent == _coverage)
+                UseCurrentRule();
+        }
+        if (_resetDraft is not null && _resetDraft != CurrentScope)
+        {
+            _resetDraft = null;
+            _resetNotice = "Состояние изменилось. Подтвердите сброс заново.";
+        }
+    }
+
+    private async Task SelectAsync(ChangeEventArgs args)
+    {
+        _productId = args.Value?.ToString();
+        _resetDraft = null;
+        _resetNotice = null;
+        UseCurrentRule();
+        await LoadHistoryAsync(null);
+    }
+
+    private void UseCurrentRule()
+    {
+        _enabled = Selected?.Rule?.Enabled ?? false;
+        _threshold = Selected?.Rule?.Threshold ?? 0;
+        _coverage = Selected?.Rule?.CoveragePercent ?? 100;
+        _ruleDraft = CurrentScope;
+        _ruleEdited = false;
+        _inputError = null;
+    }
+
+    private void MarkRuleEdited()
+    {
+        _ruleEdited = true;
+        _inputError = null;
+    }
+
+    private (long Target, long Requested, long Possible)? Draft(ProductDto product)
+    {
+        if (product.Forecast is not ForecastDto forecast || _threshold < 0 || _threshold >= Store.Capacity)
+            return null;
+        var target = Math.Max(_threshold + 1L, (forecast.CurrentHundredths * (long)_coverage + 9_999) / 10_000);
+        var inventoryPosition = (long)product.Stock + product.Incoming;
+        var desired = _enabled && inventoryPosition <= _threshold ? Math.Max(0, target - inventoryPosition) : 0;
+        return (target, desired, Math.Min(desired, product.MaximumOrderQuantity));
+    }
+
+    private async Task SaveAsync()
+    {
+        if (!CanSend || _ruleDraft is not ProductDraftStamp draft || RuleDraftStale)
+            return;
+        if (_threshold < 0 || _threshold >= Store.Capacity || _coverage is not (50 or 100 or 150 or 200))
+        {
+            _inputError = $"Укажите порог от 0 до {Store.Capacity - 1} шт. и допустимое покрытие.";
+            return;
+        }
+        _inputError = null;
+        await Execute.InvokeAsync(new PlayerAction(GameCommands.Rule, draft.StoreId, draft.ProductId,
+            Enabled: _enabled, Threshold: _threshold, CoveragePercent: _coverage,
+            QuotedVersion: draft.CommandVersion, ExpectedEpoch: draft.Epoch));
+    }
+
+    private void ConfirmReset()
+    {
+        if (!CanSend)
+            return;
+        _resetNotice = null;
+        _resetDraft = CurrentScope;
+    }
+
+    private async Task ResetAsync()
+    {
+        if (!CanSend || _resetDraft is not ProductDraftStamp draft)
+            return;
+        _resetDraft = null;
+        if (draft != CurrentScope)
+        {
+            _resetNotice = "Состояние изменилось. Подтвердите сброс заново.";
+            return;
+        }
+        await Execute.InvokeAsync(new PlayerAction(GameCommands.ResetForecast, draft.StoreId, draft.ProductId,
+            QuotedVersion: draft.CommandVersion, ExpectedEpoch: draft.Epoch));
+        await SwitchHistoryAsync(true);
+    }
+
+    private Task RefreshHistoryAsync() => LoadHistoryAsync(null);
+
+    private Task SwitchHistoryAsync(bool forecast)
+    {
+        _forecastHistory = forecast;
+        return LoadHistoryAsync(null);
+    }
+
+    private async Task LoadHistoryAsync(long? before)
+    {
+        if (_loading || _disposed || Selected is not ProductDto item)
+            return;
+        _loading = true;
+        _historyError = null;
+        if (before is null)
+        {
+            _decisions = null;
+            _changes = null;
+        }
+        try
+        {
+            if (_forecastHistory)
+            {
+                var epoch = before is null ? Epoch : _changes?.Epoch ?? Epoch;
+                var result = await Api.GetForecastChangesAsync(Store.Id, item.Id, before, _changes?.SnapshotSequence, epoch, _stop.Token);
+                if (!_disposed && result.Epoch == Epoch)
+                    _changes = result;
+                else if (!_disposed)
+                    ClearStaleHistory();
+            }
+            else
+            {
+                var epoch = before is null ? Epoch : _decisions?.Epoch ?? Epoch;
+                var result = await Api.GetRuleDecisionsAsync(Store.Id, item.Id, before, _decisions?.SnapshotSequence, epoch, _stop.Token);
+                if (!_disposed && result.Epoch == Epoch)
+                    _decisions = result;
+                else if (!_disposed)
+                    ClearStaleHistory();
+            }
+        }
+        catch (GameApiException error)
+        {
+            if (error.Error.Code == "epoch")
+                ClearStaleHistory();
+            else
+                _historyError = error.Message;
+        }
+        catch (Exception error) when (GameApiClient.IsConnectionFailure(error))
+        {
+            if (!_disposed) _historyError = "История недоступна. Обновите запрос.";
+        }
+        finally { _loading = false; }
+    }
+
+    private void ClearStaleHistory()
+    {
+        _decisions = null;
+        _changes = null;
+        _historyError = "Сохранение изменилось. Запросите историю заново.";
+    }
+
+    public void Dispose()
+    {
+        _disposed = true;
+        _stop.Cancel();
+        _stop.Dispose();
+    }
+}

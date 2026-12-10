@@ -1,0 +1,458 @@
+{
+  "dateUtc": "2026-12-09",
+  "runtime": "final published release, Chromium 156.0.8078.129, disposable SQLite saves",
+  "runs": {
+    "flow": {
+      "baseUrl": "http://127.0.0.1:5086",
+      "browser": "156.0.8078.129",
+      "checks": [
+        {
+          "check": "REQ01/15/18 same SKU, linked operations, visible shopper",
+          "observed": {
+            "shopperQueueCustomerId": "ce74c8a6-0451-a161-8692-77d3dbf3986d",
+            "matchedSaleId": "1f5cc7f3-4044-3d0b-900a-bdbd25240d36",
+            "orderedSku": "bread",
+            "manualOrderId": "455b82e6-dcae-49cc-8bf6-c87e4eaa2497",
+            "delivery": {
+              "sequence": 12,
+              "id": "900f506e-81c7-db6e-8059-12531b07bd96",
+              "type": "delivery",
+              "gameTimeMilliseconds": 1800000,
+              "tradingDay": 1,
+              "storeId": "home",
+              "productId": "bread",
+              "productName": "Хлеб",
+              "quantityDelta": 10,
+              "cashDelta": -32000,
+              "revenueDelta": 0,
+              "profitDelta": 0,
+              "debtDelta": 0,
+              "cashAfter": 207100,
+              "stockAfter": 20,
+              "relatedId": "455b82e6-dcae-49cc-8bf6-c87e4eaa2497",
+              "description": "Поставка: Хлеб, 10 шт.",
+              "unitPrice": 0,
+              "unitCost": 3200,
+              "walletDelta": 0,
+              "walletAfter": 0,
+              "source": "player",
+              "orderedQuantity": 0
+            },
+            "twoUnitReceipt": {
+              "sequence": 21,
+              "id": "ec14245a-46c7-64da-0ab3-3d8b0241992e",
+              "type": "sale",
+              "gameTimeMilliseconds": 5220000,
+              "tradingDay": 1,
+              "storeId": "home",
+              "productId": "bread",
+              "productName": "Хлеб",
+              "quantityDelta": -2,
+              "cashDelta": 11000,
+              "revenueDelta": 11000,
+              "profitDelta": 4600,
+              "debtDelta": 0,
+              "cashAfter": 159700,
+              "stockAfter": 49,
+              "relatedId": "c88f93b6-5080-365f-3922-e9b72ed80ae6",
+              "description": "Продажа: Хлеб, 2 шт.",
+              "unitPrice": 5500,
+              "unitCost": 3200,
+              "walletDelta": 0,
+              "walletAfter": 0,
+              "source": "simulation",
+              "orderedQuantity": 0
+            }
+          },
+          "status": "passed",
+          "durationSeconds": 38.84
+        }
+      ],
+      "externalRequests": [],
+      "pageErrors": []
+    },
+    "cash": {
+      "baseUrl": "http://127.0.0.1:5087",
+      "browser": "156.0.8078.129",
+      "checks": [
+        {
+          "check": "REQ10/12 exact deficit and rule budget block",
+          "observed": {
+            "fixture": "custom economy: cash 10000 kopecks, bread cost 5000, slowed visitors",
+            "refusal": {
+              "cash": 10000,
+              "lotCost": 15000,
+              "deficit": 5000
+            },
+            "blockedRule": {
+              "sequence": 1,
+              "id": "2b6ba28b-3fec-aea0-c0dd-54b3cdf8c29f",
+              "gameTimeMilliseconds": 0,
+              "tradingDay": 1,
+              "storeId": "home",
+              "productId": "bread",
+              "forecastVersion": 1,
+              "forecastHundredths": 2600,
+              "threshold": 30,
+              "coveragePercent": 200,
+              "targetStock": 52,
+              "stock": 10,
+              "incoming": 2,
+              "desiredQuantity": 40,
+              "orderedQuantity": 0,
+              "capacityLimit": 120,
+              "budgetLimit": 0,
+              "reason": "Недостаточно свободных денег.",
+              "orderId": null
+            }
+          },
+          "status": "passed",
+          "durationSeconds": 5.54
+        }
+      ],
+      "externalRequests": [],
+      "pageErrors": []
+    },
+    "journal": {
+      "baseUrl": "http://127.0.0.1:5088",
+      "browser": "156.0.8078.129",
+      "checks": [
+        {
+          "check": "REQ19/37 narrow large journal and SignalR rate",
+          "observed": {
+            "rows": 17725,
+            "layouts": {
+              "320": {
+                "pageWidth": 320,
+                "width": 286,
+                "full": 433,
+                "overflow": "auto"
+              },
+              "360": {
+                "pageWidth": 360,
+                "width": 326,
+                "full": 433,
+                "overflow": "auto"
+              },
+              "1440": {
+                "pageWidth": 1440,
+                "width": 1160,
+                "full": 1160,
+                "overflow": "auto"
+              }
+            },
+            "textOnly200": {
+              "fontSize": "96px",
+              "viewport": 1440,
+              "pageWidth": 1440
+            },
+            "signalrWhileJournalOpen": {
+              "sampleSeconds": 10.012,
+              "messages": 19,
+              "maxRolling1000ms": 2
+            }
+          },
+          "status": "passed",
+          "durationSeconds": 14.68
+        }
+      ],
+      "externalRequests": [],
+      "pageErrors": []
+    },
+    "network-repeat": {
+      "baseUrl": "http://127.0.0.1:5089",
+      "browser": "156.0.8078.129",
+      "checks": [
+        {
+          "check": "REQ31 two browser snapshots recover together",
+          "observed": {
+            "clock": "День 1\n08:17",
+            "operationsDuringOutage": 1,
+            "blockedApiRequests": 28
+          },
+          "status": "passed",
+          "durationSeconds": 0.01
+        },
+        {
+          "check": "REQ27 committed absence reply lost and retried",
+          "observed": {
+            "summaryId": "2d877224-b9df-43ba-9978-76213f09dd0a",
+            "creditedWallMs": 19169,
+            "gameAdvanceMs": 1380168,
+            "summaryOperationFence": 10,
+            "stableLedgerRows": 10,
+            "postedDuringAbsence": 3
+          },
+          "status": "passed",
+          "durationSeconds": 0.0
+        },
+        {
+          "check": "REQ40 copy repeated and returned to same world",
+          "observed": {
+            "originalWorld": "2791599c-d8df-4c6e-87ba-a8cf0cd491f0",
+            "scenarioIds": [
+              "98db1a76-6e67-48a0-86ee-1e491fb2cf46",
+              "94d86a46-9e4a-46e1-9e7e-b3a4adcf9dd1"
+            ],
+            "seed": 4815,
+            "operationsPerCopy": 2101,
+            "mainSequenceBeforeCopy": 11,
+            "mainSequenceAfterCopy": 11,
+            "beforeCopy": {
+              "creditedWallMs": 19169,
+              "gameMs": 1380168
+            },
+            "afterCopy": {
+              "creditedWallMs": 9075,
+              "gameMs": 653400
+            }
+          },
+          "status": "passed",
+          "durationSeconds": 0.0
+        }
+      ],
+      "externalRequests": [],
+      "pageErrors": []
+    },
+    "learned-fixture": {
+      "baseUrl": "http://127.0.0.1:5090",
+      "browser": "156.0.8078.129",
+      "checks": [
+        {
+          "check": "REQ07/08/12/15 linked successful rule, changed rounded target, payment",
+          "observed": {
+            "fixture": "shop and branch progression obtained through normal HTTP commands",
+            "sku": "water",
+            "previousCheck": {
+              "sequence": 1913,
+              "id": "06c371f6-6c3d-a161-3c98-d7ce9cd8e213",
+              "gameTimeMilliseconds": 215100000,
+              "tradingDay": 5,
+              "storeId": "home",
+              "productId": "water",
+              "forecastVersion": 5,
+              "forecastHundredths": 2764,
+              "threshold": 7,
+              "coveragePercent": 100,
+              "targetStock": 28,
+              "stock": 26,
+              "incoming": 0,
+              "desiredQuantity": 0,
+              "orderedQuantity": 0,
+              "capacityLimit": 209,
+              "budgetLimit": 1029,
+              "reason": "Запас выше порога.",
+              "orderId": null
+            },
+            "observedChange": {
+              "sequence": 33,
+              "id": "d35d1b6f-7a7e-4538-fd22-e0392dff7c37",
+              "gameTimeMilliseconds": 216000000,
+              "tradingDay": 5,
+              "storeId": "home",
+              "productId": "water",
+              "type": "sample",
+              "version": 6,
+              "previousHundredths": 2764,
+              "currentHundredths": 3148,
+              "observedUnits": 43,
+              "fullDaysUsed": 5,
+              "learnFromDay": 1
+            },
+            "nextCheck": {
+              "sequence": 1923,
+              "id": "53c26016-4da7-9979-8d9a-8c946706ed5f",
+              "gameTimeMilliseconds": 216000000,
+              "tradingDay": 6,
+              "storeId": "home",
+              "productId": "water",
+              "forecastVersion": 6,
+              "forecastHundredths": 3148,
+              "threshold": 7,
+              "coveragePercent": 100,
+              "targetStock": 32,
+              "stock": 26,
+              "incoming": 0,
+              "desiredQuantity": 0,
+              "orderedQuantity": 0,
+              "capacityLimit": 198,
+              "budgetLimit": 512,
+              "reason": "Запас выше порога.",
+              "orderId": null
+            },
+            "payment": {
+              "sequence": 758,
+              "id": "74d877f8-5203-0205-124b-346ab9393b2c",
+              "type": "arrears_payment",
+              "gameTimeMilliseconds": 216000000,
+              "tradingDay": 5,
+              "storeId": "home",
+              "productId": null,
+              "productName": null,
+              "quantityDelta": 0,
+              "cashDelta": -38000,
+              "revenueDelta": 0,
+              "profitDelta": 0,
+              "debtDelta": -38000,
+              "cashAfter": 1829200,
+              "stockAfter": null,
+              "relatedId": null,
+              "description": "Из свободной кассы погашено обязательство",
+              "unitPrice": 0,
+              "unitCost": 0,
+              "walletDelta": 0,
+              "walletAfter": 0,
+              "source": "closing",
+              "orderedQuantity": 0
+            }
+          },
+          "status": "passed",
+          "durationSeconds": 4.62
+        }
+      ],
+      "externalRequests": [],
+      "pageErrors": []
+    },
+    "price-conflict": {
+      "baseUrl": "http://127.0.0.1:5091",
+      "browser": "156.0.8078.129",
+      "checks": [
+        {
+          "check": "REQ38 stale price conflict and fresh visible price",
+          "observed": {
+            "sku": "bread",
+            "oldPriceKopecks": 5500,
+            "staleProposedKopecks": 5700,
+            "committedPriceKopecks": 8100,
+            "staleHttpStatus": 409,
+            "errorCode": "command_version",
+            "staleCommandVersion": 0,
+            "newCommandVersion": 1,
+            "bothEditorsAfterReloadKopecks": 8100,
+            "heldFirstTabReads": 1
+          },
+          "status": "passed",
+          "durationSeconds": 4.09
+        }
+      ],
+      "externalRequests": [],
+      "pageErrors": []
+    }
+  },
+  "screenshots": {
+    "closure-bread-two-unit-receipt.png": [
+      1440,
+      1361
+    ],
+    "closure-delivery-linked-order.png": [
+      1440,
+      900
+    ],
+    "closure-exact-50-ruble-deficit.png": [
+      1440,
+      918
+    ],
+    "closure-large-journal-320.png": [
+      320,
+      4701
+    ],
+    "closure-large-journal-360.png": [
+      360,
+      4694
+    ],
+    "closure-learned-rule-target.png": [
+      1440,
+      7138
+    ],
+    "closure-learned-water-forecast.png": [
+      1440,
+      1978
+    ],
+    "closure-money-without-sku.png": [
+      1440,
+      1614
+    ],
+    "closure-return-response-retry.png": [
+      1440,
+      1707
+    ],
+    "closure-rule-budget-block.png": [
+      1440,
+      1441
+    ],
+    "closure-rule-linked-order.png": [
+      1440,
+      1112
+    ],
+    "closure-shopper-departure.png": [
+      1440,
+      1467
+    ],
+    "closure-successful-rule.png": [
+      1440,
+      7138
+    ],
+    "closure-text-only-200.png": [
+      1440,
+      4754
+    ],
+    "closure-two-tabs-api-off.png": [
+      1440,
+      1397
+    ],
+    "closure-price-conflict.png": [
+      1440,
+      900
+    ]
+  },
+  "observationsNotUsedAsPass": [
+    "Свежий хлебный прогон дал 26.00→25.75 при покрытии 200%, но округлённая цель 52 не изменилась. Изменение цели подтверждено отдельно на реальной истории воды."
+  ],
+  "scopeLimits": [
+    "Текст 200% проверялся масштабированием вычисленных CSS font-size в браузере.",
+    "Повтор после утраты ответа проверял обновление страницы после коммита. Другие точки сбоя проверяются серверными тестами.",
+    "Браузер измерял коэффициент времени отсутствия до и после учебной копии на коротких интервалах. Саму часовую границу проверяют тесты управляемого времени."
+  ],
+  "executedPublicationChecksums": {
+    "standard": {
+      "snapshotName": "closure-publish",
+      "sha256": {
+        "Lavka.Server.dll": "3178db08626598b49cd9c5a330dd4ffd11f106d6ce89b9f823295f4aaf2997be",
+        "Lavka.Domain.dll": "96d197ee36f59fc024bc29789ad01405785a6144cc5ce63418d381368326c439",
+        "wwwroot/app.css": "161b63c510a0702801f2eb232cd258307f75afb14fc2cbf1134f1ae6bf81bdf1",
+        "wwwroot/_framework/Lavka.Client.0sokjfsegs.wasm": "7089e2d3f8dcbcb14a6f8b9c5dcfdb39866f54867b11ada8c9b15e37bf8384f4",
+        "Data/economy.json": "1300f150d00ee81b59a818baadde711c8caa74eef18dc529c05de3180786d2dd"
+      }
+    },
+    "exactCashFixture": {
+      "snapshotName": "closure-cash-publish",
+      "sha256": {
+        "Lavka.Server.dll": "3178db08626598b49cd9c5a330dd4ffd11f106d6ce89b9f823295f4aaf2997be",
+        "Lavka.Domain.dll": "96d197ee36f59fc024bc29789ad01405785a6144cc5ce63418d381368326c439",
+        "wwwroot/app.css": "161b63c510a0702801f2eb232cd258307f75afb14fc2cbf1134f1ae6bf81bdf1",
+        "wwwroot/_framework/Lavka.Client.0sokjfsegs.wasm": "7089e2d3f8dcbcb14a6f8b9c5dcfdb39866f54867b11ada8c9b15e37bf8384f4",
+        "Data/economy.json": "159fe9d3a6c842c6b66d33a0d4d2a39a5465b34fa6c8341c1128f46685299891"
+      }
+    }
+  },
+  "fixtureReproduction": {
+    "progressionTest": {
+      "name": "DefaultKioskGrowsThroughBothHttpTransitionsAndKeepsIndependentStoreStateOnRestart",
+      "passed": true,
+      "recreated": [
+        "kiosk",
+        "shop",
+        "branch"
+      ],
+      "integrityCheck": "ok",
+      "foreignKeyViolations": 0
+    },
+    "largeJournalApi": {
+      "id": "896bb4a4-c922-40c9-ad02-c26a2b786877",
+      "source": "prepared-network",
+      "days": 60,
+      "status": "completed",
+      "operationCount": 17725
+    }
+  }
+}

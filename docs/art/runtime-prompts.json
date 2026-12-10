@@ -1,0 +1,12 @@
+[
+  {
+    "key": "kiosk-background",
+    "transparent_background": false,
+    "prompt": "Create a production background plate for a realistic browser retail business simulator called Lavka. Wide landscape 3:2 composition, clean sophisticated realistic 3D architectural visualization. One small modern neighborhood grocery kiosk, forest-green painted metal frame, warm timber accent strips, clear glass, open service counter, carefully arranged bread, milk, bottled water and small snack packages inside, believable urban neighborhood pavement. Camera three-quarter isometric view from slightly above, front counter fully visible, entire kiosk roof and base fit with comfortable margins. Kiosk occupies the upper middle 55 percent of the image; generous EMPTY paved pedestrian area in the lower third for separately animated customers. Quiet stone, graphite, muted green palette, daylight with soft realistic shadows, no dramatic lighting, no neon, no cartoon style, no toy proportions. A little planter and a bicycle stand at far edge are fine. No people anywhere, no human figures or human reflections, no cars in foreground, no text, no logos, no letterforms, no labels, no user interface, no numbers. Opaque background. This is a clean game environment plate, not an advertisement or a concept board."
+  },
+  {
+    "key": "shopper",
+    "transparent_background": true,
+    "prompt": "Create ONE isolated full-body customer sprite for a realistic 2.5D browser grocery business simulation. A normal adult city resident, woman about 35, casual dark blue trousers, muted ochre mid-length jacket, plain light shoes, carrying a small reusable off-white shopping bag with no text or logo. Believable normal human anatomy and proportions, calm everyday expression, hands natural. Standing with a gentle walking-ready pose, body oriented three-quarter towards the upper-right as if approaching a grocery counter. Camera slightly elevated about 25 degrees to match a three-quarter isometric urban kiosk scene. Entire figure including feet and bag visible, tight but comfortable transparent margins. Realistic clean 3D game render, soft daylight shading, no caricature, no glossy plastic, no cinematic effects. Exactly one person, no repeated poses, no sprite sheet, no panels, no floor plane, no pedestal, no environment, no ground shadow beyond an extremely small contact shadow if possible, no words, labels or UI. True transparent alpha background."
+  }
+]

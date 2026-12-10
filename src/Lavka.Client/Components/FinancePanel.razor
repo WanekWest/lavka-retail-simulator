@@ -1,0 +1,226 @@
+@implements IDisposable
+@inject GameApiClient Api
+
+<div class="finance-grid">
+    <section class="panel" aria-labelledby="wallet-title">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Средства владельца</p>
+                <h2 id="wallet-title">Кошелёк</h2>
+            </div>
+        </div>
+        @if (Wallet is WalletDto wallet)
+        {
+            <dl class="definition-grid">
+                <div><dt>На руках</dt><dd>@GameText.Money(wallet.Balance)</dd></div>
+                <div><dt>Изъято за всё время</dt><dd>@GameText.Money(wallet.TotalWithdrawn)</dd></div>
+                <div><dt>Возвращено в точки</dt><dd>@GameText.Money(wallet.TotalRedeposited)</dd></div>
+            </dl>
+        }
+        else
+        {
+            <p class="muted">Данные о кошельке пока недоступны.</p>
+        }
+    </section>
+
+    <section class="panel" aria-labelledby="balances-title">
+        <h2 id="balances-title">Кассы точек</h2>
+        <dl class="definition-grid">
+            @foreach (var location in Stores)
+            {
+                <div><dt>«@location.Name»</dt><dd>@GameText.Money(location.Cash)</dd></div>
+                <div><dt>Доступно после резерва</dt><dd>@GameText.Money(location.FreeCash)</dd></div>
+            }
+        </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="money-action-title">
+        <h2 id="money-action-title">Движение средств</h2>
+        <p class="muted">Текущая точка «@Store.Name»</p>
+        <form class="order-form" @onsubmit="CheckAsync" @onsubmit:preventDefault="true">
+            <label for="money-kind">Действие</label>
+            <select id="money-kind" @bind="_kind" @bind:after="ClearQuote">
+                <option value="@GameCommands.Withdraw">Забрать деньги</option>
+                <option value="@GameCommands.Redeposit">Внести из кошелька</option>
+                @if (Stores.Count > 1)
+                {
+                    <option value="@GameCommands.Transfer">Перевести в другую точку</option>
+                }
+            </select>
+            @if (_kind == GameCommands.Transfer)
+            {
+                <label for="transfer-target">Куда перевести</label>
+                <select id="transfer-target" @bind="_target" @bind:after="ClearQuote">
+                    @foreach (var target in Stores.Where(item => item.Id != Store.Id))
+                    {
+                        <option value="@target.Id">«@target.Name»</option>
+                    }
+                </select>
+            }
+            <label for="money-amount">Сумма, ₽</label>
+            <input id="money-amount" type="text" inputmode="decimal" @bind="_amount" @bind:event="oninput" @bind:after="ClearQuote" />
+            @if (CurrentLimit is long currentLimit)
+            {
+                <p class="field-note">Текущий предел — @GameText.Money(currentLimit).</p>
+            }
+            @if (_error is not null)
+            {
+                <p class="field-error" role="status">@_error</p>
+            }
+            <button class="button button-subtle" type="submit" disabled="@(!CanSend || _checking)">Проверить сумму</button>
+        </form>
+
+        @if (_quote is MoneyPreviewDto quote)
+        {
+            <div class="confirmation" aria-labelledby="money-confirm-title">
+                <h3 id="money-confirm-title">Расчёт денежной операции</h3>
+                <dl class="definition-grid">
+                    <div><dt>Сумма</dt><dd>@GameText.Money(quote.RequestedAmount)</dd></div>
+                    <div><dt>Максимум</dt><dd>@GameText.Money(quote.MaximumAmount)</dd></div>
+                    <div><dt>Касса «@Store.Name» после операции</dt><dd>@GameText.Money(quote.SourceCashAfter)</dd></div>
+                    @if (quote.TargetCashAfter is long targetCash)
+                    {
+                        <div><dt>Касса получателя после операции</dt><dd>@GameText.Money(targetCash)</dd></div>
+                    }
+                    <div><dt>Кошелёк после операции</dt><dd>@GameText.Money(quote.WalletAfter)</dd></div>
+                </dl>
+                @if (!quote.CanExecute)
+                {
+                    <p class="field-error" role="status">@quote.Reason</p>
+                    @if (quote.MaximumAmount > 0)
+                    {
+                        <button class="button button-subtle" type="button" @onclick="SetMaximumAsync">Подставить максимум</button>
+                    }
+                }
+                else if (quote.CommandVersion != CommandVersion)
+                {
+                    <p class="field-error" role="status">Состояние изменилось. Проверьте сумму ещё раз.</p>
+                }
+                <div class="button-group">
+                    <button class="button button-subtle" type="button" @onclick="ClearQuote">Отмена</button>
+                    @if (quote.CanExecute)
+                    {
+                        <button class="button button-primary" type="button"
+                                disabled="@(!CanSend || _checking || quote.CommandVersion != CommandVersion)"
+                                @onclick="ConfirmAsync">Подтвердить</button>
+                    }
+                </div>
+            </div>
+        }
+    </section>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public StoreDto Store { get; set; } = default!;
+    [Parameter] public IReadOnlyList<StoreDto> Stores { get; set; } = [];
+    [Parameter] public WalletDto? Wallet { get; set; }
+    [Parameter] public long CommandVersion { get; set; }
+    [Parameter] public bool CanSend { get; set; }
+    [Parameter] public EventCallback<PlayerAction> Execute { get; set; }
+
+    private readonly CancellationTokenSource _stop = new();
+    private string _kind = GameCommands.Withdraw;
+    private string _target = "";
+    private string _amount = "";
+    private string? _error;
+    private MoneyPreviewDto? _quote;
+    private bool _checking;
+    private bool _disposed;
+    private int _inputVersion;
+
+    private long? CurrentLimit => _kind switch
+    {
+        GameCommands.Redeposit => Store.FinanceLimits?.MaximumRedeposit,
+        GameCommands.Transfer => Store.FinanceLimits?.MaximumTransfer,
+        _ => Store.FinanceLimits?.MaximumWithdrawal
+    };
+
+    protected override void OnParametersSet()
+    {
+        if (Stores.All(item => item.Id != _target) || _target == Store.Id)
+            _target = Stores.FirstOrDefault(item => item.Id != Store.Id)?.Id ?? "";
+    }
+
+    private void ClearQuote()
+    {
+        _inputVersion++;
+        _quote = null;
+        _error = null;
+    }
+
+    private async Task SetMaximumAsync()
+    {
+        if (_quote?.MaximumAmount is long limit && limit > 0)
+        {
+            _amount = GameText.PriceInput(limit);
+            await CheckAsync();
+        }
+    }
+
+    private async Task CheckAsync()
+    {
+        if (_checking || !CanSend)
+            return;
+        ClearQuote();
+        if (!GameText.TryPrice(_amount, out var amount))
+        {
+            _error = "Введите положительную сумму в рублях с точностью до копейки.";
+            return;
+        }
+        var version = _inputVersion;
+        var request = new MoneyPreviewRequestDto(_kind, amount, Store.Id, _kind == GameCommands.Transfer ? _target : null);
+        _checking = true;
+        try
+        {
+            var quote = await Api.PreviewMoneyAsync(request, _stop.Token);
+            if (version == _inputVersion)
+                _quote = quote;
+        }
+        catch (GameApiException error)
+        {
+            if (version == _inputVersion) _error = error.Message;
+        }
+        catch (Exception error) when (GameApiClient.IsConnectionFailure(error))
+        {
+            if (!_disposed && version == _inputVersion) _error = "Расчёт суммы недоступен. Повторите запрос.";
+        }
+        finally { _checking = false; }
+    }
+
+    private async Task ConfirmAsync()
+    {
+        if (_checking || !CanSend || _quote is not { CanExecute: true } quote || quote.CommandVersion != CommandVersion)
+            return;
+        _checking = true;
+        var inputVersion = _inputVersion;
+        try
+        {
+            var current = await Api.PreviewMoneyAsync(new MoneyPreviewRequestDto(
+                quote.Kind, quote.RequestedAmount, quote.StoreId, quote.TargetStoreId), _stop.Token);
+            if (inputVersion != _inputVersion)
+                return;
+            if (current != quote)
+            {
+                _quote = current;
+                _error = "Условия изменились. Проверьте обновлённый расчёт.";
+                return;
+            }
+            _quote = null;
+            await Execute.InvokeAsync(new PlayerAction(quote.Kind, quote.StoreId, Amount: quote.RequestedAmount,
+                TargetStoreId: quote.TargetStoreId, QuotedVersion: quote.CommandVersion));
+        }
+        catch (GameApiException error) { _error = error.Message; }
+        catch (Exception error) when (GameApiClient.IsConnectionFailure(error))
+        {
+            if (!_disposed) _error = "Подтвердить сумму пока невозможно. Повторите запрос.";
+        }
+        finally { _checking = false; }
+    }
+
+    public void Dispose()
+    {
+        _disposed = true;
+        _stop.Cancel();
+        _stop.Dispose();
+    }
+}

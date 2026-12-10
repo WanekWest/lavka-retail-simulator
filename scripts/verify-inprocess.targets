@@ -1,0 +1,17 @@
+<Project>
+  <!-- Optional verification mode for environments without named-pipe IPC.
+       Executes the original, pinned Microsoft tasks in this MSBuild process.
+       No SDK file, compiler, output, test or permission policy is replaced.
+       The normal build does not import this file. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Lavka.Client' and '$(MSBuildRuntimeType)' == 'Core'">
+    <_LavkaWasmTasks>$(NuGetPackageRoot)microsoft.net.sdk.webassembly.pack/$(AspNetVersion)/tools/net10.0/Microsoft.NET.Sdk.WebAssembly.Pack.Tasks.dll</_LavkaWasmTasks>
+  </PropertyGroup>
+  <UsingTask Condition="'$(_LavkaWasmTasks)' != ''" TaskName="Microsoft.NET.Sdk.WebAssembly.GenerateWasmBootJson" AssemblyFile="$(_LavkaWasmTasks)" Override="true" />
+  <UsingTask Condition="'$(_LavkaWasmTasks)' != ''" TaskName="Microsoft.NET.Sdk.WebAssembly.ComputeWasmBuildAssets" AssemblyFile="$(_LavkaWasmTasks)" Override="true" />
+  <UsingTask Condition="'$(_LavkaWasmTasks)' != ''" TaskName="Microsoft.NET.Sdk.WebAssembly.ComputeWasmPublishAssets" AssemblyFile="$(_LavkaWasmTasks)" Override="true" />
+  <UsingTask Condition="'$(_LavkaWasmTasks)' != ''" TaskName="Microsoft.NET.Sdk.WebAssembly.ConvertDllsToWebCil" AssemblyFile="$(_LavkaWasmTasks)" Override="true" />
+  <!-- The original ILLink ToolTask still invokes the original trimmer process.
+       Only its MSBuild wrapper and assembly discovery share this process. -->
+  <UsingTask Condition="'$(_LavkaWasmTasks)' != '' and '$(ILLinkTasksAssembly)' != ''" TaskName="ComputeManagedAssemblies" AssemblyFile="$(ILLinkTasksAssembly)" Override="true" />
+  <UsingTask Condition="'$(_LavkaWasmTasks)' != '' and '$(ILLinkTasksAssembly)' != ''" TaskName="ILLink" AssemblyFile="$(ILLinkTasksAssembly)" Override="true" />
+</Project>

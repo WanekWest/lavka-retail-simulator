@@ -1,0 +1,292 @@
+{
+  "model": "Design model v1, not C# runtime verification",
+  "seed": 4815,
+  "days_per_strategy": 10,
+  "runs": {
+    "baseline": {
+      "elapsed_minutes": 7200,
+      "milestones": [
+        {
+          "event": "shop",
+          "completed_days": 2
+        },
+        {
+          "event": "network",
+          "completed_days": 5
+        }
+      ],
+      "cash_kopecks": [
+        3843600,
+        1988400
+      ],
+      "reserved_kopecks": [
+        0,
+        0
+      ],
+      "stock_units": [
+        143,
+        104
+      ],
+      "arrears_kopecks": [
+        0,
+        0
+      ],
+      "revenue_kopecks": 19825800,
+      "profit_kopecks": 6723700,
+      "ledger_rows": 2194,
+      "wallet_kopecks": 0,
+      "metrics": {
+        "requested": 2759,
+        "sold": 2474,
+        "stockout": 31,
+        "orders": 206,
+        "queue_loss": 254,
+        "price_refused_units": 302,
+        "orders_limited_or_skipped": 103
+      }
+    },
+    "no_reorders": {
+      "elapsed_minutes": 7200,
+      "milestones": [],
+      "cash_kopecks": [
+        232800
+      ],
+      "reserved_kopecks": [
+        0
+      ],
+      "stock_units": [
+        0
+      ],
+      "arrears_kopecks": [
+        0
+      ],
+      "revenue_kopecks": 232800,
+      "profit_kopecks": -119200,
+      "ledger_rows": 57,
+      "wallet_kopecks": 0,
+      "metrics": {
+        "requested": 1265,
+        "sold": 38,
+        "stockout": 1043,
+        "queue_loss": 184,
+        "price_refused_units": 147
+      }
+    },
+    "double_prices": {
+      "elapsed_minutes": 7200,
+      "milestones": [],
+      "cash_kopecks": [
+        637800
+      ],
+      "reserved_kopecks": [
+        0
+      ],
+      "stock_units": [
+        37
+      ],
+      "arrears_kopecks": [
+        0
+      ],
+      "revenue_kopecks": 882400,
+      "profit_kopecks": 410300,
+      "ledger_rows": 101,
+      "wallet_kopecks": 0,
+      "metrics": {
+        "requested": 73,
+        "sold": 73,
+        "price_refused_units": 1339,
+        "orders": 15
+      }
+    },
+    "kiosk_only_price_100": {
+      "elapsed_minutes": 7200,
+      "milestones": [],
+      "cash_kopecks": [
+        2765900
+      ],
+      "reserved_kopecks": [
+        0
+      ],
+      "stock_units": [
+        64
+      ],
+      "arrears_kopecks": [
+        0
+      ],
+      "revenue_kopecks": 6579700,
+      "profit_kopecks": 2642100,
+      "ledger_rows": 944,
+      "wallet_kopecks": 0,
+      "metrics": {
+        "requested": 1265,
+        "sold": 1081,
+        "orders": 60,
+        "queue_loss": 184,
+        "price_refused_units": 147
+      }
+    },
+    "kiosk_only_price_200": {
+      "elapsed_minutes": 7200,
+      "milestones": [],
+      "cash_kopecks": [
+        637800
+      ],
+      "reserved_kopecks": [
+        0
+      ],
+      "stock_units": [
+        37
+      ],
+      "arrears_kopecks": [
+        0
+      ],
+      "revenue_kopecks": 882400,
+      "profit_kopecks": 410300,
+      "ledger_rows": 101,
+      "wallet_kopecks": 0,
+      "metrics": {
+        "requested": 73,
+        "sold": 73,
+        "price_refused_units": 1339,
+        "orders": 15
+      }
+    },
+    "wallet_fixture": {
+      "withdrawn_kopecks": 10000,
+      "redeposited_kopecks": 2500,
+      "wallet_balance_kopecks": 7500,
+      "profit_unchanged": true
+    },
+    "offline_12h": {
+      "absent_seconds": 43200,
+      "credited_seconds": 3600,
+      "omitted_seconds": 39600,
+      "elapsed_trade_minutes": 4320,
+      "same_as_six_active_days_without_manual_actions": true,
+      "ledger_rows": 568
+    },
+    "paused_12h": {
+      "absent_seconds": 43200,
+      "credited_seconds": 0,
+      "omitted_seconds": 43200,
+      "elapsed_trade_minutes": 0
+    },
+    "clock_rollback": {
+      "absent_seconds": 0,
+      "credited_seconds": 0,
+      "omitted_seconds": 0,
+      "elapsed_trade_minutes": 0
+    },
+    "recovery_fixture": {
+      "arrears_before_work_kopecks": 21000,
+      "arrears_after_work_kopecks": 0,
+      "cash_after_five_loaves_kopecks": 23000,
+      "bread_units": 5
+    },
+    "forecast_fixture": {
+      "prior_units": 26,
+      "requested_units": 46,
+      "next_units": 31,
+      "after_reset_units": 26,
+      "partial_day_skipped": true,
+      "after_first_full_day_units": 27,
+      "first_eligible_zero_based_day_after_reset": 2
+    },
+    "network_demo_30_days": {
+      "additional_ledger_rows": 8864,
+      "additional_units_sold": 10107
+    },
+    "seed_sensitivity": {
+      "observations": [
+        {
+          "seed": 17,
+          "shop_after_days": 2,
+          "network_after_days": 4,
+          "final_cash_kopecks": 6408300
+        },
+        {
+          "seed": 71,
+          "shop_after_days": 2,
+          "network_after_days": 4,
+          "final_cash_kopecks": 6447300
+        },
+        {
+          "seed": 177,
+          "shop_after_days": 2,
+          "network_after_days": 4,
+          "final_cash_kopecks": 6627800
+        },
+        {
+          "seed": 4815,
+          "shop_after_days": 2,
+          "network_after_days": 5,
+          "final_cash_kopecks": 5832000
+        },
+        {
+          "seed": 9011,
+          "shop_after_days": 2,
+          "network_after_days": 4,
+          "final_cash_kopecks": 6333000
+        },
+        {
+          "seed": 201,
+          "shop_after_days": 2,
+          "network_after_days": 5,
+          "final_cash_kopecks": 5652300
+        },
+        {
+          "seed": 1493,
+          "shop_after_days": 2,
+          "network_after_days": 4,
+          "final_cash_kopecks": 6629300
+        },
+        {
+          "seed": 185,
+          "shop_after_days": 2,
+          "network_after_days": 4,
+          "final_cash_kopecks": 6454700
+        },
+        {
+          "seed": 4135,
+          "shop_after_days": 2,
+          "network_after_days": 4,
+          "final_cash_kopecks": 6349400
+        },
+        {
+          "seed": 994,
+          "shop_after_days": 2,
+          "network_after_days": 4,
+          "final_cash_kopecks": 6376000
+        },
+        {
+          "seed": 1402,
+          "shop_after_days": 2,
+          "network_after_days": 4,
+          "final_cash_kopecks": 6111100
+        },
+        {
+          "seed": 6127,
+          "shop_after_days": 2,
+          "network_after_days": 4,
+          "final_cash_kopecks": 6156200
+        }
+      ],
+      "failed_to_reach_network": [],
+      "shop_day": {
+        "min": 2,
+        "median": 2.0,
+        "max": 2
+      },
+      "network_day": {
+        "min": 4,
+        "median": 4.0,
+        "max": 5
+      },
+      "total_cash_at_day_10_kopecks": {
+        "min": 5652300,
+        "median": 6362700.0,
+        "max": 6629300
+      }
+    }
+  }
+}

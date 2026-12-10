@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Лавка — макет интерфейса</title>
+  <style>
+    :root {
+      --paper: #f5f4f0;
+      --surface: #fffefa;
+      --line: #d7dcd3;
+      --ink: #1b2523;
+      --muted: #505d58;
+      --nav: #222a2a;
+      --green: #245c47;
+      --green-bg: #e4efe9;
+      --amber: #865215;
+      --amber-bg: #f8ecd8;
+      --red: #963c35;
+      --red-bg: #f8e4e2;
+      --blue: #375f78;
+      --blue-bg: #e5eff4;
+      font-family: system-ui, sans-serif;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      background: var(--paper);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    a { color: var(--green); text-underline-offset: 3px; }
+    button, input, select { font: inherit; }
+    button, select { cursor: pointer; }
+    :focus-visible { outline: 2px solid #286d81; outline-offset: 3px; }
+    .dark :focus-visible { outline-color: #98d3e8; }
+    .shell { display: grid; grid-template-rows: auto 1fr; min-height: 100dvh; }
+    .topbar {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      padding: 12px 28px;
+      background: var(--nav);
+      color: var(--paper);
+    }
+    .brand { color: inherit; text-decoration: none; font-size: 25px; font-weight: 760; letter-spacing: -.04em; }
+    .prototype { color: #d1dcd5; font-size: 13px; }
+    .topbar-clock { display: flex; align-items: center; flex-wrap: wrap; justify-content: end; gap: 8px; margin-inline-start: auto; }
+    .clock-value { font-weight: 650; margin-inline-end: 8px; }
+    .time-button {
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid #71807a;
+      border-radius: 6px;
+      padding: 0 10px;
+      background: transparent;
+      color: #f5f4f0;
+    }
+    .time-button[aria-pressed="true"] { border-color: #a0ceb9; background: #38634f; }
+    .body-grid { display: grid; grid-template-columns: 184px minmax(0, 1fr); }
+    .sections { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 24px 12px; border-inline-end: 1px solid var(--line); }
+    .sections a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 6px;
+      color: var(--ink);
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .sections a[aria-current="page"] { background: var(--green-bg); color: var(--green); font-weight: 700; }
+    .sections a:hover { text-decoration: underline; }
+    main { padding: 25px clamp(16px, 3vw, 42px) 36px; width: 100%; max-width: 1540px; justify-self: center; min-width: 0; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(25px, 3.8vw, 36px); letter-spacing: -.045em; margin-bottom: 5px; }
+    h2 { font-size: 19px; letter-spacing: -.018em; margin-bottom: 12px; }
+    h3 { font-size: 15px; margin-bottom: 6px; }
+    .intro { color: var(--muted); margin-bottom: 19px; }
+    .caption { color: var(--muted); font-size: 13px; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 16px; }
+    .stat { padding: 11px 13px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+    .stat dt { font-size: 13px; color: var(--muted); }
+    .stat dd { margin: 3px 0 0; font-size: clamp(17px, 2.15vw, 28px); font-weight: 675; letter-spacing: -.035em; }
+    .workbench { display: grid; grid-template-columns: minmax(0, 2.75fr) minmax(226px, 1fr); gap: 14px; }
+    .card { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+    .stack { display: grid; align-content: start; gap: 10px; }
+    .scene { margin: 0; min-width: 0; }
+    .floor { position: relative; border-radius: 8px; overflow: hidden; background: linear-gradient(135deg, #303630, #222a2a); aspect-ratio: 1672 / 941; border: 1px solid #424a42; }
+    .floor img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .pin {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      transform: translate(-50%, -50%);
+      padding: 0 10px;
+      border: 1px solid #b9c3b6;
+      border-radius: 6px;
+      min-height: 44px;
+      max-width: 138px;
+      min-width: 44px;
+      background: #fffefa;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 2px 7px #15161240;
+      white-space: nowrap;
+    }
+    .pin.is-empty { color: var(--red); border-color: #f1c6bf; }
+    .pin[aria-pressed="true"] { outline: 2px solid #fffefa; box-shadow: 0 0 0 5px var(--green); }
+    .zone-detail { margin-top: 10px; }
+    .zone-detail p { margin-bottom: 6px; color: var(--muted); font-size: 14px; }
+    .text-action { display: inline-flex; min-height: 44px; align-items: center; font-weight: 675; font-size: 14px; }
+    .scene > figcaption { margin-top: 10px; }
+    .event { border-top: 1px solid var(--line); padding-top: 10px; }
+    .event + .event { margin-top: 3px; }
+    .event p { color: var(--muted); font-size: 13px; line-height: 1.5; margin-bottom: 2px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 24px;
+      padding: 2px 7px;
+      margin-bottom: 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .critical { background: var(--red-bg); color: var(--red); }
+    .incoming { background: var(--blue-bg); color: var(--blue); }
+    .warning { background: var(--amber-bg); color: var(--amber); }
+    .positive { background: var(--green-bg); color: var(--green); }
+    .toolbar { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin: 0 0 14px; }
+    .field { display: grid; gap: 4px; color: var(--muted); font-size: 13px; font-weight: 650; }
+    input, select {
+      min-width: 0;
+      min-height: 44px;
+      max-width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #97a499;
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 14px; text-align: start; }
+    th, td { padding: 12px 13px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+    th { background: #e9eee8; color: var(--ink); white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    td.number, th.number { text-align: end; white-space: nowrap; }
+    td time { white-space: nowrap; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .data-list { margin: 0; }
+    .data-list div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .data-list div:last-child { border-bottom: 0; }
+    .data-list dd { margin: 0; font-weight: 680; text-align: end; }
+    .data-list dt { color: var(--muted); }
+    .empty { padding: 14px; margin-bottom: 0; }
+    .section-footer { margin: 12px 0 0; }
+    .guide { margin-top: 14px; }
+    details > summary { cursor: pointer; min-height: 44px; padding: 11px 0; font-weight: 650; }
+    .store-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .store-levels ol, .store-levels ul { padding-inline-start: 18px; margin-bottom: 0; }
+    .store-levels li + li { margin-top: 7px; }
+    .nav-note { padding-top: 12px; color: var(--muted); }
+
+    @media (max-width: 1120px) {
+      .body-grid { grid-template-columns: 155px minmax(0, 1fr); }
+      .workbench { grid-template-columns: minmax(0, 1fr); }
+      .event-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
+      .event-panel h2 { grid-column: 1 / -1; }
+      .event + .event { margin-top: 0; }
+    }
+    @media (max-width: 767px) {
+      .topbar { padding: 10px 14px; gap: 6px 14px; }
+      .topbar-clock { justify-content: start; margin-inline-start: 0; width: 100%; gap: 6px; }
+      .clock-value { margin-inline-end: auto; font-size: 14px; }
+      .time-button { padding: 0 7px; }
+      .body-grid { display: block; }
+      .sections {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3px;
+        padding: 6px 9px;
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .sections a { justify-content: center; padding: 3px 4px; text-align: center; font-size: 13px; }
+      main { padding-top: 17px; }
+      .two-col, .store-levels, .event-panel { grid-template-columns: minmax(0, 1fr); }
+      .card { padding: 13px; }
+      .stat { padding: 8px; }
+      .stats { gap: 6px; }
+      .pin { font-size: 12px; padding: 0 6px; }
+      th, td { padding: 9px; }
+    }
+    @media (max-width: 399px) {
+      .pin { max-width: 86px; white-space: normal; }
+      .pin[data-zone="shelf"] { left: 57%; }
+      .pin[data-zone="delivery"] { left: 85%; }
+      .pin[data-zone="register"] { top: 74%; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 340px) {
+      .topbar-clock { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 44px); }
+      .clock-value { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar dark">
+      <a class="brand" href="#shift">Лавка</a>
+      <span class="prototype">Макет интерфейса · пример данных</span>
+      <div class="topbar-clock" aria-label="Макет управления временем">
+        <span class="clock-value">День 4 · 14:20</span>
+        <button type="button" class="time-button" data-speed="0" aria-pressed="false">Пауза</button>
+        <button type="button" class="time-button" data-speed="1" aria-pressed="true" aria-label="Обычная скорость ×1">×1</button>
+        <button type="button" class="time-button" data-speed="2" aria-pressed="false" aria-label="Скорость ×2">×2</button>
+        <button type="button" class="time-button" data-speed="4" aria-pressed="false" aria-label="Скорость ×4">×4</button>
+      </div>
+    </header>
+
+    <div class="body-grid">
+      <nav class="sections" aria-label="Разделы макета">
+        <a href="#shift" aria-current="page">Смена</a>
+        <a href="#products">Товары</a>
+        <a href="#operations">Операции</a>
+        <a href="#automation">Автоматизация</a>
+        <a href="#network">Сеть</a>
+        <a href="#return">Возвращение</a>
+      </nav>
+      <main>
+        <section id="shift" data-screen aria-labelledby="shift-title">
+          <h1 id="shift-title" tabindex="-1">Смена</h1>
+          <p class="intro">Магазин «У дома» · <span id="time-state" role="status">Открыто</span></p>
+          <dl class="stats">
+            <div class="stat"><dt>Свободно к заказу</dt><dd>3 900 ₽</dd></div>
+            <div class="stat"><dt>Выручка сегодня</dt><dd>236 ₽</dd></div>
+            <div class="stat"><dt>Товаров нет</dt><dd>1 позиция</dd></div>
+          </dl>
+          <div class="workbench">
+            <figure class="scene">
+              <div class="floor">
+                <img src="../art/01_store_concept.png" width="1672" height="941" alt="Магазин в разрезе. В центре полки, справа касса и приёмка.">
+                <button type="button" class="pin is-empty" style="--x:65%;--y:43%" data-zone="shelf" aria-pressed="true">□ Нет хлеба</button>
+                <button type="button" class="pin" style="--x:81%;--y:69%" data-zone="register" aria-pressed="false">Касса</button>
+                <button type="button" class="pin" style="--x:87%;--y:26%" data-zone="delivery" aria-pressed="false">Приёмка</button>
+              </div>
+              <div class="card zone-detail" aria-live="polite">
+                <h2 id="zone-title">Хлеб закончился</h2>
+                <p id="zone-description">Пустая полка видна в центре сцены. Остаток хлеба — 0 шт.</p>
+                <a class="text-action" id="zone-link" href="#products">Открыть товары</a>
+              </div>
+              <figcaption class="caption">Иллюстрация магазина. Кнопки обозначают зоны игрового экрана.</figcaption>
+            </figure>
+            <aside class="card event-panel" aria-labelledby="attention-title">
+              <h2 id="attention-title">События смены</h2>
+              <div class="event">
+                <span class="tag critical"><span aria-hidden="true">□</span> Нет товара</span>
+                <h3>Хлеб</h3>
+                <p>Полка пуста. Проверьте запас и возможность заказа.</p>
+                <a class="text-action" href="#products">Открыть товары</a>
+              </div>
+              <div class="event">
+                <span class="tag incoming"><span aria-hidden="true">◇</span> В пути</span>
+                <h3>Молоко · 20 шт.</h3>
+                <p>Прибытие в 14:45. В резерве 940 ₽.</p>
+                <a class="text-action" href="#automation">Открыть правило</a>
+              </div>
+              <div class="event">
+                <span class="tag positive"><span aria-hidden="true">○</span> Касса</span>
+                <h3>Очередь</h3>
+                <p>2 покупателя из 6 доступных мест.</p>
+                <a class="text-action" href="#operations">Открыть операции</a>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="products" data-screen aria-labelledby="products-title" hidden>
+          <h1 id="products-title" tabindex="-1">Товары</h1>
+          <p class="intro">Магазин «У дома» · цены из конфигурации экономики, пример остатков</p>
+          <div class="toolbar">
+            <label class="field">Найти товар
+              <input id="product-search" type="search" placeholder="Товар или код">
+            </label>
+            <label class="field">Остаток
+              <select id="product-state"><option value="all">Все товары</option><option value="out">Нет товара</option><option value="available">В наличии</option></select>
+            </label>
+          </div>
+          <div class="table-scroll" tabindex="0" aria-label="Таблица товаров">
+            <table>
+              <thead><tr><th scope="col">Товар</th><th scope="col" class="number">Остаток</th><th scope="col" class="number">Закупка</th><th scope="col" class="number">Продажа</th></tr></thead>
+              <tbody id="product-rows"></tbody>
+            </table>
+            <p id="product-empty" class="empty" role="status" hidden>Нет товаров по этим условиям.</p>
+          </div>
+        </section>
+
+        <section id="operations" data-screen aria-labelledby="operations-title" hidden>
+          <h1 id="operations-title" tabindex="-1">Операции</h1>
+          <p class="intro">Магазин «У дома» · пример журнала за день 4 до 14:20</p>
+          <dl class="stats">
+            <div class="stat"><dt>Касса на начало</dt><dd>5 324 ₽</dd></div>
+            <div class="stat"><dt>Изменение</dt><dd>−484 ₽</dd></div>
+            <div class="stat"><dt>Касса на 14:20</dt><dd>4 840 ₽</dd></div>
+          </dl>
+          <div class="toolbar">
+            <label class="field">Тип операции
+              <select id="operation-type"><option value="all">Все операции</option><option value="sale">Продажа</option><option value="supply">Поставка</option></select>
+            </label>
+          </div>
+          <div class="table-scroll" tabindex="0" aria-label="Таблица операций">
+            <table>
+              <thead><tr><th scope="col">Время</th><th scope="col">Операция</th><th scope="col">Товар</th><th scope="col" class="number">Запас</th><th scope="col" class="number">Касса</th></tr></thead>
+              <tbody>
+                <tr data-type="sale"><td><time>14:16</time></td><td>Продажа</td><td>Вода</td><td class="number">−2 шт.</td><td class="number">+78 ₽</td></tr>
+                <tr data-type="sale"><td><time>13:40</time></td><td>Продажа</td><td>Шоколад</td><td class="number">−2 шт.</td><td class="number">+158 ₽</td></tr>
+                <tr data-type="supply"><td><time>09:00</time></td><td>Поставка</td><td>Печенье</td><td class="number">+20 шт.</td><td class="number">−720 ₽</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="section-footer caption" id="operation-total" role="status">Итог видимых операций: −484 ₽.</p>
+          <details class="card guide">
+            <summary>Как сходится касса</summary>
+            <p>5 324 ₽ + 78 ₽ + 158 ₽ − 720 ₽ = 4 840 ₽. В резерве 940 ₽ за поставку молока, поэтому доступно 3 900 ₽. Резерв станет списанием при поставке.</p>
+          </details>
+        </section>
+
+        <section id="automation" data-screen aria-labelledby="automation-title" hidden>
+          <h1 id="automation-title" tabindex="-1">Автоматизация</h1>
+          <p class="intro">Магазин «У дома» · пример настройки и объяснения</p>
+          <div class="two-col">
+            <article class="card">
+              <span class="tag positive">Активно</span>
+              <h2>Автозаказ молока</h2>
+              <dl class="data-list">
+                <div><dt>Проверка остатка</dt><dd>Каждые 15 игровых минут</dd></div>
+                <div><dt>Порог и текущий остаток</dt><dd>8 шт.</dd></div>
+                <div><dt>Целевой запас</dt><dd>28 шт.</dd></div>
+                <div><dt>Оформлено</dt><dd>20 шт.</dd></div>
+                <div><dt>К поступлению</dt><dd>14:45</dd></div>
+                <div><dt>Зарезервировано</dt><dd>940 ₽</dd></div>
+              </dl>
+            </article>
+            <article class="card">
+              <span class="tag incoming">Адаптация запаса</span>
+              <h2>Прогноз на хлеб</h2>
+              <dl class="data-list">
+                <div><dt>Базовая потребность</dt><dd>26 шт.</dd></div>
+                <div><dt>Наблюдалось за день</dt><dd>46 шт.</dd></div>
+                <div><dt>Новый прогноз</dt><dd>31 шт.</dd></div>
+              </dl>
+              <details>
+                <summary>Почему прогноз вырос</summary>
+                <p>Новый день получает вес 25%. Формула даёт 26 × 0,75 + 46 × 0,25 = 31. При покрытии 100% целевой запас для будущих автозаказов тоже вырастет с 26 до 31 шт.</p>
+              </details>
+              <details>
+                <summary>Что делает сброс</summary>
+                <p>Возвращает базовое значение 26 шт. Накопление нового образца начинается со следующего полного дня. Уже проведённые операции доступны в журнале.</p>
+              </details>
+            </article>
+          </div>
+        </section>
+
+        <section id="network" data-screen aria-labelledby="network-title" hidden>
+          <h1 id="network-title" tabindex="-1">Сеть</h1>
+          <p class="intro">Условия развития и изменения при открытии точки</p>
+          <div class="store-levels">
+            <article class="card">
+              <span class="tag incoming">Первый этап</span>
+              <h2>Ларёк «У дома»</h2>
+              <ul>
+                <li>Стартовый ассортимент — 5 товаров.</li>
+                <li>Вместимость — 160 единиц.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="tag positive">Текущий этап в примере</span>
+              <h2>Магазин «У дома»</h2>
+              <ul>
+                <li>2 закрытых дня, 100 проданных единиц и отсутствие долга.</li>
+                <li>Обустройство — 2 400 ₽. Свободный остаток от 1 600 ₽.</li>
+                <li>Вместимость — 320 единиц.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <span class="tag warning">Следующий этап</span>
+              <h2>Точка «У вокзала»</h2>
+              <ul>
+                <li>2 полных прибыльных дня в формате магазина, 480 проданных единиц и отсутствие долга.</li>
+                <li>Обустройство — 5 500 ₽. В новую кассу переводится 3 000 ₽, в первой сохраняется от 2 000 ₽.</li>
+                <li>Самостоятельный учёт и вместимость 240 единиц.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="return" data-screen aria-labelledby="return-title" hidden>
+          <h1 id="return-title" tabindex="-1">Возвращение</h1>
+          <p class="intro">Пример сводки после непрерывного отсутствия</p>
+          <dl class="stats">
+            <div class="stat"><dt>Фактически отсутствовали</dt><dd>80 мин</dd></div>
+            <div class="stat"><dt>Учтено</dt><dd>60 мин</dd></div>
+            <div class="stat"><dt>Сверх лимита</dt><dd>20 мин</dd></div>
+          </dl>
+          <div class="two-col">
+            <article class="card">
+              <h2>Как считается время</h2>
+              <p>При активной смене применяется ×1. Лимит за один период отсутствия равен шести торговым сменам. При сохранённой паузе время стоит.</p>
+            </article>
+            <article class="card">
+              <h2>Что проверить по возвращении</h2>
+              <p>Отчёт связывает продажи, поставки и изменения денег с операциями за рассчитанный интервал.</p>
+              <a class="text-action" href="#operations">Посмотреть пример журнала</a>
+              <a class="text-action" href="#automation">Посмотреть пример автозаказа</a>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const screens = [...document.querySelectorAll('[data-screen]')];
+    const navLinks = [...document.querySelectorAll('.sections a')];
+
+    function openScreen(focusHeading) {
+      const requested = location.hash.slice(1);
+      const active = screens.find(screen => screen.id === requested) || screens[0];
+      for (const screen of screens) screen.hidden = screen !== active;
+      for (const link of navLinks) {
+        if (link.hash === `#${active.id}`) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+      if (focusHeading) active.querySelector('h1').focus();
+    }
+
+    addEventListener('hashchange', () => openScreen(true));
+    openScreen(false);
+
+    const timeButtons = [...document.querySelectorAll('[data-speed]')];
+    for (const button of timeButtons) {
+      button.addEventListener('click', () => {
+        for (const item of timeButtons) item.setAttribute('aria-pressed', String(item === button));
+        document.querySelector('#time-state').textContent = button.dataset.speed === '0'
+          ? 'На паузе в макете'
+          : `Открыто · ×${button.dataset.speed} в макете`;
+      });
+    }
+
+    const zones = {
+      shelf: { title: 'Хлеб закончился', description: 'Пустая полка видна в центре сцены. Остаток хлеба — 0 шт.', page: 'products', action: 'Открыть товары' },
+      register: { title: 'Касса', description: 'В очереди 2 покупателя. В кассе 4 840 ₽, из них 940 ₽ зарезервировано под поставку.', page: 'operations', action: 'Открыть операции' },
+      delivery: { title: 'Приёмка', description: 'К 14:45 ожидается 20 шт. молока по 47 ₽. После поставки запас вырастет, из кассы спишется 940 ₽.', page: 'automation', action: 'Открыть правило' },
+    };
+    const zoneButtons = [...document.querySelectorAll('[data-zone]')];
+    for (const button of zoneButtons) {
+      button.addEventListener('click', () => {
+        for (const item of zoneButtons) item.setAttribute('aria-pressed', String(item === button));
+        const zone = zones[button.dataset.zone];
+        document.querySelector('#zone-title').textContent = zone.title;
+        document.querySelector('#zone-description').textContent = zone.description;
+        const link = document.querySelector('#zone-link');
+        link.textContent = zone.action;
+        link.href = `#${zone.page}`;
+      });
+    }
+
+    const stock = [
+      ['bread', 'Хлеб', 0, 32, 55],
+      ['milk', 'Молоко', 8, 47, 76],
+      ['water', 'Вода', 15, 18, 39],
+      ['chocolate', 'Шоколад', 12, 44, 79],
+      ['biscuits', 'Печенье', 24, 36, 64],
+      ['eggs', 'Яйца', 9, 62, 95],
+      ['butter', 'Масло', 4, 95, 145],
+      ['tea', 'Чай', 6, 72, 119],
+      ['coffee', 'Кофе', 3, 128, 210],
+      ['juice', 'Сок', 7, 56, 90],
+    ];
+    const productSearch = document.querySelector('#product-search');
+    const productState = document.querySelector('#product-state');
+    const productRows = document.querySelector('#product-rows');
+    const formatNumber = new Intl.NumberFormat('ru-RU');
+    const rubles = amount => `${formatNumber.format(amount)} ₽`;
+
+    function renderProducts() {
+      const query = productSearch.value.trim().toLocaleLowerCase('ru');
+      const state = productState.value;
+      const selected = stock.filter(([code, name, units]) => {
+        const matchesQuery = `${code} ${name}`.toLocaleLowerCase('ru').includes(query);
+        const matchesState = state === 'all' || (state === 'out' ? units === 0 : units > 0);
+        return matchesQuery && matchesState;
+      });
+      const rows = selected.map(([, name, units, cost, sale]) => {
+        const row = document.createElement('tr');
+        for (const [index, value] of [name, `${units} шт.`, rubles(cost), rubles(sale)].entries()) {
+          const cell = row.insertCell();
+          cell.textContent = value;
+          if (index > 0) cell.classList.add('number');
+        }
+        return row;
+      });
+      productRows.replaceChildren(...rows);
+      document.querySelector('#product-empty').hidden = selected.length > 0;
+    }
+
+    productSearch.addEventListener('input', renderProducts);
+    productState.addEventListener('change', renderProducts);
+    renderProducts();
+
+    const operationType = document.querySelector('#operation-type');
+    operationType.addEventListener('change', () => {
+      const chosen = operationType.value;
+      for (const row of document.querySelectorAll('[data-type]')) {
+        row.hidden = chosen !== 'all' && row.dataset.type !== chosen;
+      }
+      const totals = { all: '−484 ₽', sale: '+236 ₽', supply: '−720 ₽' };
+      document.querySelector('#operation-total').textContent = `Итог видимых операций: ${totals[chosen]}.`;
+    });
+  </script>
+</body>
+</html>

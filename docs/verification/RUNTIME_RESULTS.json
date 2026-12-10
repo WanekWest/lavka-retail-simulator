@@ -1,0 +1,307 @@
+{
+  "release": "0.3",
+  "date": "2026-12-09",
+  "timezoneForUserDates": "Europe/Moscow",
+  "environment": {
+    "os": "Debian 13",
+    "architecture": "x64",
+    "dotnetSdk": "10.0.405",
+    "dotnetRuntime": "10.0.16",
+    "chromium": "156.0.8078.129",
+    "playwrightPython": "1.62.0"
+  },
+  "verification": {
+    "command": "bash scripts/verify.sh --in-process",
+    "restoreLockedMode": "passed",
+    "build": "passed",
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "tests": {
+      "total": 72,
+      "passed": 72,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 80.354,
+      "report": "evidence/lavka-tests.xml",
+      "sha256": "4675ed3dd4ca656f5fda83224faafb04c153d48a38d891020122930ac1cfe033"
+    },
+    "publish": "passed",
+    "trimming": "original Microsoft ILLink, enabled",
+    "buildMode": "six original Microsoft tasks execute in the MSBuild process through UsingTask Override; standard TaskHost IPC unavailable"
+  },
+  "sixtyDayMeasurement": {
+    "seed": "4815",
+    "days": "60",
+    "businessRows": "17725",
+    "allHistoryRowsPerRun": "115465",
+    "hash": "FCD85EE72E69F0FC710049DA9E49EF6E0411BD62D7E518BEB661B9851D838E44",
+    "firstWallMs": "10109",
+    "firstSimulationMs": "335",
+    "repeatSimulationMs": "303",
+    "dbBytesAfterTwoRuns": "189054976",
+    "walBytes": "0",
+    "runtime": "10.0.16",
+    "os": "Unix 6.18.64.0",
+    "cpuCount": "9"
+  },
+  "browser": {
+    "sourceReports": [
+      "BROWSER_RESULTS.json",
+      "BROWSER_PUBLISHED_RESULTS.json",
+      "BROWSER_TABS_AND_SEARCH.json",
+      "BROWSER_CLOSURE.json"
+    ],
+    "checkCounts": {
+      "passed": 43
+    },
+    "checks": [
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "first-launch",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "order-preview-refusal-reservation",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "same-command-after-lost-response",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "price-sale-delivery-automation-full-day-learning",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "finance-and-progression",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "backup-new-restore",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "prepared-scenario-7",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "prepared-scenario-30",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "layout-keyboard-1440",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "same-origin-requests",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "queued-price-survives-price-change",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "journal-filter-and-report",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "offline-local-server",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "return-summary-after-paused-absence",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "layout-keyboard-360",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "layout-keyboard-320",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_RESULTS.json",
+        "check": "large-scenario-journal",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-cold-boot-local-only",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-order-reservation",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-sale-and-http-signalr-recovery",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-eight-sections",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-computed-text-and-focus-contrast",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-computed-reduced-motion",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-seven-day-scenario",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-image-fallback",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-same-origin-requests",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-equivalent-200-percent-zoom",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-computed-text-and-focus-contrast",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-updated-scenario-labels",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-state-changed-1s-window",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-http-progression-scenes",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-http-progression-scenes",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_PUBLISHED_RESULTS.json",
+        "check": "published-http-progression-scenes",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_TABS_AND_SEARCH.json",
+        "check": "published-tabs",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_TABS_AND_SEARCH.json",
+        "check": "published-search",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_CLOSURE.json",
+        "check": "REQ01/15/18 same SKU, linked operations, visible shopper",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_CLOSURE.json",
+        "check": "REQ10/12 exact deficit and rule budget block",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_CLOSURE.json",
+        "check": "REQ19/37 narrow large journal and SignalR rate",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_CLOSURE.json",
+        "check": "REQ31 two browser snapshots recover together",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_CLOSURE.json",
+        "check": "REQ27 committed absence reply lost and retried",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_CLOSURE.json",
+        "check": "REQ40 copy repeated and returned to same world",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_CLOSURE.json",
+        "check": "REQ07/08/12/15 linked successful rule, changed rounded target, payment",
+        "status": "passed"
+      },
+      {
+        "report": "BROWSER_CLOSURE.json",
+        "check": "REQ38 stale price conflict and fresh visible price",
+        "status": "passed"
+      }
+    ],
+    "scope": "Several documented real browser runs, not all checks rerun as one identical binary session. Exact hashes and fixture provenance are in each report."
+  },
+  "acceptanceRegister": {
+    "path": "ACCEPTANCE_REGISTER.csv",
+    "counts": {
+      "PASS": 38,
+      "PARTIAL": 2
+    },
+    "originalScenarioColumnsPreserved": true
+  },
+  "publishedArtifactSha256": {
+    "Lavka.Server.dll": "3178db08626598b49cd9c5a330dd4ffd11f106d6ce89b9f823295f4aaf2997be",
+    "Lavka.Domain.dll": "96d197ee36f59fc024bc29789ad01405785a6144cc5ce63418d381368326c439",
+    "Lavka.Contracts.dll": "acb906f3ec463127b7108acab07c5f18cd74ba46787319d9b073738c32844dc1",
+    "wwwroot/app.css": "161b63c510a0702801f2eb232cd258307f75afb14fc2cbf1134f1ae6bf81bdf1",
+    "wwwroot/_framework/Lavka.Client.0sokjfsegs.wasm": "7089e2d3f8dcbcb14a6f8b9c5dcfdb39866f54867b11ada8c9b15e37bf8384f4",
+    "wwwroot/_framework/Lavka.Client.0sokjfsegs.wasm.br": "2a93a98f04cf22ee55af48040d1b06fd81c918d51c09f196cd19b2c170c11b22",
+    "wwwroot/_framework/Lavka.Client.0sokjfsegs.wasm.gz": "c625dea8adc0b84d46fba66f4692d31aaf640583015f5ea7df4650f2c6301479"
+  },
+  "lockFilesSha256": {
+    "src/Lavka.Client/packages.lock.json": "375d4aae888b8d0e58655cd1d237711b6585a4f34f16754d489113d901a07918",
+    "src/Lavka.Server/packages.lock.json": "50c4e519c65e69f7d04cab3db7faed7590bf76d34b140cc2d54515b160125528",
+    "src/Lavka.Domain/packages.lock.json": "98cc2749533eaae5603d1ebd6c106e14628dfb35673983b052fc86037ed2e45b",
+    "src/Lavka.Contracts/packages.lock.json": "a29c6aa8cfb81874ff8bb78dc369d7416f28c9b8cc47e99592bfc019b20c41eb",
+    "tests/Lavka.Tests/packages.lock.json": "5ab6d3fbc14f914a31d3dd1dc06a4d21117fa9fc59c639bbf17573decf74f854"
+  },
+  "limitations": [
+    "Windows/macOS and another clean physical or virtual machine were not executed.",
+    "Standard MSBuild TaskHost was blocked by local named-pipe restrictions.",
+    "Browser external HTTP(S) was blocked; host-wide removal of external networking was not completed.",
+    "GitHub Actions have not been run."
+  ],
+  "evidenceScope": "Actual C#, HTTP/SQLite and browser results. Structural checks live separately in ROOT_CHECKS.json."
+}

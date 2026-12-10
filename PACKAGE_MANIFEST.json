@@ -1,0 +1,1129 @@
+{
+  "release": "0.3",
+  "date": "2026-12-09",
+  "rootDirectory": "lavka",
+  "verification": "docs/verification/RUNTIME_RESULTS.json",
+  "manifestExcludesItself": true,
+  "files": [
+    {
+      "path": ".editorconfig",
+      "bytes": 152,
+      "sha256": "00f8713d1bb89939cb544c7da0d2b5f58b738a9bf4157af379c9da072dfa94eb"
+    },
+    {
+      "path": ".github/workflows/final-verification.yml",
+      "bytes": 1317,
+      "sha256": "92b5c1473113efd24dff9a8bcbe194a2bc36edc31e22d38577d642eb97dcfd18"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 128,
+      "sha256": "f7e59f4426990f7a23e9ea3f8404d6a1621131cc67606dd93eb81ef83ecdfa1c"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 3616,
+      "sha256": "882d10c265dfe292cd223770f42d1c90c2a0a5d4339c3de7b8b9bab95dc05388"
+    },
+    {
+      "path": "Directory.Build.props",
+      "bytes": 493,
+      "sha256": "ae759f3786da93f65102b0f7c32497a54c6782e0b4b2abe4caf0a20f9a4c9cc6"
+    },
+    {
+      "path": "Lavka.slnx",
+      "bytes": 403,
+      "sha256": "f5bc6d6a455f2e38c697634dc9d25bd5c935d43db72a5830a4e48dbee911bc13"
+    },
+    {
+      "path": "NuGet.Config",
+      "bytes": 217,
+      "sha256": "f545a7e2ea14ac53cdfb91217cae67b8ff14275313f6298f9a3331d205b6c948"
+    },
+    {
+      "path": "README.md",
+      "bytes": 32425,
+      "sha256": "daf99e344eab087cbfab6e0f9764a025db0f988fb49b818e58fb098e5150888a"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 8719,
+      "sha256": "88a3e772060c1d6a350447624b7d031395fd5d0de60cb7ce755f8a1f3fb6ee8f"
+    },
+    {
+      "path": "ai-history/README.md",
+      "bytes": 3827,
+      "sha256": "941fd67aa5afe8c4aad608dd771000e266c27f176d5a6b4efa43b767f76d8210"
+    },
+    {
+      "path": "ai-history/design/01_user_requests_and_decisions.md",
+      "bytes": 3627,
+      "sha256": "6226194938ae4d96b9a28ccdc7e6d9118844b143e5652474e38b3803014f35f7"
+    },
+    {
+      "path": "ai-history/design/02_team_exchange_excerpt.md",
+      "bytes": 5594,
+      "sha256": "7750a2bb22189c443bbc0df648bf02c0e5126659964793f6a71c4864d7b3fcb8"
+    },
+    {
+      "path": "ai-history/design/03_assistant_design_response.md",
+      "bytes": 6093,
+      "sha256": "09433aba9934f55e237a180f9611d0732d0822d75cdc65f90f8a78667519f7cc"
+    },
+    {
+      "path": "ai-history/design/README.md",
+      "bytes": 2906,
+      "sha256": "eda049e2df084f4200dc937bf405867ba3f7a97b1ba5f7cdbea81dc49acfa89e"
+    },
+    {
+      "path": "ai-history/implementation/01_request.md",
+      "bytes": 1589,
+      "sha256": "1eeab62aa5fd9f7cade1216f6cdf9ea90a2043086ac02f15314fd824f8a18f8c"
+    },
+    {
+      "path": "ai-history/implementation/02_team_messages.md",
+      "bytes": 7817,
+      "sha256": "c989e672594f5e48c86484438fff54995194542085062bed86257b2cefa4d891"
+    },
+    {
+      "path": "ai-history/implementation/03_full_scope_request.md",
+      "bytes": 3597,
+      "sha256": "5416ea5b9b70aadd26af7ca44460c62463b2e8d6301b19f4db193eae65141be1"
+    },
+    {
+      "path": "ai-history/implementation/04_contract_handoffs.md",
+      "bytes": 7049,
+      "sha256": "26d5a4f16665b7c5e5266fbc0301be011b2242958bf1eeb9c8c684cab3112640"
+    },
+    {
+      "path": "ai-history/verification/01_runtime_session.md",
+      "bytes": 9493,
+      "sha256": "c0e6c81633576f8cea938346bd41d81ee79375242066113ff5d314ecead35c51"
+    },
+    {
+      "path": "docs/FULL_IMPLEMENTATION_CONTRACT.md",
+      "bytes": 18497,
+      "sha256": "a11f703061a8fc7056491a05ba5c54d839132c46a6f3ad79e0b1c982224f920e"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_CONTRACT.md",
+      "bytes": 5782,
+      "sha256": "e2942b16c12ddabbccca0aa3ecac5e3a8e5ee3f8c0da3f1c06493c0d38990139"
+    },
+    {
+      "path": "docs/PLAYER_GUIDE.md",
+      "bytes": 17951,
+      "sha256": "5b93137bc4c44caf67dce371848ae3ad161f9bb99566aa55491d18b7b674b6e5"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 1768,
+      "sha256": "6c818695d6fccbde3b1d1c60e62b178511f18b6d2c0c23464b9c4986cf551052"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "bytes": 5947,
+      "sha256": "b9d89de7534b2332d26bf43542d9d85dc34b195576dffedbe3835d3979875dca"
+    },
+    {
+      "path": "docs/TEAM.md",
+      "bytes": 16915,
+      "sha256": "18364dcb84a702e00270d5c978ec26496a9464b5aeb366500e518eaa1274ae40"
+    },
+    {
+      "path": "docs/art/01_store_concept.png",
+      "bytes": 2814747,
+      "sha256": "f63deed67376fa73ced81ae76746573f3816a7c9b082700671e96b297f011f6e"
+    },
+    {
+      "path": "docs/art/02_progression_concept.png",
+      "bytes": 2372375,
+      "sha256": "b47eacff2afc7579ec3bb4f439d7603ad30f417fea5d2d1c061195e20b1b3fab"
+    },
+    {
+      "path": "docs/art/03_ui_concept.png",
+      "bytes": 2130105,
+      "sha256": "f3ceff52ade070430fe8fe6fbdb40e460cc25c68f5c7c2c799cf1323507ca447"
+    },
+    {
+      "path": "docs/art/04_assets_concept.png",
+      "bytes": 2030021,
+      "sha256": "838524b37a0329bd1183965b98015cd8ee860ded1c94d2f9e978dff9176796b3"
+    },
+    {
+      "path": "docs/art/README.md",
+      "bytes": 3618,
+      "sha256": "898e6451def37997baa2d325bd59a2d665d85d504fad7839107dd4b507173fb4"
+    },
+    {
+      "path": "docs/art/asset_manifest.csv",
+      "bytes": 19515,
+      "sha256": "f036c0f3d81438e2e396b18bc46b37a93c063a0232d3373e6c19a08e871ea1fc"
+    },
+    {
+      "path": "docs/art/expansion-prompts.json",
+      "bytes": 2529,
+      "sha256": "e9e946389470327ade89cce8a3b88ff6d44713d7ba809f28bb5b19246a4f57f4"
+    },
+    {
+      "path": "docs/art/generation_briefs.md",
+      "bytes": 10326,
+      "sha256": "6709c2c2b4c6837d83fc80005caf906f0b02807a6006f461174f1752ebeffcfe"
+    },
+    {
+      "path": "docs/art/generation_prompts_used.md",
+      "bytes": 7899,
+      "sha256": "ca0b34f3c233c039134d847fdaf631811a19b04165c94f1ab4703be4b50f1fd7"
+    },
+    {
+      "path": "docs/art/runtime-manifest.json",
+      "bytes": 1521,
+      "sha256": "97ec0bde0e2fc21f859e70755285358a7ce1fafae902efe76513f578f8fd8f07"
+    },
+    {
+      "path": "docs/art/runtime-prompts.json",
+      "bytes": 2452,
+      "sha256": "9502c43f73e640c3804a5d8fc30821bcb79562794b67a33b06f38cfe0e345c12"
+    },
+    {
+      "path": "docs/config/economy.json",
+      "bytes": 3008,
+      "sha256": "1300f150d00ee81b59a818baadde711c8caa74eef18dc529c05de3180786d2dd"
+    },
+    {
+      "path": "docs/design/00_PROJECT_BRIEF.md",
+      "bytes": 14625,
+      "sha256": "2efcf9db45a3bff4b76e2bf4139a7744ea9c0f6009a3bd51148b25659688eafd"
+    },
+    {
+      "path": "docs/design/01_PRODUCTION_PLAN.md",
+      "bytes": 14789,
+      "sha256": "fdfbf3ea670658b7ed7a53dfc72e4e9e9d218c2ff9444ad5f1b6d1cac70939ba"
+    },
+    {
+      "path": "docs/design/02_GAMEPLAY_ECONOMY.md",
+      "bytes": 40338,
+      "sha256": "f738304caae2b997439fd4cfecfdf0f1d95b3d656b3e0639bc21e9053ddfd061"
+    },
+    {
+      "path": "docs/design/03_UX_ART.md",
+      "bytes": 50561,
+      "sha256": "c04e2fd98fcfacb6370aa4a886b97d6cb03a6a5a88bd959a2cef66c5fde48ec6"
+    },
+    {
+      "path": "docs/design/04_ARCHITECTURE.md",
+      "bytes": 39365,
+      "sha256": "dfda7ff990cee4a5712ff46096cb8f33bd1d42e5c614f9392daf2b53042f8d45"
+    },
+    {
+      "path": "docs/design/05_IMPLEMENTATION_BACKLOG.md",
+      "bytes": 32864,
+      "sha256": "976ae2c8fe2575a576ec92d33c53f581a15076d25b83542884f5a83fff64db74"
+    },
+    {
+      "path": "docs/design/06_ACCEPTANCE.md",
+      "bytes": 29024,
+      "sha256": "76fb2d30a1db17fea20082de28a21f25da16350520b1941727b4800db1693cb2"
+    },
+    {
+      "path": "docs/design/07_VERIFICATION_REPORT.md",
+      "bytes": 15234,
+      "sha256": "a8f36b50a09ea7f34a7cc8f2d8b4c4ad7336934dce6eb889f764f4cbef2f8cbd"
+    },
+    {
+      "path": "docs/design/DECISIONS.md",
+      "bytes": 4272,
+      "sha256": "5bb43aa65e5455dd778af0e16b0a72a880d0456963f49ac1cb397bd1c5582116"
+    },
+    {
+      "path": "docs/design/SOURCES.md",
+      "bytes": 6778,
+      "sha256": "eba36daae944b6a53fc8552ba4e6d2f4539d310d6975db495b375ba0f1a0df69"
+    },
+    {
+      "path": "docs/planning/backlog.csv",
+      "bytes": 23330,
+      "sha256": "b860babaa68d7b68d2138f78523c9b040290c8c7afd5fe4b5142356ac074822e"
+    },
+    {
+      "path": "docs/research/PROFESSIONAL_PRACTICES.md",
+      "bytes": 8408,
+      "sha256": "c4fab6d8960bf4c277317d69ec758cc1e8abfa0c58d92d8477966360d69e9e7c"
+    },
+    {
+      "path": "docs/research/environment_setup.md",
+      "bytes": 8328,
+      "sha256": "1ddb135ae6cd0c11f1c47028bc2da046d011a41874c96a7bb5d4165b367daea1"
+    },
+    {
+      "path": "docs/research/research_agent_workflow.md",
+      "bytes": 7984,
+      "sha256": "17c1212971248852e899acade426896fa912e90742aeddaa1c5d3ba8b854fa8c"
+    },
+    {
+      "path": "docs/research/research_game_production.md",
+      "bytes": 8087,
+      "sha256": "7d8d094462dfb1a7a01ce4f7bc1309dcb59910e2136e3806188db68ab124bc73"
+    },
+    {
+      "path": "docs/ui/Lavka_UI_Concept.html",
+      "bytes": 29062,
+      "sha256": "8d87c95b6d634e7fc7026ea0a3cb7fcf54ebb5c6d0d9187275bde946104ab6c1"
+    },
+    {
+      "path": "docs/verification/ACCEPTANCE_CLOSURE_NOTES.md",
+      "bytes": 5812,
+      "sha256": "70388b05144a6a2711c64799d3c5899582ad165f5ac7fdbce93d759211baec5b"
+    },
+    {
+      "path": "docs/verification/ACCEPTANCE_REGISTER.csv",
+      "bytes": 44622,
+      "sha256": "71a99504528a9dbe0e0929ccfdc30d99d5b3967a4b6c132a480741c1be75cf6d"
+    },
+    {
+      "path": "docs/verification/BROWSER_ACCEPTANCE.md",
+      "bytes": 9828,
+      "sha256": "1820c230773a4a1282d608b7c22a3412634d53a56519722957f6d7420157ad05"
+    },
+    {
+      "path": "docs/verification/BROWSER_CLOSURE.json",
+      "bytes": 15115,
+      "sha256": "ce9f2587d43b4453a65fa4d98bc59321e40873905b7513b85c7de98a8a99e519"
+    },
+    {
+      "path": "docs/verification/BROWSER_CLOSURE.md",
+      "bytes": 12896,
+      "sha256": "4776c709067ccf77a90778a5023cd640985059d0791abd08bc7cdb3cd7f79ad5"
+    },
+    {
+      "path": "docs/verification/BROWSER_PUBLISHED.md",
+      "bytes": 7596,
+      "sha256": "0057483a32f163873706bd12a18434b734d1d6c9c42b81bb7f35efc62b7b8155"
+    },
+    {
+      "path": "docs/verification/BROWSER_PUBLISHED_RESULTS.json",
+      "bytes": 21918,
+      "sha256": "d67aa698cbcfc252fda5c7cf890ec342732ff98a641f51995b914d2f38aa1bc9"
+    },
+    {
+      "path": "docs/verification/BROWSER_RESULTS.json",
+      "bytes": 15207,
+      "sha256": "8e36915b0eba7097abe73aaf190054e86a9339708f6316cea8a4b9a62f18005d"
+    },
+    {
+      "path": "docs/verification/BROWSER_TABS_AND_SEARCH.json",
+      "bytes": 2140,
+      "sha256": "32935eb61c28f2b563e15708ff5d809e4a6f288d4b827429c3b5ae18b12476a3"
+    },
+    {
+      "path": "docs/verification/BROWSER_TABS_AND_SEARCH.md",
+      "bytes": 3171,
+      "sha256": "007d354cd8fa23cea742af6679948bf11d9d71341dd67f40b3a92857775eed45"
+    },
+    {
+      "path": "docs/verification/CI_GUIDE.md",
+      "bytes": 5865,
+      "sha256": "769b515eff6e334898db8824268c9a5a7f1086478fc773f11809ce13eb7081b6"
+    },
+    {
+      "path": "docs/verification/CLIENT_FIXES.md",
+      "bytes": 6404,
+      "sha256": "0f0dae1269c84d98c48000f3a57075bfa4851907a6338db153af32dc94aeb281"
+    },
+    {
+      "path": "docs/verification/DOMAIN_FIXES.md",
+      "bytes": 5977,
+      "sha256": "d3f9974be7974f40ae06ea3f21b1eaabcf65bd195e0d1e9dae8f2c44e0858323"
+    },
+    {
+      "path": "docs/verification/EXECUTION_LOG.md",
+      "bytes": 11298,
+      "sha256": "ad54c68d58666fc00308a4fbe0f3b92e9e5036701e043eac2fda7d46d9a950a2"
+    },
+    {
+      "path": "docs/verification/FINAL_CLIENT_REVIEW.md",
+      "bytes": 13749,
+      "sha256": "3e0242826713d65ec263e4ccd79283a73cb8b4a0fc54a1ae4d96e11a6ca060f1"
+    },
+    {
+      "path": "docs/verification/FINAL_DOMAIN_REVIEW.md",
+      "bytes": 17515,
+      "sha256": "c9d97e6283be05432e7a9e42edd0ec6a53c7e4003f052606999ceac6364bc5f3"
+    },
+    {
+      "path": "docs/verification/FINAL_SERVER_REVIEW.md",
+      "bytes": 21662,
+      "sha256": "943227d17472c51e34bdcc0e8bf3eee462f8daa36f83a8f295f1ab8b345af098"
+    },
+    {
+      "path": "docs/verification/INDEPENDENT_REVIEW.md",
+      "bytes": 12530,
+      "sha256": "20618fe584d1a0e8b4639ece81fabd1274f89bb3250b97526f419591d1aefda2"
+    },
+    {
+      "path": "docs/verification/MANUAL_ACCEPTANCE.md",
+      "bytes": 13289,
+      "sha256": "1174e91023f40c0c788bd6b1e23fc87b108fbfa8e7b506a4062d60e3fafafcb7"
+    },
+    {
+      "path": "docs/verification/PACKAGE_AUDIT.md",
+      "bytes": 5201,
+      "sha256": "251df489382e175a49fcefc9799abdece56f6f08d7b0bfcb7e0d303ad08fe07a"
+    },
+    {
+      "path": "docs/verification/ROOT_CHECKS.json",
+      "bytes": 5093,
+      "sha256": "1dbdda40cb06e87aa1134b3b281d7a067e8ccb144ff2a439aa1871462c37e554"
+    },
+    {
+      "path": "docs/verification/RUNTIME_RESULTS.json",
+      "bytes": 9957,
+      "sha256": "3ecc08c91e686db442fb714725b1b27b93eb37aa404e259aaaff43fe4f2dafc7"
+    },
+    {
+      "path": "docs/verification/RUNTIME_VERIFICATION.md",
+      "bytes": 16276,
+      "sha256": "5ca7cda389a9e2bbd00d46221d5ab204e076672508b7ff060a1c269d0f554082"
+    },
+    {
+      "path": "docs/verification/SERVER_FIXES.md",
+      "bytes": 8279,
+      "sha256": "5bfcd2afb5d2bf10a261d55669da11dadde9649552e6bc44befccffae0cfad55"
+    },
+    {
+      "path": "docs/verification/check_design.py",
+      "bytes": 3949,
+      "sha256": "973faf2b4802f98e6d49b1d3f70e55caa214f04f1230d07ec3800cf4f3edbfe1"
+    },
+    {
+      "path": "docs/verification/design_checks.json",
+      "bytes": 680,
+      "sha256": "7dc59b1af40cd4756be6e9a375a86b769a8af69703f98550c8faca50a74a5116"
+    },
+    {
+      "path": "docs/verification/economy_model.py",
+      "bytes": 20308,
+      "sha256": "c746da1e3fe4d205220718271c77dd3be07bb6e7e9cc0cb583026a1750e0e440"
+    },
+    {
+      "path": "docs/verification/economy_results.json",
+      "bytes": 6600,
+      "sha256": "0aaf7251ab658f81d5533dce968599013eebba081e60c04f56eea746e9cc06a8"
+    },
+    {
+      "path": "docs/verification/environment_verify.txt",
+      "bytes": 71,
+      "sha256": "46af7c0233429a1f14981affdbb6a07793f4a55c76da1381ea233e75752aff62"
+    },
+    {
+      "path": "docs/verification/evidence/lavka-tests.xml",
+      "bytes": 43649,
+      "sha256": "4675ed3dd4ca656f5fda83224faafb04c153d48a38d891020122930ac1cfe033"
+    },
+    {
+      "path": "docs/verification/evidence/verify-summary.txt",
+      "bytes": 972,
+      "sha256": "3e91fddb1722361b7ad8f0c6bb3f07b949f604b9cb26a94bef388994b90c018c"
+    },
+    {
+      "path": "docs/verification/screenshots/01-shift-desktop.png",
+      "bytes": 950584,
+      "sha256": "7df2363a20a619aa8e27e9f9638debb8db2e6032a8d862c156fa3b15e5f51161"
+    },
+    {
+      "path": "docs/verification/screenshots/02-order-refusal.png",
+      "bytes": 91524,
+      "sha256": "069b1f025b86bd5b708b56c6032f48d52005b1a858cceaff1aa390b52cb514d9"
+    },
+    {
+      "path": "docs/verification/screenshots/03-order-in-transit.png",
+      "bytes": 93613,
+      "sha256": "c3c0f9e32c4603d3b212c40924a01b3e18f55791154f988be3756fb7b3ee1cec"
+    },
+    {
+      "path": "docs/verification/screenshots/04-sale-receipt.png",
+      "bytes": 993054,
+      "sha256": "1928adb069ecbc0a4f19c80d17096f8be84040df5581295f0cc98f9033f80c9e"
+    },
+    {
+      "path": "docs/verification/screenshots/05-automation-and-learning.png",
+      "bytes": 154445,
+      "sha256": "a836869171630061de900e042e24a4afce07c4e80a1105c1b0be55b21670dc34"
+    },
+    {
+      "path": "docs/verification/screenshots/06-filtered-journal.png",
+      "bytes": 168084,
+      "sha256": "7e9ca4889774885b23633f148bba538aa948f0deb3f91992969211ccc83b86f3"
+    },
+    {
+      "path": "docs/verification/screenshots/07-report.png",
+      "bytes": 140955,
+      "sha256": "46e0de4ebcd61262b354522af48299d96c55ded60e94b6c2386f15e4cd160693"
+    },
+    {
+      "path": "docs/verification/screenshots/08-finance.png",
+      "bytes": 116441,
+      "sha256": "d1391b188ebed34774d301b1c401277a4e021f6d5ff5b706954950f0b4430467"
+    },
+    {
+      "path": "docs/verification/screenshots/09-progression.png",
+      "bytes": 106773,
+      "sha256": "65112cdcd34e2dc691cdac9cd61965146e8cb199fc2fe411d0eacffdf75cbaa5"
+    },
+    {
+      "path": "docs/verification/screenshots/10-backups.png",
+      "bytes": 94995,
+      "sha256": "c3eb7081b50313de4197f7a862eff1b9bba2e97e17b6704ebbb2394cb6f65b11"
+    },
+    {
+      "path": "docs/verification/screenshots/11-scenario-paused.png",
+      "bytes": 165658,
+      "sha256": "1ecb42895cd3c19f2b63de0d7e5221835daa314638abb8b6d3ca351bb942bf81"
+    },
+    {
+      "path": "docs/verification/screenshots/12-scenario-complete.png",
+      "bytes": 383091,
+      "sha256": "fa10e4088d6d898f8a1cfb1d8deaead637cb563e81814ca9de4286a464150f80"
+    },
+    {
+      "path": "docs/verification/screenshots/13-offline-snapshot.png",
+      "bytes": 988689,
+      "sha256": "17a23d28507e80860a8f168ef48d9f489d38da45bd3dd67bff42dfeb2cfa7190"
+    },
+    {
+      "path": "docs/verification/screenshots/14-return-summary.png",
+      "bytes": 974773,
+      "sha256": "7536d8e308156dcb96517540e31b138df978bd6e05b79716f1ad41bb4c1772f5"
+    },
+    {
+      "path": "docs/verification/screenshots/14-shift-320px.png",
+      "bytes": 214587,
+      "sha256": "e8c66af386f6bee09cfef20ff624a2846c300c55a4e3405efb4f1cd93170b195"
+    },
+    {
+      "path": "docs/verification/screenshots/14-shift-360px.png",
+      "bytes": 243295,
+      "sha256": "bd18dfb61ae757470b1ceebfbdfbb4b1f638a96a619bd94a1280e38a342a9f4a"
+    },
+    {
+      "path": "docs/verification/screenshots/15-queue-after-price-change.png",
+      "bytes": 961857,
+      "sha256": "ab0c64838062f4441c42f71c17dd102691f45203965fb2ddcbd7439418b0340d"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-bread-two-unit-receipt.png",
+      "bytes": 115189,
+      "sha256": "e60be9db4c7e94d3c39bfdccb01f614b0be68febeca91e4c78cb66c32fcdc790"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-delivery-linked-order.png",
+      "bytes": 85424,
+      "sha256": "ec41bb130e8f25d11fad0b2ac52ceb19a3d919a97f08efe9d6bea81017d57122"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-exact-50-ruble-deficit.png",
+      "bytes": 87701,
+      "sha256": "605c800b26967f3d52b5e1e6aee469972aa6a055fe3e26c4435c6e8128b4a85d"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-large-journal-320.png",
+      "bytes": 317594,
+      "sha256": "5dc9e172af5fe15c92dd989bddbc6454240f93eba96d5a8c92f712311f4ff900"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-large-journal-360.png",
+      "bytes": 327922,
+      "sha256": "4d33fd613b2e343e51e1081934b679df92396b8d7ab9c5316852f499b4f40bfa"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-learned-rule-target.png",
+      "bytes": 952361,
+      "sha256": "a5173346a9200a1bd923a49101083a403a3e365725e606887aad9de79e74e784"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-learned-water-forecast.png",
+      "bytes": 213401,
+      "sha256": "305512ecb0ec1159f44087ef65bfb79912dcd7a6e0ece9caa9301f4e7b1c2685"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-money-without-sku.png",
+      "bytes": 154567,
+      "sha256": "0b184e51a8889db5d8db956bff804d11306dbc831f745179893b6801540d326a"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-price-conflict.png",
+      "bytes": 98387,
+      "sha256": "6a0a5fc60cad961e872736735f33bbb6ae5f4f154b3063df2d4371fbcc511615"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-return-response-retry.png",
+      "bytes": 981401,
+      "sha256": "c7d03b2677f7c11979344b9f7f95d37949c88cdf3807de746cc0d14ac6d97c73"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-rule-budget-block.png",
+      "bytes": 159940,
+      "sha256": "9d36b4249d45dfd1e10bf9248e29f0df57613b6092352977f5e1c6aba72f5b50"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-rule-linked-order.png",
+      "bytes": 113492,
+      "sha256": "47e812dc12b06a3119301fc244cb6f8b9288bd9dd0ed69baca6435ccd515a3a6"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-shopper-departure.png",
+      "bytes": 974665,
+      "sha256": "6fd125109d90e3ecaae60e39c0b510f0af7a35fc57056b2499d8d315dbab03a0"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-successful-rule.png",
+      "bytes": 952391,
+      "sha256": "1b95dfa80c89d0cf7f43422c16bc1ef5d11d2b15c47b63832e56adc793fbc60c"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-text-only-200.png",
+      "bytes": 828661,
+      "sha256": "7a957f4b072f66a1a0d449077720c97a7e5df463445f551834a4bd76bf22ba32"
+    },
+    {
+      "path": "docs/verification/screenshots/closure-two-tabs-api-off.png",
+      "bytes": 956237,
+      "sha256": "75e8c878b21129de908614fe062ce49f6617fa237924ff19fdb0553358df3d27"
+    },
+    {
+      "path": "docs/verification/screenshots/published-api-offline.png",
+      "bytes": 976751,
+      "sha256": "790fdba5c873b0de30c088efd160aec02af2b78b687c7b8680740c1208e991fd"
+    },
+    {
+      "path": "docs/verification/screenshots/published-branch-scene.png",
+      "bytes": 963781,
+      "sha256": "0706d3ced01b7c401e2c41c57dfaba9bb6875043f85f2af7f9ff0828d11b5e0d"
+    },
+    {
+      "path": "docs/verification/screenshots/published-compound-journal-filters.png",
+      "bytes": 343199,
+      "sha256": "5cd452953df5e33b91bc5e92e5dfea7a9bb5ba7442fdb9fe867acb5a2d8ee392"
+    },
+    {
+      "path": "docs/verification/screenshots/published-kiosk-scene.png",
+      "bytes": 950677,
+      "sha256": "c1957278bc38cdd43ee041fa838de2549af078d10cf877f59eee5c21b9ea6e6a"
+    },
+    {
+      "path": "docs/verification/screenshots/published-multiple-tabs-return.png",
+      "bytes": 980358,
+      "sha256": "4202195ef449793659c10853e4371d471b7b38e6d6698afc598ad4365af9512d"
+    },
+    {
+      "path": "docs/verification/screenshots/published-no-images.png",
+      "bytes": 245655,
+      "sha256": "0882191e0bafbc03c0a03a0192fa23dd24c0c53a62948283a387dcb300a23a94"
+    },
+    {
+      "path": "docs/verification/screenshots/published-sale.png",
+      "bytes": 1003418,
+      "sha256": "10cbcacc09ebeffd0fd21144691e7db05ba31801cfd2f7fa1b68b6063495196e"
+    },
+    {
+      "path": "docs/verification/screenshots/published-scenario-edited-labels.png",
+      "bytes": 178525,
+      "sha256": "e21f1a752b99fcf9c0c5bd5376f4ac7d4af80041cf7e67c5e9445fb52c323c01"
+    },
+    {
+      "path": "docs/verification/screenshots/published-shop-scene.png",
+      "bytes": 979251,
+      "sha256": "d982ee0e6fbad1f3de728346e7835937779cb95fb49ab762eebbd63d7e36d1df"
+    },
+    {
+      "path": "docs/verification/screenshots/published-two-store-finance.png",
+      "bytes": 102555,
+      "sha256": "6910732a93a7807ed20a17b71d93c288dca8fb7b8fdcb09446d2773997084b1a"
+    },
+    {
+      "path": "docs/verification/screenshots/published-updated-form-contrast.png",
+      "bytes": 976714,
+      "sha256": "71488dc34da7ff4e6a187658b24b98887b5d85f24d2b2d0846953abb09f6c30c"
+    },
+    {
+      "path": "docs/verification/screenshots/published-zoom-200.png",
+      "bytes": 290063,
+      "sha256": "e9bfef9472b1b445fee05876118269788be872ad0b572aa06813618f3335414e"
+    },
+    {
+      "path": "global.json",
+      "bytes": 171,
+      "sha256": "15fc2962d00bbb3febae9ddb01301f0723ebb743e1cfcd57af3d1fdd3fb640bb"
+    },
+    {
+      "path": "licenses/Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "licenses/AspNetCore-Blazor-ThirdPartyNotices.txt",
+      "bytes": 32160,
+      "sha256": "ae45a01fa3062e9d9932760cf834dae3ba23dbd75a75a2b919654f9c738d1ed9"
+    },
+    {
+      "path": "licenses/AspNetCore-SignalR-ThirdPartyNotices.txt",
+      "bytes": 56748,
+      "sha256": "307d014f65d8482314f1400ddeae7a0cbabb96c2207bcc77f6233cc10588e5d9"
+    },
+    {
+      "path": "licenses/DotNet-Extensions-ThirdPartyNotices.txt",
+      "bytes": 83209,
+      "sha256": "30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20"
+    },
+    {
+      "path": "licenses/DotNet-MIT.txt",
+      "bytes": 1116,
+      "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+    },
+    {
+      "path": "licenses/DotNet-WASM-ThirdPartyNotices.txt",
+      "bytes": 81685,
+      "sha256": "3f444ebe8821cd7f1ed6c574ac29fff8c5b13424da97f9b72894812b5c390d46"
+    },
+    {
+      "path": "licenses/Newtonsoft.Json-MIT.txt",
+      "bytes": 1084,
+      "sha256": "d7f83bbea3264a8e23d7739e44d9db1a4994b357274df6f00876eb2e623827ad"
+    },
+    {
+      "path": "licenses/SQLitePCLRaw-v2-Upstream-Notice.txt",
+      "bytes": 9756,
+      "sha256": "485b276b3d2bfaa26df348e1e5c84df3648981e09b88531a6a53006f0705c24b"
+    },
+    {
+      "path": "packaging/README-RUN.md",
+      "bytes": 6293,
+      "sha256": "cacff8758d4791f8b4ab75f812178d3165b07df0f17f2b6085604e7e2ca2b921"
+    },
+    {
+      "path": "packaging/run-game.cmd",
+      "bytes": 542,
+      "sha256": "4264af5aabae9ccfcb772b733b0979dea23eb9e69f50c81c558bc1e08fd4ea33"
+    },
+    {
+      "path": "packaging/run-game.sh",
+      "bytes": 443,
+      "sha256": "51f09d2bcd2d95214f98dcccac7781308124e45fcb82080da1df7ae33c99b972"
+    },
+    {
+      "path": "scripts/browser_acceptance.py",
+      "bytes": 30510,
+      "sha256": "2b6e8de2122ea1316909635bcfe60a4db31116d78cd9c0ca94f8a527ca8c7b3c"
+    },
+    {
+      "path": "scripts/browser_closure.py",
+      "bytes": 26323,
+      "sha256": "d0cae709d55a08b061647bf074647210c4a7dfe95051401a1411d7699b408065"
+    },
+    {
+      "path": "scripts/browser_published.py",
+      "bytes": 20174,
+      "sha256": "dd2856dbe3145f9573a15d7a46f2b2a645b6a3042def5e9119cb2eeb9af38d8f"
+    },
+    {
+      "path": "scripts/browser_tabs_and_search.py",
+      "bytes": 11108,
+      "sha256": "2d6ed50d333c038cb8b1a681c0edfebb423fae4bf685f119198c621a5fe50df3"
+    },
+    {
+      "path": "scripts/check_presence.mjs",
+      "bytes": 2406,
+      "sha256": "80c626d72292ca0289595bdf8643ccd739af89d8e1e700044fdb151f2007cfde"
+    },
+    {
+      "path": "scripts/check_source.py",
+      "bytes": 7935,
+      "sha256": "5cab9b657ebebefc2c49717303628a6744159338913e2ae551a4f4dfabfe6e31"
+    },
+    {
+      "path": "scripts/start.sh",
+      "bytes": 417,
+      "sha256": "d2fbec7a93beb2f7ba240e5a375a002db0b80d613b24383c2a66d051df4bba60"
+    },
+    {
+      "path": "scripts/verify-inprocess.targets",
+      "bytes": 1778,
+      "sha256": "a149ee250ddbfebb80dca31a9a0cb47bf333d545993224d8707258f2107458db"
+    },
+    {
+      "path": "scripts/verify.ps1",
+      "bytes": 2689,
+      "sha256": "941fcf9be27ef6087bc9f02f19a0007fceb8188a869c5c019b2b504928e99136"
+    },
+    {
+      "path": "scripts/verify.sh",
+      "bytes": 2204,
+      "sha256": "e4d8d941f1f33592e8936453b94a07dfac6e9edd4def3f3ccb585cb8a935b407"
+    },
+    {
+      "path": "src/Lavka.Client/App.razor",
+      "bytes": 392,
+      "sha256": "79270a63a540da2d8e2e1bdf97cb9047ba0c6059ce7089adafdc7ebf0fbc979b"
+    },
+    {
+      "path": "src/Lavka.Client/Components/AutomationPanel.razor",
+      "bytes": 18564,
+      "sha256": "1acb5d33b9cdaa690c7fd9d2531a7acb92a3973f5cb9922e52c3c494c025563d"
+    },
+    {
+      "path": "src/Lavka.Client/Components/BusinessReport.razor",
+      "bytes": 7512,
+      "sha256": "9cf2b65924866f44be8d7628b0054906431f6ee5efef32c2c69a8d09681c1146"
+    },
+    {
+      "path": "src/Lavka.Client/Components/CatalogTable.razor",
+      "bytes": 5034,
+      "sha256": "9f10e4cc65cc3b5f7bfae85df5583d3ef3915340b1312dd4e98be55f8a3de98a"
+    },
+    {
+      "path": "src/Lavka.Client/Components/FinancePanel.razor",
+      "bytes": 9819,
+      "sha256": "a0192b230d412f5c91c02bc226a21fe05fd992ffed15d2ae514b05e33fbac609"
+    },
+    {
+      "path": "src/Lavka.Client/Components/OperationDetails.razor",
+      "bytes": 3125,
+      "sha256": "1deef8b55dcba079cf1c8fe811d69d411b0b96a4fb5c575c67764bc3e87f98b6"
+    },
+    {
+      "path": "src/Lavka.Client/Components/OperationsJournal.razor",
+      "bytes": 13931,
+      "sha256": "8c8b565cede929f6fafd0f70a7b1e3f86c913704dfb6c1fc074e84181ed2c420"
+    },
+    {
+      "path": "src/Lavka.Client/Components/ProgressionPanel.razor",
+      "bytes": 4705,
+      "sha256": "5981f56f62193cbeb3491c5d69f79cd2bca6e7b1446818c05db39153d2de2499"
+    },
+    {
+      "path": "src/Lavka.Client/Components/RecoveryPanel.razor",
+      "bytes": 3149,
+      "sha256": "8d4a727819a9e202fb8dda144eef60fa44b6ed1dd5776b86ab50e2f23832e2e9"
+    },
+    {
+      "path": "src/Lavka.Client/Components/SavesPanel.razor",
+      "bytes": 8617,
+      "sha256": "6a51ebdcb390f31ee4e64765efb6150cb5477d810459f587064bc7c244393b45"
+    },
+    {
+      "path": "src/Lavka.Client/Components/ScenariosPanel.razor",
+      "bytes": 11973,
+      "sha256": "4aaf8267caa84eb15c23a812265a2acf8f12ef16e12e57c17e093e997ab01f9a"
+    },
+    {
+      "path": "src/Lavka.Client/Components/StoreScene.razor",
+      "bytes": 4835,
+      "sha256": "a5ebadb445d8605230131909727860235ac92bab3af1d5b9498bed6b533aa7ca"
+    },
+    {
+      "path": "src/Lavka.Client/Lavka.Client.csproj",
+      "bytes": 373,
+      "sha256": "a83e0a914e08999cf87d31841d1a3c126337edfad5f7acfc1249e6664f111183"
+    },
+    {
+      "path": "src/Lavka.Client/Pages/Shift.razor",
+      "bytes": 37754,
+      "sha256": "3de2f7e5faf37ffe95caf96d090dd40875bf34c8584477e0b65a37d2eeb86284"
+    },
+    {
+      "path": "src/Lavka.Client/Pages/Shift.razor.cs",
+      "bytes": 24051,
+      "sha256": "7993ca7d8113f0ca2da2dc7fa87031935b3cf035b28d61719f6aa7c78fce1d90"
+    },
+    {
+      "path": "src/Lavka.Client/Program.cs",
+      "bytes": 641,
+      "sha256": "2a02444ec83ce385004cdde6c5f3ae43ca5b9f98467c58b361a31a5b828d260a"
+    },
+    {
+      "path": "src/Lavka.Client/Services/AdministrativeOutbox.cs",
+      "bytes": 3492,
+      "sha256": "23611accf7597dd57e3c5123b0b6901af69483cb3f56f30333b1d4779820f240"
+    },
+    {
+      "path": "src/Lavka.Client/Services/GameApiClient.cs",
+      "bytes": 7591,
+      "sha256": "909b3a2b004d4ab615dbe47bf08862619a8dd9af7cb54d9720273fe987975858"
+    },
+    {
+      "path": "src/Lavka.Client/Services/GameJsonContext.cs",
+      "bytes": 1517,
+      "sha256": "4879c17cce26ca4dc57fcb02a76507437d48de11fafdcf05fd2830ea4a82d2e0"
+    },
+    {
+      "path": "src/Lavka.Client/Services/GameText.cs",
+      "bytes": 5465,
+      "sha256": "b52998ba503110add1567fb036c3c7d79b5da8287145ae7e01e6ae1426c71061"
+    },
+    {
+      "path": "src/Lavka.Client/Services/PlayerAction.cs",
+      "bytes": 394,
+      "sha256": "9f4790a59934c150334bf5f979c36381195c274b19721d9dd5a9706dcb5e7378"
+    },
+    {
+      "path": "src/Lavka.Client/Services/ProductDraftStamp.cs",
+      "bytes": 143,
+      "sha256": "c714cb28360135998181859f4310404112e4c2eff0e922060637a6eae25edb3c"
+    },
+    {
+      "path": "src/Lavka.Client/_Imports.razor",
+      "bytes": 212,
+      "sha256": "cb27f603b47c76c6675e37975be26e0869d7c8181c6a6b2401540fd287f282d7"
+    },
+    {
+      "path": "src/Lavka.Client/packages.lock.json",
+      "bytes": 14612,
+      "sha256": "375d4aae888b8d0e58655cd1d237711b6585a4f34f16754d489113d901a07918"
+    },
+    {
+      "path": "src/Lavka.Client/wwwroot/app.css",
+      "bytes": 22260,
+      "sha256": "161b63c510a0702801f2eb232cd258307f75afb14fc2cbf1134f1ae6bf81bdf1"
+    },
+    {
+      "path": "src/Lavka.Client/wwwroot/art/branch-background.png",
+      "bytes": 2908024,
+      "sha256": "c713a1f517051d76da5fbcd63e8692c81cd6f9a7a4db8c9b9fd9e69d0fa357c9"
+    },
+    {
+      "path": "src/Lavka.Client/wwwroot/art/kiosk-background.png",
+      "bytes": 3095728,
+      "sha256": "8091873d1eb1b7c72855c86d1cabc729143acb095d1d7cf5f8a162aef9dc0ec6"
+    },
+    {
+      "path": "src/Lavka.Client/wwwroot/art/shop-background.png",
+      "bytes": 2888218,
+      "sha256": "60b478aa916db45377e1f241fa27de6540ef492ba74eb07505baf44fb3e9b46f"
+    },
+    {
+      "path": "src/Lavka.Client/wwwroot/art/shopper.png",
+      "bytes": 1615320,
+      "sha256": "002bf23652885530a7d298830106a1323a3421892e2e752249dcc2084e963deb"
+    },
+    {
+      "path": "src/Lavka.Client/wwwroot/index.html",
+      "bytes": 828,
+      "sha256": "09cff6b8843b9434ffc43f5915a20fd679234632ffb508f0d7ca9313b98bf9cc"
+    },
+    {
+      "path": "src/Lavka.Client/wwwroot/presence.js",
+      "bytes": 2415,
+      "sha256": "8d98c76fb5a55abbe7364f434b5bf78ac13f024a53ee22a551cefd494fd17b30"
+    },
+    {
+      "path": "src/Lavka.Contracts/GameContracts.cs",
+      "bytes": 11927,
+      "sha256": "a2ec2c5c3fb5db9f1da84c2ae2dc166f98f2c2b4091a00bff42688beb7e5e3d9"
+    },
+    {
+      "path": "src/Lavka.Contracts/Lavka.Contracts.csproj",
+      "bytes": 36,
+      "sha256": "8d654c44b7bebb6b31a9f2f606927f45b5072193adc4eef8cce3f3cf3b278df3"
+    },
+    {
+      "path": "src/Lavka.Contracts/packages.lock.json",
+      "bytes": 61,
+      "sha256": "a29c6aa8cfb81874ff8bb78dc369d7416f28c9b8cc47e99592bfc019b20c41eb"
+    },
+    {
+      "path": "src/Lavka.Domain/EconomyConfig.cs",
+      "bytes": 8244,
+      "sha256": "257c770dc860137ac1d175d7b5ef6d4d35ec0eec2b29c691a39b8001631aadca"
+    },
+    {
+      "path": "src/Lavka.Domain/GameEngine.cs",
+      "bytes": 14449,
+      "sha256": "b369b932a21446962837f7e15b8d98046ec083312986241531a962302eb44361"
+    },
+    {
+      "path": "src/Lavka.Domain/GameState.cs",
+      "bytes": 6407,
+      "sha256": "e46fea414bf486e4589d70b536a0cb6bb2998237ce349b08140197360dbf3f4c"
+    },
+    {
+      "path": "src/Lavka.Domain/Lavka.Domain.csproj",
+      "bytes": 151,
+      "sha256": "3bcc33400fa064be33f85212549dca9089caa095d6d566d8ee165bdac1b3004d"
+    },
+    {
+      "path": "src/Lavka.Domain/Management.cs",
+      "bytes": 14330,
+      "sha256": "c0aef3fccd54436ffb69c98f982b8341239f92e17f2f19a7ed2fec025bdc0143"
+    },
+    {
+      "path": "src/Lavka.Domain/SaveCompatibility.cs",
+      "bytes": 11870,
+      "sha256": "2bd9614feb04dd92ac61a863f74f347412a7739ad30160d86f8f649b7789f07d"
+    },
+    {
+      "path": "src/Lavka.Domain/Simulation.cs",
+      "bytes": 13609,
+      "sha256": "ab01c93327f4280285808b1d779f1cb12fcda032a126e69febd87a6c017b4cdd"
+    },
+    {
+      "path": "src/Lavka.Domain/packages.lock.json",
+      "bytes": 127,
+      "sha256": "98cc2749533eaae5603d1ebd6c106e14628dfb35673983b052fc86037ed2e45b"
+    },
+    {
+      "path": "src/Lavka.Server/Data/economy.json",
+      "bytes": 3008,
+      "sha256": "1300f150d00ee81b59a818baadde711c8caa74eef18dc529c05de3180786d2dd"
+    },
+    {
+      "path": "src/Lavka.Server/GameClock.cs",
+      "bytes": 6181,
+      "sha256": "21689813fa6f230fc9d51b3c9530faf510160d547823fafcef1b0f20a9875d03"
+    },
+    {
+      "path": "src/Lavka.Server/GameReports.cs",
+      "bytes": 15278,
+      "sha256": "bc38e4102a94fa59653b997b4d57dbd81fb9f62c5df71dc5753df9aa5717b3e9"
+    },
+    {
+      "path": "src/Lavka.Server/GameSession.cs",
+      "bytes": 12869,
+      "sha256": "fecfed66c65a24ed40f246c9dc5bbcf6b85de789170ab6003423e0140064dae6"
+    },
+    {
+      "path": "src/Lavka.Server/GameStorage.cs",
+      "bytes": 16716,
+      "sha256": "d82989b6288848452c83c3396579cec8189e6fa8130c636566e6961b23bc2406"
+    },
+    {
+      "path": "src/Lavka.Server/GameWorker.cs",
+      "bytes": 1941,
+      "sha256": "cd48864512d5b2c757acf7938003732592bd76c185e871b31d1bb1ba447a05a5"
+    },
+    {
+      "path": "src/Lavka.Server/Lavka.Server.csproj",
+      "bytes": 669,
+      "sha256": "d9eca6ec9fea57b1863f27fc4a170b5e9c983f6def0abb128f0955300b405c9b"
+    },
+    {
+      "path": "src/Lavka.Server/Persistence/FullSchema.cs",
+      "bytes": 6450,
+      "sha256": "5370be47dc52fe3a1ae21525dde532fba8835cb7bc13cf847f3f272d562fe00a"
+    },
+    {
+      "path": "src/Lavka.Server/Persistence/GameDatabase.cs",
+      "bytes": 5628,
+      "sha256": "b076083096f156d14f01fbedc63fa9136eb4af9dc2c43e222e0128a6a8739425"
+    },
+    {
+      "path": "src/Lavka.Server/Persistence/History.cs",
+      "bytes": 3290,
+      "sha256": "ef77301502890669dd7b1482150eec338a831bea7b7406021bf04b84a6df4d5f"
+    },
+    {
+      "path": "src/Lavka.Server/Persistence/SaveValidation.cs",
+      "bytes": 16194,
+      "sha256": "db0f42211d8ba13673417adc1cfbdfc042bca4e2946fee2d6b4bf7627963c916"
+    },
+    {
+      "path": "src/Lavka.Server/Program.cs",
+      "bytes": 7918,
+      "sha256": "9647fee45f4b4437897709b8a85e871629ae454de8dcf2c7a993a55dd6611163"
+    },
+    {
+      "path": "src/Lavka.Server/ScenarioRuns.cs",
+      "bytes": 8093,
+      "sha256": "70b2026bf1dae302662fd923b789f4fdbf0677f5c7ec6506c233cb27ad821b10"
+    },
+    {
+      "path": "src/Lavka.Server/SessionTime.cs",
+      "bytes": 8873,
+      "sha256": "015fd18e54a21b25603aec50a699fae05e5e5c3369ab8289aa8be606e180b5de"
+    },
+    {
+      "path": "src/Lavka.Server/appsettings.json",
+      "bytes": 169,
+      "sha256": "6204dee4106ea877817871bef46e416ebccd0f2b630feaded4bb1ff28ba460c7"
+    },
+    {
+      "path": "src/Lavka.Server/packages.lock.json",
+      "bytes": 6189,
+      "sha256": "50c4e519c65e69f7d04cab3db7faed7590bf76d34b140cc2d54515b160125528"
+    },
+    {
+      "path": "start.cmd",
+      "bytes": 468,
+      "sha256": "7ab66d6ac2d0b869a16463e2c97b87672c1dcfb6aa4a4b32be0662893c45f15c"
+    },
+    {
+      "path": "tests/Lavka.Tests/Domain/GameEngineTests.cs",
+      "bytes": 15496,
+      "sha256": "4c88ffda34041b656729ea455a24da40087ff160565f5e695931e9e331ac249f"
+    },
+    {
+      "path": "tests/Lavka.Tests/Domain/NetworkAndLearningTests.cs",
+      "bytes": 26912,
+      "sha256": "b1ddf8ded1fb4b27a43679f5560a74abf028f3e3bbd238c2f2efa549d8596c0b"
+    },
+    {
+      "path": "tests/Lavka.Tests/Lavka.Tests.csproj",
+      "bytes": 842,
+      "sha256": "010323e2383301d1aa90d43147de091c1d6f2623e11051e2e12c3fb3b7040a39"
+    },
+    {
+      "path": "tests/Lavka.Tests/Server/AcceptanceBoundaryTests.cs",
+      "bytes": 22138,
+      "sha256": "21619e59b3199e3373b90ceff6f00ab6a1dc1d153dc25abba3f5561c9d17c0cc"
+    },
+    {
+      "path": "tests/Lavka.Tests/Server/AcceptanceClosureTests.cs",
+      "bytes": 26500,
+      "sha256": "7689753323a3ade25e4d9baf79718256d6c86c5489c6eb6de7e0e23985f52942"
+    },
+    {
+      "path": "tests/Lavka.Tests/Server/AcceptanceEvidenceTests.cs",
+      "bytes": 17808,
+      "sha256": "d30c74de43e57f37c9d8898e3c6831f243d028310e5e4a7c9643efc98c5e620a"
+    },
+    {
+      "path": "tests/Lavka.Tests/Server/AcceptanceFinalTests.cs",
+      "bytes": 17757,
+      "sha256": "0fe4f16d2ed740adc44b211004af35d0327a6a0003f864eaca5d2da285454eb7"
+    },
+    {
+      "path": "tests/Lavka.Tests/Server/FullWorldTests.cs",
+      "bytes": 10446,
+      "sha256": "a4ee956e7ffc62da239ad5c4b10c715ea56be9fb83837e9b9b1fec3fb8a95032"
+    },
+    {
+      "path": "tests/Lavka.Tests/Server/LegacyBackupAcceptanceTests.cs",
+      "bytes": 10157,
+      "sha256": "2f30e7ae7d2770a7fc0fd79fe40b4cd510f79f992ede4ca269598c63a422ecfe"
+    },
+    {
+      "path": "tests/Lavka.Tests/Server/LifecycleTests.cs",
+      "bytes": 1358,
+      "sha256": "cace195e67e00651b1091f0274da8db9e8e8a0ff680e3890bc434ec1a9650bb5"
+    },
+    {
+      "path": "tests/Lavka.Tests/Server/LocalGameTests.cs",
+      "bytes": 18278,
+      "sha256": "5cabef5a39c12015240868f8b40ef30a10254ec5902d91770cb785a5d9994768"
+    },
+    {
+      "path": "tests/Lavka.Tests/Server/ProgressionAcceptanceTests.cs",
+      "bytes": 11646,
+      "sha256": "486d5d2da0a534d867590cea6c748623ee793b2bb213fde3edbc6b2952a85da0"
+    },
+    {
+      "path": "tests/Lavka.Tests/Server/ReviewedBoundaryTests.cs",
+      "bytes": 10929,
+      "sha256": "486bc102df8232c84d6e9b36d4d88f4c476d4bee25eb4a52e87da6dd0b68d852"
+    },
+    {
+      "path": "tests/Lavka.Tests/packages.lock.json",
+      "bytes": 32775,
+      "sha256": "5ab6d3fbc14f914a31d3dd1dc06a4d21117fa9fc59c639bbf17573decf74f854"
+    }
+  ]
+}

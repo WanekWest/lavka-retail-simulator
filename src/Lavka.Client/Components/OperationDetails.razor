@@ -1,0 +1,62 @@
+<aside class="panel receipt-panel" aria-labelledby="receipt-title">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">@(Operation.Type == "sale" ? "Чек" : "Проведённая операция") · № @Operation.Sequence</p>
+            <h2 id="receipt-title" @ref="_heading" tabindex="-1">@GameText.OperationLabel(Operation.Type)</h2>
+        </div>
+        <button type="button" class="button button-subtle" @onclick="Close">Закрыть</button>
+    </div>
+    <p>@Operation.Description</p>
+    <dl class="definition-grid">
+        <div><dt>Точка</dt><dd>@StoreName</dd></div>
+        <div><dt>Время</dt><dd>День @Operation.TradingDay · @GameText.Clock(Operation)</dd></div>
+        <div><dt>Товар</dt><dd>@(Operation.ProductName ?? "Без товара")</dd></div>
+        @if (Operation.OrderedQuantity > 0)
+        {
+            <div><dt>Заказано</dt><dd>@Operation.OrderedQuantity шт.</dd></div>
+        }
+        <div><dt>Изменение запаса</dt><dd>@GameText.SignedUnits(Operation.QuantityDelta)</dd></div>
+        <div><dt>Движение денег</dt><dd>@GameText.SignedMoney(Operation.CashDelta)</dd></div>
+        <div><dt>Касса после операции</dt><dd>@GameText.Money(Operation.CashAfter)</dd></div>
+        @if (Operation.StockAfter is int stock)
+        {
+            <div><dt>На полке после операции</dt><dd>@stock шт.</dd></div>
+        }
+        @if (Operation.Type == "sale" && Operation.QuantityDelta < 0)
+        {
+            <div><dt>Цена за единицу</dt><dd>@GameText.Money(Operation.UnitPrice > 0 ? Operation.UnitPrice : Operation.RevenueDelta / -(long)Operation.QuantityDelta)</dd></div>
+            <div><dt>Выручка</dt><dd>@GameText.Money(Operation.RevenueDelta)</dd></div>
+        }
+        @if (Operation.ProfitDelta != 0)
+        {
+            <div><dt>Изменение прибыли</dt><dd>@GameText.SignedMoney(Operation.ProfitDelta)</dd></div>
+        }
+        @if (Operation.UnitCost > 0)
+        {
+            <div><dt>Себестоимость единицы</dt><dd>@GameText.Money(Operation.UnitCost)</dd></div>
+        }
+        @if (Operation.WalletDelta != 0)
+        {
+            <div><dt>Движение кошелька</dt><dd>@GameText.SignedMoney(Operation.WalletDelta)</dd></div>
+            <div><dt>Кошелёк после операции</dt><dd>@GameText.Money(Operation.WalletAfter)</dd></div>
+        }
+        @if (Operation.DebtDelta != 0)
+        {
+            <div><dt>Изменение долга</dt><dd>@GameText.SignedMoney(Operation.DebtDelta)</dd></div>
+        }
+    </dl>
+</aside>
+
+@code {
+    [Parameter, EditorRequired] public OperationDto Operation { get; set; } = default!;
+    [Parameter, EditorRequired] public string StoreName { get; set; } = "";
+    [Parameter] public EventCallback Close { get; set; }
+
+    private ElementReference _heading;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await _heading.FocusAsync();
+    }
+}

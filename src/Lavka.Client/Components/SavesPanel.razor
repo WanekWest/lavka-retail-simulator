@@ -1,0 +1,205 @@
+@implements IDisposable
+@inject GameApiClient Api
+@inject AdministrativeOutbox Outbox
+
+<div class="finance-grid">
+    <section class="panel" aria-labelledby="save-title">
+        <h2 id="save-title">Текущее сохранение</h2>
+        <dl class="definition-grid">
+            <div><dt>Сид</dt><dd>@Snapshot.Seed</dd></div>
+            <div><dt>Экономика</dt><dd>@Snapshot.EconomyVersion</dd></div>
+            <div><dt>Формат</dt><dd>@Snapshot.FormatVersion</dd></div>
+            <div><dt>Время в игре</dt><dd>День @Snapshot.TradingDay · @Snapshot.Clock</dd></div>
+        </dl>
+        <p class="muted">Сервер сохраняет игру по мере обработки событий.</p>
+        <button class="button button-primary" type="button" disabled="@(Busy || !CanWrite)" @onclick="BackupAsync">Создать резервную копию</button>
+    </section>
+    <section class="panel" aria-labelledby="new-game-title">
+        <h2 id="new-game-title">Новая игра</h2>
+        <p class="muted">Перед созданием нового ларька сервер сохранит резервную копию текущей игры.</p>
+        <form class="order-form" @onsubmit="RequestNew" @onsubmit:preventDefault="true">
+            <label for="new-game-seed">Сид мира</label>
+            <input id="new-game-seed" type="number" step="1" inputmode="numeric" @bind="_seed" @bind:event="oninput" />
+            <button class="button button-subtle" type="submit" disabled="@(Busy || !CanWrite)">Начать новую игру</button>
+        </form>
+    </section>
+</div>
+
+@if (_newGame is NewGameConfirmation proposal)
+{
+    <section class="panel confirmation" aria-label="Подтверждение новой игры">
+        <p>Создать новый мир с сидом @proposal.Seed и переключиться на него.</p>
+        <div class="button-group">
+            <button class="button button-subtle" type="button" @onclick="Cancel">Отмена</button>
+            <button class="button button-primary" type="button" disabled="@(Busy || !CanWrite)" @onclick="StartNewAsync">Создать и открыть</button>
+        </div>
+    </section>
+}
+@if (_restore is RestoreConfirmation candidate)
+{
+    <section class="panel confirmation" aria-label="Подтверждение восстановления">
+        <p>Восстановить копию от @candidate.Backup.CreatedAtUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm"). Активный мир откроется на времени резервного сохранения.</p>
+        <div class="button-group">
+            <button class="button button-subtle" type="button" @onclick="Cancel">Отмена</button>
+            <button class="button button-primary" type="button" disabled="@(Busy || !CanWrite)" @onclick="RestoreAsync">Восстановить</button>
+        </div>
+    </section>
+}
+@if (_feedback is not null)
+{
+    <p class="@(_failed ? "notice notice-warning" : "notice notice-success")" role="status">@_feedback</p>
+}
+<section class="panel scenario-report" aria-labelledby="backup-title">
+    <div class="section-header">
+        <h2 id="backup-title">Резервные копии</h2>
+        <button class="button button-subtle" type="button" disabled="@_reading" @onclick="LoadAsync">Обновить</button>
+    </div>
+    @if (_backups.Count == 0)
+    {
+        <p class="muted" role="status">@(_reading ? "Читаем список копий…" : "Резервных копий пока нет.")</p>
+    }
+    <ul class="decision-list">
+        @foreach (var backup in _backups)
+        {
+            <li @key="backup.Id">
+                <strong>@backup.CreatedAtUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</strong>
+                <p class="field-note">День @GameText.Day(backup.GameTimeMilliseconds) · @GameText.Clock(backup.GameTimeMilliseconds) · сид @backup.Seed · версия @backup.EconomyVersion</p>
+                <button class="button button-subtle" type="button" disabled="@(Busy || !CanWrite)"
+                        @onclick="() => RequestRestore(backup)">Восстановить эту копию</button>
+            </li>
+        }
+    </ul>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public GameSnapshotDto Snapshot { get; set; } = default!;
+    [Parameter] public bool CanWrite { get; set; }
+
+    private sealed record NewGameConfirmation(int Seed, Guid Epoch, long Version);
+    private sealed record RestoreConfirmation(SaveBackupDto Backup, Guid Epoch, long Version);
+
+    private readonly CancellationTokenSource _stop = new();
+    private IReadOnlyList<SaveBackupDto> _backups = [];
+    private AdministrativeOutbox.Receipt? _loadedReceipt;
+    private Guid? _observedEpoch;
+    private string _seed = "4815";
+    private NewGameConfirmation? _newGame;
+    private RestoreConfirmation? _restore;
+    private bool _reading;
+    private bool _disposed;
+    private bool _failed;
+    private string? _feedback;
+    private bool Busy => Outbox.HasPending;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var firstLoad = _observedEpoch is null;
+        var changedEpoch = _observedEpoch != Snapshot.Epoch;
+        if (changedEpoch)
+        {
+            _observedEpoch = Snapshot.Epoch;
+            _seed = Snapshot.Seed.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+        if ((_newGame is { } create && !Current(create.Epoch, create.Version))
+            || (_restore is { } restore && !Current(restore.Epoch, restore.Version)))
+            CancelStale();
+
+        var result = Outbox.LastReceipt;
+        if (firstLoad || changedEpoch || (result is not null && !ReferenceEquals(result, _loadedReceipt)))
+        {
+            _loadedReceipt = result;
+            await LoadAsync();
+        }
+    }
+
+    private bool Current(Guid epoch, long version) =>
+        epoch == Snapshot.Epoch && version == Snapshot.CommandVersion;
+
+    private async Task LoadAsync()
+    {
+        if (_reading || _disposed) return;
+        _reading = true;
+        try { _backups = await Api.GetBackupsAsync(_stop.Token); }
+        catch (GameApiException error) { SetFeedback(error.Message, failed: true); }
+        catch (Exception error) when (GameApiClient.IsConnectionFailure(error))
+        {
+            if (!_disposed) SetFeedback("Список копий недоступен. Повторите чтение.", failed: true);
+        }
+        finally { _reading = false; }
+    }
+
+    private void RequestNew()
+    {
+        if (Busy || !CanWrite)
+            return;
+        Cancel();
+        if (int.TryParse(_seed, out var seed))
+            _newGame = new(seed, Snapshot.Epoch, Snapshot.CommandVersion);
+        else
+            SetFeedback("Укажите целое число для сида мира.", failed: true);
+    }
+
+    private void RequestRestore(SaveBackupDto backup)
+    {
+        if (Busy || !CanWrite)
+            return;
+        Cancel();
+        _restore = new(backup, Snapshot.Epoch, Snapshot.CommandVersion);
+    }
+
+    private void Cancel()
+    {
+        _newGame = null;
+        _restore = null;
+        _feedback = null;
+    }
+
+    private void CancelStale()
+    {
+        Cancel();
+        SetFeedback("Состояние игры изменилось. Откройте подтверждение заново.", failed: true);
+    }
+
+    private async Task BackupAsync()
+    {
+        if (!Busy && CanWrite)
+            await Outbox.BackupAsync(new BackupRequestDto(Guid.NewGuid(), Snapshot.Epoch));
+    }
+
+    private async Task StartNewAsync()
+    {
+        if (Busy || !CanWrite || _newGame is not { } create) return;
+        if (!Current(create.Epoch, create.Version))
+        {
+            CancelStale();
+            return;
+        }
+        Cancel();
+        await Outbox.NewGameAsync(new NewGameDto(Guid.NewGuid(), create.Epoch, create.Seed));
+    }
+
+    private async Task RestoreAsync()
+    {
+        if (Busy || !CanWrite || _restore is not { } restore) return;
+        if (!Current(restore.Epoch, restore.Version))
+        {
+            CancelStale();
+            return;
+        }
+        Cancel();
+        await Outbox.RestoreAsync(restore.Backup.Id, new RestoreBackupDto(Guid.NewGuid(), restore.Epoch));
+    }
+
+    private void SetFeedback(string feedback, bool failed = false)
+    {
+        _feedback = feedback;
+        _failed = failed;
+    }
+
+    public void Dispose()
+    {
+        _disposed = true;
+        _stop.Cancel();
+        _stop.Dispose();
+    }
+}
