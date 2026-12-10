@@ -298,7 +298,7 @@
     "tests/Lavka.Tests/packages.lock.json": "5ab6d3fbc14f914a31d3dd1dc06a4d21117fa9fc59c639bbf17573decf74f854"
   },
   "limitations": [
-    "Windows/macOS and another clean physical or virtual machine were not executed.",
+    "The run used Debian 13 only. No second clean physical or virtual machine was used.",
     "Standard MSBuild TaskHost was blocked by local named-pipe restrictions.",
     "Browser external HTTP(S) was blocked; host-wide removal of external networking was not completed.",
     "GitHub Actions have not been run."

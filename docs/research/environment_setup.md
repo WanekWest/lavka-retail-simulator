@@ -12,7 +12,7 @@
 
 В этой среде отдельный процесс TaskHost не смог связаться с MSBuild через именованный канал. Трассировка показала `Permission denied`, а диагностическое создание сокета `AF_UNIX` завершилось с `Operation not permitted`. С параметром `--in-process` исходные задачи Microsoft исполнились внутри MSBuild, а публикация сохранила запуск линковщика ILLink. В Linux-прогоне от 9 декабря 2026 года получены Release-сборка с 0 предупреждений и 0 ошибок, 67 из 67 успешных тестов и публикация WASM. [Режимы запуска](../verification/CI_GUIDE.md) · [Итоговый протокол](../verification/RUNTIME_VERIFICATION.md)
 
-Для браузерного этапа запустили Chromium Headless Shell 156.0.8078.129, установленный из подписанного снимка Debian, и проверили опубликованную игру с C#-сервером. Протоколы фиксируют 35 проверок этой сессии. Windows и GitHub Actions не запускались. [Первый браузерный маршрут](../verification/BROWSER_ACCEPTANCE.md) · [Проверка публикации](../verification/BROWSER_PUBLISHED.md) · [Вкладки и поиск](../verification/BROWSER_TABS_AND_SEARCH.md)
+Для браузерного этапа запустили Chromium Headless Shell 156.0.8078.129, установленный из подписанного снимка Debian, и проверили опубликованную игру с C#-сервером. Протоколы фиксируют 35 проверок этой сессии. GitHub Actions не запускались. [Первый браузерный маршрут](../verification/BROWSER_ACCEPTANCE.md) · [Проверка публикации](../verification/BROWSER_PUBLISHED.md) · [Вкладки и поиск](../verification/BROWSER_TABS_AND_SEARCH.md)
 
 ## История первоначальной проверки среды
 
